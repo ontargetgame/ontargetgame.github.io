@@ -6,6 +6,7 @@
 Writes players.js (the compact list the page reads) and index.html (app.html
 wrapped as a full page). Upload index.html + players.js to any static host.
 """
+import hashlib
 import json
 from pathlib import Path
 
@@ -38,12 +39,25 @@ for p in doc["players"]:
     c, y = clubs_and_years(p)
     rows.append([p["name"], p["goals"], p.get("apps") or 0, c, y, p.get("position") or ""])
 data = {"asof": doc["generated_at"][:10], "players": rows}
-(HERE / "players.js").write_text("window.FD_DATA=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
+js = "window.FD_DATA=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
+(HERE / "players.js").write_text(js)
 
+# players.js?v=<hash> so browsers fetch the new list as soon as it changes,
+# instead of showing an old cached copy.
 app = (HERE / "app.html").read_text()
-(HERE / "index.html").write_text(
-    '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-    "<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}"
-    "body{margin:0}[hidden]{display:none!important}</style>\n</head>\n<body>\n" + app + "\n</body>\n</html>\n")
-print(f"players.js: {len(rows)} players; index.html written")
+app = app.replace('<script src="players.js"></script>',
+                  f'<script src="players.js?v={hashlib.sha1(js.encode()).hexdigest()[:10]}"></script>')
+
+
+def page(head=""):
+    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n' + head +
+            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+            "<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}"
+            "body{margin:0}[hidden]{display:none!important}</style>\n</head>\n<body>\n" + app + "\n</body>\n</html>\n")
+
+
+(HERE / "index.html").write_text(page())
+# The TV screen (host mode) lives at /tv/: the same page, loading its files from the site root.
+(HERE / "tv").mkdir(exist_ok=True)
+(HERE / "tv" / "index.html").write_text(page('<base href="../">\n'))
+print(f"players.js: {len(rows)} players; index.html and tv/index.html written")
