@@ -1,0 +1,52 @@
+# Every Tuesday morning (after the weekend's and Monday's matches) this pulls the latest
+# Premier League goals, appearances, clubs and new players, checks them, and publishes
+# them to the live site. If anything looks wrong it publishes nothing and opens an issue.
+name: Weekly player numbers update
+on:
+  schedule:
+    - cron: "0 5 * * 2"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: refresh-players
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull the latest numbers from the Premier League
+        run: |
+          cp player-data/players.json /tmp/old.json
+          cp player-data/players.json /tmp/new.json
+          python3 player-data/players_data.py build --out /tmp/new.json
+          python3 player-data/players_data.py clubs --out /tmp/new.json
+      - name: Check nothing went missing or down
+        run: python3 player-data/compare.py /tmp/old.json /tmp/new.json
+      - name: Check the 100-goal scorers against Wikipedia
+        run: python3 player-data/players_data.py check --out /tmp/new.json
+      - name: Rebuild the game and publish
+        run: |
+          cp /tmp/new.json player-data/players.json
+          python3 build.py
+          sed -i -E "s/^Last build: [0-9-]+, [0-9,]+ players/Last build: $(date -u +%F), $(python3 -c 'import json;print(f"{len(json.load(open("player-data/players.json"))["players"]):,}")') players/" player-data/README.md
+          git add player-data/players.json players.js player-data/README.md index.html tv/index.html
+          if git diff --cached --quiet; then echo "No changes this week"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Weekly player numbers update $(date -u +%F)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Open an issue if the update failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Weekly player numbers update failed $(date -u +%F)" \
+            --body "Nothing was published, so the live site still has last week's numbers. Details: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
