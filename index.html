@@ -435,6 +435,122 @@ small.by { color: var(--muted); font-weight: 500; font-size: .72rem; }
 @media (prefers-reduced-motion: reduce) {
   .card .in { transition: none; }
 }
+/* TV screen (host mode): a 16:9 scoreboard sized off the screen width, always dark like a floodlit pitch. */
+.tv-url { font: 800 1.3rem/1.2 var(--display); letter-spacing: .02em; padding: 10px 12px; border-radius: 10px; background: var(--chip); text-align: center; word-break: break-all; }
+.tv-btn { align-self: stretch; }
+html.tvmode { font-size: min(calc(100vw / 80), calc(100vh / 45)); background: #0b1411; color-scheme: dark; }
+html.tvmode body { background: radial-gradient(120% 90% at 50% 0%, #17392d 0%, #0b1411 70%); color: #eef4f0; min-height: 100vh; overflow: hidden; margin: 0; font-size: 1rem; }
+#tv { position: fixed; inset: 0; padding: 2.4rem 3rem; display: flex; flex-direction: column; }
+#tv > div { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#tv h1, #tv h2, #tv h3, #tv p { margin: 0; }
+.tv-brand { display: flex; align-items: center; gap: .6rem; font: 900 1.8rem/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.tv-brand svg { width: 2.2rem; height: 2.2rem; }
+.tv-brand.sm { font-size: 1.4rem; } .tv-brand.sm svg { width: 1.7rem; height: 1.7rem; }
+.tv-msg { margin: auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+.tv-msg h1 { font: 900 4rem/1 var(--display); } .tv-msg p { font-size: 1.4rem; color: #a9bab0; }
+.tv-lead { font-size: 1.5rem; font-weight: 600; color: #cfe0d6; text-align: center; }
+.tv-hint { font-size: 1.15rem; color: #a9bab0; }
+.tv-hint b { color: #fff; }
+/* lobby */
+#tv .tv-lobby { flex-direction: row; gap: 3rem; align-items: stretch; }
+.tv-join { flex: 0 0 26rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+.tv-join h1 { font: 900 4.4rem/.95 var(--display); text-transform: uppercase; color: #fff; margin-top: .4rem !important; }
+.tv-qr { width: 15rem; height: 15rem; background: #fff; border-radius: 1rem; padding: .6rem; }
+.tv-qr svg { width: 100%; height: 100%; display: block; }
+.tv-or { font-size: 1.05rem; color: #a9bab0; max-width: 24rem; }
+.tv-or b { color: #fff; }
+.tv-code { font: 900 4rem/1 var(--display); letter-spacing: .18em; padding: .5rem 1.4rem .5rem 1.6rem; border-radius: 1rem; background: #1f5a48; color: #fff; }
+.tv-side { flex: 1; display: flex; flex-direction: column; gap: 1.2rem; min-width: 0; }
+.tv-side h2 { font: 800 2.2rem/1 var(--display); text-transform: uppercase; letter-spacing: .04em; }
+.tv-side h2 span { color: #6cc79a; }
+.tv-plist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.tv-plist li { display: flex; align-items: center; gap: .9rem; padding: .8rem 1rem; border-radius: .9rem; background: rgb(255 255 255 / .08); font-size: 1.5rem; min-width: 0; animation: tvIn .4s ease-out both; }
+.tv-plist li b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tv-plist li small { margin-left: auto; font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; background: #e2b33c; color: #1a1406; padding: .2rem .6rem; border-radius: 99px; }
+.tv-plist li.empty { background: none; border: 2px dashed rgb(255 255 255 / .18); color: #7f948a; font-size: 1.2rem; animation: none; }
+.tv-av { width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; background: #2a7a5f; color: #fff; font: 900 1.4rem/1 var(--display); flex: none; }
+.empty .tv-av { background: rgb(255 255 255 / .08); color: #7f948a; }
+.tv-how { margin-top: auto; display: flex; flex-direction: column; gap: .3rem; padding: 1rem 1.2rem; border-radius: .9rem; background: rgb(255 255 255 / .05); font-size: 1.1rem; color: #cfe0d6; }
+.tv-how b { font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; color: #6cc79a; }
+/* top bar */
+.tv-top { display: flex; align-items: center; gap: 2rem; margin-bottom: 1.4rem; }
+.tv-round { font: 800 1.8rem/1 var(--display); text-transform: uppercase; letter-spacing: .06em; margin-left: auto; }
+.tv-room { font-size: 1.1rem; color: #a9bab0; } .tv-room b { color: #fff; letter-spacing: .12em; }
+/* round */
+.tv-mid { display: flex; justify-content: center; align-items: center; gap: 4rem; flex: 1; min-height: 0; }
+.tv-target { display: flex; flex-direction: column; align-items: center; background: #1f5a48; border-radius: 2rem; padding: 1.6rem 4rem 1.8rem; box-shadow: 0 0 0 .5rem rgb(255 255 255 / .06); }
+.tv-target span, .tv-res-t span { font-size: 1.2rem; text-transform: uppercase; letter-spacing: .2em; font-weight: 700; color: #cfe0d6; }
+.tv-target b { font: 900 13rem/.9 var(--display); font-variant-numeric: tabular-nums; color: #fff; }
+.tv-target small { font-size: 1.1rem; color: #cfe0d6; }
+.tv-clockbox { display: flex; flex-direction: column; align-items: center; gap: .2rem; min-width: 14rem; }
+.tv-clockbox span { font-size: 1.2rem; text-transform: uppercase; letter-spacing: .2em; color: #a9bab0; }
+.tv-clock { font: 900 9rem/1 var(--display); font-variant-numeric: tabular-nums; color: #fff; }
+.tv-clock.low { color: #f26d73; }
+.tv-locked { font: 900 3.4rem/1.05 var(--display); text-transform: uppercase; color: #6cc79a; text-align: center; max-width: 16rem; animation: tvPop .5s ease-out both; }
+.tv-play .tv-lead { margin: 1.2rem 0; }
+.tv-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
+.tv-tiles.c1 { grid-template-columns: minmax(0, 22rem); justify-content: center; }
+.tv-tiles.c2 { grid-template-columns: repeat(2, minmax(0, 22rem)); justify-content: center; }
+.tv-tiles.c3 { grid-template-columns: repeat(3, 1fr); }
+.tv-tiles li { display: flex; align-items: center; gap: .8rem; padding: .8rem 1rem; border-radius: .9rem; background: rgb(255 255 255 / .08); min-width: 0; transition: background .3s; }
+.tv-tiles li.lk { background: rgb(79 181 110 / .22); box-shadow: inset 0 0 0 2px #4fb56e; }
+.tv-tiles li.left { opacity: .45; }
+.tt-who { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.tt-who b { font-size: 1.4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tt-who em { font-style: normal; font-size: 1.05rem; color: #a9bab0; font-weight: 600; }
+.tt-who em.ok { color: #6cc79a; } .tt-who em.out { color: #f26d73; }
+.tt-pts { font: 800 1.8rem/1 var(--display); font-variant-numeric: tabular-nums; }
+/* reveal */
+.tv-res-body { flex: 1; display: flex; gap: 2rem; min-height: 0; }
+.tv-res-main { flex: 1; display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.tv-res-t { display: flex; align-items: baseline; gap: 1rem; }
+.tv-res-t b { font: 900 4.4rem/1 var(--display); color: #fff; }
+.tv-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; align-content: start; }
+.tv-cards.c1 { grid-template-columns: 1fr; } .tv-cards.c3, .tv-cards.c5, .tv-cards.c6 { grid-template-columns: repeat(3, 1fr); }
+.tv-cards.c7, .tv-cards.c8 { grid-template-columns: repeat(4, 1fr); }
+.tv-card { padding: .9rem 1.1rem; border-radius: 1rem; background: rgb(255 255 255 / .08); display: flex; flex-direction: column; gap: .4rem; min-width: 0; animation: tvFlip .6s ease-out both; }
+.tv-card.win { background: rgb(226 179 60 / .18); box-shadow: inset 0 0 0 2px #e2b33c; }
+.tc-head { display: flex; align-items: baseline; gap: .6rem; }
+.tc-head b { font-size: 1.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tc-pts { margin-left: auto; font: 900 2.2rem/1 var(--display); }
+.tc-pos .tc-pts, .tv-table .pos, .tf-rounds .pos { color: #6cc79a; }
+.tc-neg .tc-pts, .tv-table .neg, .tf-rounds .neg { color: #f26d73; }
+.tc-zero .tc-pts, .tv-table .zero, .tf-rounds .zero { color: #a9bab0; }
+.tc-how { font-size: 1.1rem; color: #cfe0d6; font-weight: 600; }
+.tc-picks { display: flex; flex-wrap: wrap; gap: .35rem; }
+.tc-picks span { font-size: .95rem; padding: .2rem .55rem; border-radius: 99px; background: rgb(255 255 255 / .1); }
+.tc-picks b { color: #e2b33c; }
+.tv-cards.c7 .tc-picks span, .tv-cards.c8 .tc-picks span { font-size: .78rem; padding: .15rem .45rem; }
+.tv-cards.c7 .tv-card, .tv-cards.c8 .tv-card { padding: .7rem .8rem; gap: .3rem; }
+.tv-cards.c7 .tc-how, .tv-cards.c8 .tc-how { font-size: .95rem; }
+.tv-res-body:has(.c7, .c8) .tv-table { flex-basis: 16rem; }
+.tv-head { font: 900 2.6rem/1 var(--display); text-transform: uppercase; color: #e2b33c; animation: tvPop .5s ease-out both; margin-left: auto !important; text-align: right; }
+.tv-table { flex: 0 0 20rem; display: flex; flex-direction: column; gap: .8rem; padding: 1.2rem; border-radius: 1rem; background: rgb(255 255 255 / .05); animation: tvIn .5s ease-out both; }
+.tv-table h3 { font: 800 1.5rem/1 var(--display); text-transform: uppercase; letter-spacing: .08em; }
+.tv-table ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+.tv-table li { display: flex; align-items: center; gap: .6rem; font-size: 1.3rem; }
+.tv-table li b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.tv-table small { font-size: 1rem; font-weight: 700; }
+.tt-place { width: 2.6rem; color: #a9bab0; font-weight: 800; flex: none; }
+.tv-table .tt-pts { margin-left: auto; }
+.tv-table .tv-hint { margin-top: auto; font-size: 1rem; }
+/* full time */
+.tv-over { align-items: center; }
+.tv-over .tv-top { align-self: stretch; }
+.tv-trophy { font-size: 5rem; line-height: 1; animation: tvPop .6s ease-out both; }
+.tv-over h1 { font: 900 5rem/1 var(--display); text-transform: uppercase; color: #e2b33c; margin: .6rem 0 1.4rem !important; text-align: center; }
+.tv-final { list-style: none; margin: 0 0 1.4rem; padding: 0; width: min(100%, 52rem); display: flex; flex-direction: column; gap: .5rem; }
+.tv-final li { display: flex; align-items: center; gap: 1rem; padding: .6rem 1.2rem; border-radius: .9rem; background: rgb(255 255 255 / .07); font-size: 1.6rem; animation: tvIn .5s ease-out both; }
+.tv-final li.win { background: rgb(226 179 60 / .2); box-shadow: inset 0 0 0 2px #e2b33c; }
+.tv-final b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tf-place { width: 3rem; color: #a9bab0; font-weight: 800; }
+.tf-rounds { margin-left: auto; display: flex; gap: .4rem; }
+.tf-rounds i { font-style: normal; font-size: .95rem; font-weight: 700; width: 2.6rem; text-align: center; }
+.tf-pts { font: 900 2.2rem/1 var(--display); width: 4rem; text-align: right; }
+@keyframes tvIn { from { opacity: 0; transform: translateY(.8rem); } }
+@keyframes tvPop { from { opacity: 0; transform: scale(.7); } }
+@keyframes tvFlip { from { opacity: 0; transform: rotateX(80deg); } }
+@media (prefers-reduced-motion: reduce) { #tv * { animation-duration: .01ms !important; animation-delay: 0ms !important; } }
 </style>
 
 <div class="wrap" id="app">
@@ -462,6 +578,7 @@ small.by { color: var(--muted); font-weight: 500; font-size: .72rem; }
   <footer class="foot">Career Premier League <span id="foot-stat">goals</span> since 1992, as of <span id="asof"></span>. <button class="linkish" id="foot-rules">How to play and scoring</button></footer>
 </div>
 <div class="toast" id="toast" hidden></div>
+<div id="tv" hidden aria-live="polite"></div>
 
 <div class="overlay" id="rules" hidden>
   <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="rules-title" tabindex="-1">
@@ -848,7 +965,7 @@ const repeatToggle = (on, id) => `<div class="seg" role="group" aria-label="Repe
     <button data-rep="1" id="${id}-1" aria-pressed="${on}">No repeats</button></div>`;
 
 const ART_URL = "https://claude.ai/artifact/TZpB1WfXGKDZwgXCEM4mSX";
-const shareBase = () => /^https?:$/.test(location.protocol) && !/claude/.test(location.hostname) ? location.origin + location.pathname : ART_URL;
+const shareBase = () => /^https?:$/.test(location.protocol) && !/claude/.test(location.hostname) ? location.origin + location.pathname.replace(/tv\/?$/, "") : ART_URL;
 function readChallenge() {
   const m = location.hash.match(/^#g(\d{1,9})r(3|5|10)(x?)(?:s(-?\d{1,3}))?$/);
   return m ? { seed: +m[1], rounds: +m[2], noRepeat: !!m[3], score: m[4] == null ? null : +m[4] } : null;
@@ -1501,6 +1618,7 @@ function renderOnlineSetup() {
     <div class="field"><span class="fl">Players</span>${repeatToggle(!!st.noRepeat, "or")}
       <span class="hint-line">${st.noRepeat ? "Hard: each player can only be used once per match." : "Pick anyone, any round."}</span></div>
     <button class="btn primary" id="online-start">${kind === "live" ? "Make a live room" : "Play my rounds"}</button>
+    ${kind === "live" ? `<button class="btn ghost" id="go-tv">📺 Play on a TV, up to ${TV_MAX} players</button>` : ""}
     ${kind === "live" ? `<div class="field"><label for="room-code">Got a room code?</label><div class="live-join"><input id="room-code" maxlength="12" placeholder="Room code" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><button class="btn ghost" id="code-go">Join</button></div></div>` : ""}
     <p class="hint-line" style="margin:0">🤝 ${acct.profile ? `Matches against signed-in friends are saved. <button class="linkish" id="see-recs">See your records</button>` : `<button class="linkish" data-signin>Sign in</button> to keep your record against each friend.`}</p>
   </section>`;
@@ -1513,6 +1631,7 @@ function renderOnlineSetup() {
   view.querySelectorAll("[data-kind]").forEach(b => b.onclick = () => { save(); st.onlineKind = b.dataset.kind; store.set("h2h", st); renderOnlineSetup(); });
   $("#online-start").onclick = () => { save(); if (kind === "live") liveCreate(); else onlineStart(st.me || "Player 1", n, !!st.noRepeat); };
   const join = () => { const c = cleanCode($("#room-code").value); if (c.length !== 6) { toast("Room codes are 6 letters and numbers"); return; } save(); liveJoinCode(c); };
+  if ($("#go-tv")) $("#go-tv").onclick = () => { save(); setMode("tvstart"); };
   if ($("#code-go")) { $("#code-go").onclick = join; $("#room-code").onkeydown = e => { if (e.key === "Enter") join(); }; }
 }
 
@@ -1841,12 +1960,14 @@ function renderHome() {
       <div class="tags"><span>🔥 Best: ${hl.best.easy} easy · ${hl.best.hard} hard</span></div>
       <span class="play">Play Higher or Lower</span>
     </button>
+    <button class="btn lb-btn" id="go-tv">📺 Play on a TV with friends</button>
     <button class="btn lb-btn" id="go-lb">🏆 Leaderboards</button>
     <p class="home-acct" id="home-acct" ${acct.user ? "hidden" : ""}><button class="linkish">Sign in</button> to save your stats on any phone</p>
   </div>`;
   $("#tile-ot").onclick = () => setMode(store.get("otMode", "solo"));
   $("#tile-hl").onclick = () => { if (hl.run && hl.run.over) hl.run = null; setMode("hl"); };
   $("#go-lb").onclick = () => openLB();
+  $("#go-tv").onclick = () => setMode("tvstart");
 }
 // What "End game" ends in each mode; null when nothing is in progress.
 function activeGame() {
@@ -1869,9 +1990,9 @@ function syncChrome() {
   $("#end-game").hidden = !activeGame();
   const home = mode === "home";
   $("#gamebar").hidden = home;
-  $("#ot-modes").hidden = mode === "hl" || mode === "lb";
-  $("#hl-name").hidden = mode !== "hl" && mode !== "lb";
-  $("#hl-name").textContent = mode === "lb" ? "Leaderboards" : "Higher or lower";
+  $("#ot-modes").hidden = mode === "hl" || mode === "lb" || mode === "tvstart";
+  $("#hl-name").hidden = mode !== "hl" && mode !== "lb" && mode !== "tvstart";
+  $("#hl-name").textContent = mode === "lb" ? "Leaderboards" : mode === "tvstart" ? "Play on a TV" : "Higher or lower";
 }
 function setMode(mo) {
   mode = mo; store.set("mode", mo);
@@ -1885,6 +2006,7 @@ function setMode(mo) {
   else if (mo === "daily") renderDaily();
   else if (mo === "hl") renderHL();
   else if (mo === "lb") renderLB();
+  else if (mo === "tvstart") renderTvStart();
   else if (mo === "solo") renderSolo();
   else if (h2h.live) renderLive();
   else if (h2h.online) renderSolo(h2h.online);
@@ -2321,7 +2443,12 @@ const liveLink = L => `${shareBase()}#L${L.code}~${encodeURIComponent(L.name)}`;
 const liveName = () => (acct.profile && acct.profile.username) || h2h.setup.me || "";
 const packLive = picks => picks === "T" ? "T" : picks.map(p => [p.n, p.g]);
 const unpackLive = v => v === "T" ? "T" : Array.isArray(v) ? v.slice(0, 5).map(([n, g]) => ({ n: String(n).slice(0, 40), g: Math.max(0, Math.min(400, g | 0)) })) : "T";
-const livePlace = n => ["1st", "2nd", "3rd", "4th"][n - 1] || n + "th";
+const livePlace = n => ["1st", "2nd", "3rd"][n - 1] || n + "th";
+// TV rooms (host mode) take up to 8 phones; the TV is the referee and isn't a player.
+const TV_MAX = 8;
+const liveMax = L => L.tv || L.tvRoom ? TV_MAX : LIVE_MAX;
+// In a TV room the first player in is the captain: they start games from their phone.
+const liveCaptain = L => L.tvRoom && L.players[0] && L.players[0].id === myLiveId;
 const liveWho = (L, p) => p.id === myLiveId ? "You" : p.name;
 
 function liveCreate() {
@@ -2355,7 +2482,7 @@ function liveConnect() {
   ch.on("broadcast", { event: "m" }, ({ payload }) => { if (h2h.live === L && payload && payload.from !== myLiveId) liveMsg(L, payload); });
   ch.subscribe(status => {
     if (h2h.live !== L) return;
-    if (status === "SUBSCRIBED") { L.status = "on"; ch.track({ name: L.name, host: L.host, uid: myUid(), at: Date.now() }); if (L.host) hostSync(L); }
+    if (status === "SUBSCRIBED") { L.status = "on"; ch.track({ name: L.name, host: L.host, tv: !!L.tv, uid: myUid(), at: Date.now() }); if (L.host) hostSync(L); }
     else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") L.status = "error";
     if (!L.game || L.status === "error") renderLive();
   });
@@ -2371,6 +2498,7 @@ function liveLeave() {
 // Re-draw: the whole screen in the lobby and at the end; only the player list mid-round,
 // so a half-typed search isn't wiped.
 function liveRefresh(L, full) {
+  if (L.tv) { renderLive(); return; }
   if (mode !== "h2h" || h2h.live !== L) return;
   if (full || !L.game || L.game.phase === "over") renderLive();
   else { liveProgress(L); liveBanner(L); }
@@ -2392,24 +2520,25 @@ function hostSync(L) {
   if (L.hs) { liveMissing(L); return; }
   const guests = Object.keys(L.here).filter(id => id !== myLiveId && !L.here[id].host && !L.kicked.has(id))
     .sort((a, b) => (L.here[a].at || 0) - (L.here[b].at || 0));
-  L.players = [{ id: myLiveId, name: L.name, uid: myUid() },
-    ...guests.slice(0, LIVE_MAX - 1).map(id => ({ id, name: String(L.here[id].name || "Player").slice(0, 16), uid: L.here[id].uid || null }))];
-  L.waiting = Math.max(0, guests.length - (LIVE_MAX - 1));
+  const room = liveMax(L) - (L.tv ? 0 : 1);
+  L.players = [...(L.tv ? [] : [{ id: myLiveId, name: L.name, uid: myUid() }]),
+    ...guests.slice(0, room).map(id => ({ id, name: String(L.here[id].name || "Player").slice(0, 16), uid: L.here[id].uid || null }))];
+  L.waiting = Math.max(0, guests.length - room);
   hostRoom(L);
 }
-const hostRoom = L => liveSend(L, { t: "room", n: L.n, nr: L.noRepeat, pl: L.players.map(p => ({ id: p.id, name: p.name })), kick: [...L.kicked], game: L.gameNo });
+const hostRoom = L => liveSend(L, { t: "room", tv: L.tv ? 1 : 0, n: L.n, nr: L.noRepeat, pl: L.players.map(p => ({ id: p.id, name: p.name })), kick: [...L.kicked], game: L.gameNo });
 function hostKick(L, id) {
   const p = L.players.find(x => x.id === id); if (!p || id === myLiveId) return;
   L.kicked.add(id); hostSync(L); toast(`${p.name} removed`); renderLive();
 }
 function liveStart(L) {
-  if (L.hs || L.players.length < 2) return;
+  if (L.hs || L.players.length < (L.tv ? 1 : 2)) return;
   L.gameNo = (L.gameNo || 0) + 1; L.game = null; L.missing = {};
   L.hs = { game: L.gameNo, g: { seed: 1 + Math.floor(Math.random() * 999999999), n: L.n, nr: L.noRepeat, pl: L.players.map(p => ({ ...p })) },
     k: 0, ph: "play", p: {}, shows: {}, gone: [], all: null, t0: Date.now() };
   hostSend(L);
 }
-function liveToLobby(L) { L.hs = null; L.game = null; stopClock(); hostSync(L); renderLive(); }
+function liveToLobby(L) { L.hs = null; L.game = null; if (!L.tv) stopClock(); hostSync(L); renderLive(); }
 // A player who drops out of the room for more than a few seconds is out of the match.
 function liveMissing(L) {
   const hs = L.hs, now = Date.now(); L.missing = L.missing || {};
@@ -2449,7 +2578,8 @@ function hostStep(L) {
       hs.ph = "result"; hs.t2 = now;
     }
   }
-  if (hs.ph === "result" && (act.every(p => s(p.id)[2]) || now > hs.t2 + 45000)) {
+  const tvWait = L.tv ? tvRevealMs(hs.g.pl.length) : 0;   // give the TV time to reveal everyone
+  if (hs.ph === "result" && ((act.every(p => s(p.id)[2]) && now > hs.t2 + tvWait) || now > hs.t2 + 45000 + tvWait)) {
     if (hs.k + 1 < hs.g.n) Object.assign(hs, { k: hs.k + 1, ph: "play", p: {}, shows: {}, all: null, t0: now });
     else hs.ph = "over";
   }
@@ -2457,7 +2587,8 @@ function hostStep(L) {
 function hostSend(L) {
   const hs = L.hs; if (!hs) return;
   const m = { t: "st", game: hs.game, g: hs.g, k: hs.k, ph: hs.ph, p: hs.p, gone: hs.gone, all: hs.all };
-  liveSend(L, m); liveOnSt(L, m);
+  liveSend(L, m);
+  if (L.tv) tvOnSt(L); else liveOnSt(L, m);
 }
 
 // ---- every player's side (the host too)
@@ -2468,7 +2599,8 @@ function liveMsg(L, m) {
       delete L.here[m.from]; if (!L.hs) { hostSync(L); renderLive(); }
       return;
     }
-    hostRecv(L, m.from, m); return;
+    if (m.t === "cmd") tvCmd(L, m.from, m); else hostRecv(L, m.from, m);
+    return;
   }
   if (!L.hostId || m.from !== L.hostId) return;   // only the host runs the room
   if (m.t === "bye") { L.hostLeft = true; L.hostHere = false; liveRefresh(L, true); }
@@ -2483,10 +2615,11 @@ function liveOnRoom(L, m) {
     if (L.ch) { acct.sb.removeChannel(L.ch); L.ch = null; }
     renderLive(); return;
   }
-  const pl = (Array.isArray(m.pl) ? m.pl : []).slice(0, LIVE_MAX).map(p => ({ id: String(p.id), name: String(p.name || "Player").slice(0, 16) }));
-  const key = JSON.stringify([pl, m.n, m.nr]);
+  const pl = (Array.isArray(m.pl) ? m.pl : []).slice(0, TV_MAX).map(p => ({ id: String(p.id), name: String(p.name || "Player").slice(0, 16) }));
+  const key = JSON.stringify([pl, m.n, m.nr, m.tv]);
+  L.tvRoom = !!m.tv;
   L.players = pl; L.n = m.n; L.noRepeat = !!m.nr; L.watching = false;
-  L.full = !pl.some(p => p.id === myLiveId) && pl.length >= LIVE_MAX;
+  L.full = !pl.some(p => p.id === myLiveId) && pl.length >= liveMax(L);
   if (key !== L.roomKey || !L.seenRoom) { L.roomKey = key; L.seenRoom = true; liveRefresh(L, true); }
 }
 function liveOnSt(L, m) {
@@ -2576,8 +2709,8 @@ function liveBanner(L) {
   el.hidden = !msg; el.querySelector("span").innerHTML = msg;
 }
 const liveGoneHTML = `<p class="live-gone" id="live-gone" hidden><span></span> <button class="linkish" id="live-quit">Leave</button></p>`;
-const liveLobbyList = L => `<ul class="live-pl">${L.players.map((p, i) => `<li class="${p.id === myLiveId ? "me" : ""}"><span class="dot on"></span><b>${esc(liveWho(L, p))}</b>${i === 0 ? `<small class="lp-tag">Host</small>` : ""}${L.host && i > 0 ? `<button class="linkish lp-kick" data-kick="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">Remove</button>` : ""}</li>`).join("")}${
-  Array.from({ length: Math.max(0, LIVE_MAX - L.players.length) }, () => `<li class="empty"><span class="dot"></span>Open spot</li>`).join("")}</ul>`;
+const liveLobbyList = L => `<ul class="live-pl">${L.players.map((p, i) => `<li class="${p.id === myLiveId ? "me" : ""}"><span class="dot on"></span><b>${esc(liveWho(L, p))}</b>${i === 0 ? `<small class="lp-tag">${L.tvRoom ? "Captain" : "Host"}</small>` : ""}${(L.host || liveCaptain(L)) && i > 0 ? `<button class="linkish lp-kick" data-kick="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">Remove</button>` : ""}</li>`).join("")}${
+  Array.from({ length: Math.max(0, (L.tvRoom ? Math.min(TV_MAX, Math.max(4, L.players.length + 1)) : LIVE_MAX) - L.players.length) }, () => `<li class="empty"><span class="dot"></span>Open spot</li>`).join("")}</ul>`;
 function liveRoundMsg(L, res) {
   const best = Math.max(...res.map(x => x.pts)), tops = res.map((x, i) => x.pts === best ? i : -1).filter(i => i >= 0), g = L.game;
   if (tops.length === res.length) return "Dead level";
@@ -2587,13 +2720,18 @@ function liveRoundMsg(L, res) {
 
 function renderLive() {
   const L = h2h.live;
+  if (L && L.tv) { if (mode === "tv") tvRender(L); return; }
   if (!L || mode !== "h2h") return;
   shown = null;
   const back = () => { const o = $("#live-out"); if (o) o.onclick = () => { liveLeave(); renderSetup(); }; };
   if (L.kickedMe) { view.innerHTML = `<section class="panel"><h2>Removed from the room</h2><p class="hint-line">The host removed you from room ${L.code.toUpperCase()}.</p><button class="btn primary" id="live-out">Back</button></section>`; back(); return; }
   // Opened a link: ask for a name, then join.
   if (!L.joined) {
-    view.innerHTML = `<section class="panel"><h2>⚽ You've been challenged</h2>
+    view.innerHTML = L.from === "TV" ? `<section class="panel"><h2>📺 Join the game on the TV</h2>
+      <p class="hint-line" style="margin:0">Room ${L.code.toUpperCase()}. You pick on this phone, and the target, the clock and everyone's picks show up on the TV.</p>
+      <div class="field"><label for="live-me">Your name</label><input id="live-me" maxlength="16" placeholder="Your name" value="${esc(liveName())}"></div>
+      <div class="actions"><button class="btn primary" id="live-join">Join</button><button class="btn ghost" id="live-no">Not now</button></div></section>`
+      : `<section class="panel"><h2>⚽ You've been challenged</h2>
       <p style="margin:0"><b>${esc(L.from || "A friend")}</b> wants to play you live. Who has the better ball knowledge?</p>
       <p class="hint-line" style="margin:0">Everyone gets the same target and picks 3 to 5 Premier League players whose career goals add up as close to it as you can, without going over. 60 seconds a round, up to 4 players, and you see each other's picks once everyone has locked in.</p>
       <div class="field"><label for="live-me">Your name</label><input id="live-me" maxlength="16" placeholder="Your name" value="${esc(liveName())}"></div>
@@ -2637,14 +2775,24 @@ function renderLive() {
       const body = L.hostLeft ? `<p class="live-gone">${esc(L.hostName || "The host")} has closed the room.</p>`
         : lost ? `<div class="live-who"><span class="dot"></span>${stale ? `No room open with code <b>${CODE}</b> yet. Check the code, or ask your friend to open the room.` : `Looking for room <b>${CODE}</b>…`}</div>`
         : L.watching ? `<div class="live-who"><span class="dot on"></span>A match is already going in this room. You'll be in the next one if there's space.</div>`
-        : L.full ? `<div class="live-who"><span class="dot"></span>This room is full (${LIVE_MAX} players). You'll get in if someone leaves.</div>`
-        : `<div class="field"><span class="fl">Players ${L.players.length}/${LIVE_MAX}</span>${liveLobbyList(L)}</div>
-           <div class="live-who"><span class="dot on"></span>Waiting for ${esc(L.hostName || "the host")} to start… ${L.n || 5} rounds, 60 seconds each.</div>`;
-      view.innerHTML = `<section class="panel"><h2>Live room</h2>
+        : L.full ? `<div class="live-who"><span class="dot"></span>This room is full (${liveMax(L)} players). You'll get in if someone leaves.</div>`
+        : liveCaptain(L) ? `<div class="field"><span class="fl">Players ${L.players.length}/${liveMax(L)}</span>${liveLobbyList(L)}</div>
+           <div class="field"><span class="fl">Rounds</span><div class="seg" role="group" aria-label="Number of rounds">
+             ${[3, 5, 10].map(k => `<button data-n="${k}" aria-pressed="${(L.n || 5) === k}">${k} rounds</button>`).join("")}</div>
+             <span class="hint-line">You're the captain, so you start the game. Everyone else watches the TV and picks on their phone.</span></div>
+           <div class="actions"><button class="btn go" id="live-go">Start game</button></div>`
+        : `<div class="field"><span class="fl">Players ${L.players.length}/${liveMax(L)}</span>${liveLobbyList(L)}</div>
+           <div class="live-who"><span class="dot on"></span>${L.tvRoom ? `Waiting for ${esc(L.players[0] ? L.players[0].name : "the captain")} to start the game on their phone… Keep an eye on the TV.` : `Waiting for ${esc(L.hostName || "the host")} to start… ${L.n || 5} rounds, 60 seconds each.`}</div>`;
+      view.innerHTML = `<section class="panel"><h2>${L.tvRoom ? "📺 TV room" : "Live room"}</h2>
         <div class="live-code"><span>Room</span><b>${CODE}</b></div>
         ${body}
         <p class="hint-line" style="margin:0">Keep this page open. Everyone gets the same target at the same time.</p>
         <button class="btn ghost" id="live-out">Leave</button></section>`;
+      if (liveCaptain(L)) {
+        $("#live-go").onclick = () => { liveSend(L, { t: "cmd", c: "start" }); const b = $("#live-go"); b.disabled = true; b.textContent = "Starting…"; };
+        view.querySelectorAll("[data-n]").forEach(b => b.onclick = () => { L.n = +b.dataset.n; liveSend(L, { t: "cmd", c: "n", n: L.n }); renderLive(); });
+        view.querySelectorAll("[data-kick]").forEach(b => b.onclick = () => liveSend(L, { t: "cmd", c: "kick", id: b.dataset.kick }));
+      }
     }
     back(); return;
   }
@@ -2670,10 +2818,11 @@ function renderLive() {
         }).join("")}</ol>
         <p class="hint-line rec-note" style="margin:0">${rec}</p>
         <div class="actions">${L.host ? `<button class="btn go" id="live-again">New game</button><button class="btn ghost" id="live-out">Close room</button>`
-          : `<button class="btn ghost" id="live-out">Leave</button>`}</div>
-        ${L.host ? `<p class="hint-line" style="margin:0">New game takes everyone back to the room, where you can add or remove players.</p>` : `<p class="hint-line" style="margin:0">Stay here and you'll join ${esc(L.hostName || "the host")}'s next game.</p>`}
+          : L.tvRoom ? `<button class="btn go" id="live-again">Play again</button><button class="btn ghost" id="live-out">Leave</button>` : `<button class="btn ghost" id="live-out">Leave</button>`}</div>
+        ${L.host ? `<p class="hint-line" style="margin:0">New game takes everyone back to the room, where you can add or remove players.</p>` : L.tvRoom ? `<p class="hint-line" style="margin:0">Play again takes everyone back to the room on the TV.</p>` : `<p class="hint-line" style="margin:0">Stay here and you'll join ${esc(L.hostName || "the host")}'s next game.</p>`}
       </section></div>`;
     if (L.host) $("#live-again").onclick = () => liveToLobby(L);
+    else if (L.tvRoom) $("#live-again").onclick = () => { liveSend(L, { t: "cmd", c: "lobby" }); const b = $("#live-again"); b.disabled = true; b.textContent = "Back to the room…"; };
     $("#live-out").onclick = () => { liveLeave(); setMode("h2h"); };
     const q = $("#live-quit"); if (q) q.onclick = () => { liveLeave(); setMode("h2h"); };
     liveBanner(L);
@@ -2681,7 +2830,7 @@ function renderLive() {
   }
   const r = g.rounds[g.rounds.length - 1], last = g.rounds.length === g.n;
   view.innerHTML = `<div style="display:flex;flex-direction:column;gap:14px">${liveGoneHTML}
-    <div class="challenge"><b>Live · ${g.pl.length} players</b> Same target, 60 seconds. Picks show when everyone has locked in.</div>
+    <div class="challenge"><b>${L.tvRoom ? "📺 TV" : "Live"} · ${g.pl.length} players</b> ${L.tvRoom ? "Pick on here, watch the reveal on the TV." : "Same target, 60 seconds. Picks show when everyone has locked in."}</div>
     <section class="stats three" aria-label="Score">
       <div class="stat"><b>${g.rounds.length}/${g.n}</b><span>Round</span></div>
       <div class="stat"><b>${num(g.pts[me])}</b><span>Your points</span></div>
@@ -2727,18 +2876,296 @@ function renderLive() {
   }
 }
 
+// ---------------------------------------------------------------- TV screen (host mode)
+// A TV, laptop or Chromecast shows the game for a group; everyone plays on their own phone.
+// The TV page (/tv/) makes a live room and is its referee (the same code a host phone runs,
+// with no player of its own). Phones join by scanning the QR code or typing the room code.
+// The first phone in is the captain: it starts games and can remove players. The TV shows
+// the target, the clock and who's locked in (never who they picked), then reveals everyone's
+// picks one by one, worst to best, and the table.
+// Getting it onto the TV: Cast (Google Cast receiver app, needs CAST_APP_ID), the browser's own
+// Presentation API (Chrome on a computer), or just open /tv/ on the TV's browser or a laptop.
+const CAST_APP_ID = "";   // Google Cast receiver app id from the Cast developer console; empty = no Cast button
+const CAST_NS = "urn:x-cast:io.github.ontargetgame.tv";
+const tvUrl = code => shareBase() + "tv/" + (code ? "#" + code : "");
+const tvJoinLink = L => `${shareBase()}#L${L.code}~TV`;
+const TV_PAGE = /\/tv\/?$/.test(location.pathname) || /^#tv$/.test(location.hash);
+const tvRevealMs = n => 1600 * n + 2600;   // how long the TV takes to reveal everyone's picks
+const tv = { key: "", clock: null, qr: false, cast: { sdk: false, ctx: null, pres: null, avail: false, code: "" } };
+const TV_LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#2a7a5f"/><circle cx="16" cy="16" r="10.5" fill="#0e1613"/><circle cx="16" cy="16" r="6" fill="#e0454d"/><circle cx="16" cy="16" r="2.2" fill="#0e1613"/></svg>';
+
+function tvBoot() {
+  const h = location.hash.match(/^#([a-z0-9]{6})$/);
+  tvStart(h ? h[1] : "");
+  if (new URLSearchParams(location.search).has("cast")) castReceiver();
+  // Keep a laptop screen from going to sleep mid-game.
+  const lock = () => { if (navigator.wakeLock && document.visibilityState === "visible") navigator.wakeLock.request("screen").catch(() => {}); };
+  lock(); document.addEventListener("visibilitychange", lock);
+}
+function tvStart(code) {
+  if (h2h.live) liveLeave();
+  mode = "tv"; document.documentElement.classList.add("tvmode");
+  $("#app").hidden = true; $("#tv").hidden = false;
+  h2h.live = { code: code || newCode(), host: true, tv: true, joined: true, n: 5, noRepeat: false,
+    name: "The TV", kicked: new Set(), players: [], gameNo: 0 };
+  history.replaceState(null, "", location.pathname + location.search);
+  tv.key = "";
+  if (!tv.qr) {
+    tv.qr = true;
+    const s = document.createElement("script"); s.src = "vendor/qrcode-generator-2.0.4.js";
+    s.onload = () => { tv.key = ""; if (h2h.live) tvRender(h2h.live); };
+    document.head.appendChild(s);
+  }
+  liveConnect(); tvRender(h2h.live);
+  clearInterval(tv.clock); tv.clock = setInterval(tvClock, 250);
+}
+// The Cast receiver: the Chromecast loads /tv/?cast. A phone that casts says hello and gets the room code back.
+function castReceiver() {
+  const s = document.createElement("script");
+  s.src = "https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js";
+  s.onload = () => {
+    try {
+      const ctx = cast.framework.CastReceiverContext.getInstance();
+      ctx.addCustomMessageListener(CAST_NS, e => {
+        if (h2h.live) ctx.sendCustomMessage(CAST_NS, e.senderId, { code: h2h.live.code });
+      });
+      const o = new cast.framework.CastReceiverOptions();
+      o.disableIdleTimeout = true; o.customNamespaces = { [CAST_NS]: cast.framework.system.MessageType.JSON };
+      ctx.start(o);
+    } catch {}
+  };
+  document.head.appendChild(s);
+}
+// Phone commands to the TV: the captain runs the lobby; anyone can go again once a game is over.
+function tvCmd(L, from, m) {
+  if (!L.tv) return;
+  if (m.c === "lobby") { if (L.hs && L.hs.ph === "over" && L.hs.g.pl.some(p => p.id === from)) liveToLobby(L); return; }
+  if (L.hs || !L.players[0] || from !== L.players[0].id) return;
+  if (m.c === "start") liveStart(L);
+  else if (m.c === "n" && [3, 5, 10].includes(m.n)) { L.n = m.n; hostRoom(L); tvRender(L); }
+  else if (m.c === "kick") hostKick(L, String(m.id));
+}
+// The TV keeps its own copy of each round's results to show.
+function tvOnSt(L) {
+  const hs = L.hs; if (!hs) return;
+  if (!L.tvg || L.tvg.game !== hs.game) L.tvg = { game: hs.game, targets: gameTargets(hs.g.seed, hs.g.n), rounds: [], pts: hs.g.pl.map(() => 0) };
+  const t = L.tvg;
+  if ((hs.ph === "result" || hs.ph === "over") && hs.all && !t.rounds[hs.k]) {
+    const T = t.targets[hs.k], all = hs.g.pl.map(p => unpackLive(hs.all[p.id]));
+    const res = all.map(x => liveRes(T, x));
+    t.before = t.pts.slice();
+    res.forEach((x, i) => { t.pts[i] += x.pts; });
+    t.rounds[hs.k] = { target: T, all, res };
+  }
+  tvRender(L);
+}
+const tvQR = text => {
+  if (!window.qrcode) return "";
+  const q = window.qrcode(0, "M"); q.addData(text); q.make();
+  return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+};
+const tvSite = () => shareBase().replace(/^https?:\/\//, "").replace(/\/$/, "");
+const tvPlace = (pts, i) => 1 + pts.filter(v => v > pts[i]).length;
+
+function tvRender(L) {
+  if (mode !== "tv" || h2h.live !== L) return;
+  const el = $("#tv"), hs = L.hs;
+  const key = !acct.sb && acct.state === "off" ? "off" : !acct.sb || !L.status || L.status === "connecting" ? "conn"
+    : L.status === "error" ? "err" : !hs ? "lobby" : `${hs.game}.${hs.k}.${hs.ph}`;
+  if (key !== tv.key) { tv.key = key; el.innerHTML = tvHTML(L, key); }
+  tvParts(L);
+}
+function tvHTML(L, key) {
+  const CODE = L.code.toUpperCase(), hs = L.hs;
+  const msg = (h, p) => `<div class="tv-msg"><div class="tv-brand">${TV_LOGO} On Target</div><h1>${h}</h1><p>${p}</p></div>`;
+  if (key === "off") return msg("Can't connect", "The TV needs an internet connection to run the game. Check the Wi-Fi and reload.");
+  if (key === "conn") return msg("Getting the room ready…", "One moment.");
+  if (key === "err") return msg("Connection lost", "Couldn't reach the game server. Reload this page to make a new room.");
+  if (!hs) return `<div class="tv-lobby">
+      <div class="tv-join">
+        <div class="tv-brand">${TV_LOGO} On Target</div>
+        <h1>Hit the Target</h1>
+        <p class="tv-lead">Grab your phone and scan to join</p>
+        <div class="tv-qr">${tvQR(tvJoinLink(L))}</div>
+        <p class="tv-or">or go to <b>${esc(tvSite())}</b> › Head-to-head › Online › Live and type</p>
+        <div class="tv-code">${CODE}</div>
+      </div>
+      <div class="tv-side">
+        <h2>Players <span id="tv-count"></span></h2>
+        <ul class="tv-plist" id="tv-players"></ul>
+        <p class="tv-hint" id="tv-hint"></p>
+        <div class="tv-how"><b>How it works</b><span>Everyone gets the same target. Pick 3 to 5 Premier League players on your phone whose career goals add up as close to it as you can, without going over. 60 seconds a round. The picks are revealed here.</span></div>
+      </div>
+    </div>`;
+  const t = L.tvg, k = hs.k, n = hs.g.n, T = t.targets[k];
+  const top = `<div class="tv-top"><div class="tv-brand sm">${TV_LOGO} On Target</div><div class="tv-round">Round ${k + 1} of ${n}</div><div class="tv-room">Room <b>${CODE}</b></div></div>`;
+  if (hs.ph === "play" || hs.ph === "reveal") return `<div class="tv-play">${top}
+      <div class="tv-mid">
+        <div class="tv-target"><span>Target</span><b>${T}</b><small>Scores within ${zone(T)}</small></div>
+        <div class="tv-clockbox">${hs.ph === "play" ? `<div class="tv-clock" id="tv-clock">60</div><span>seconds</span>` : `<div class="tv-locked">Everyone's locked in!</div>`}</div>
+      </div>
+      <p class="tv-lead">${hs.ph === "play" ? "Pick 3 to 5 players on your phone, then lock in" : "Here come the picks…"}</p>
+      <ul class="tv-tiles" id="tv-players"></ul></div>`;
+  if (hs.ph === "result") {
+    const r = t.rounds[k]; if (!r) return msg("Here come the picks…", "");
+    const order = hs.g.pl.map((p, i) => i).sort((a, b) => r.res[a].pts - r.res[b].pts || r.res[a].total - r.res[b].total);
+    const best = Math.max(...r.res.map(x => x.pts)), tops = r.res.map((x, i) => x.pts === best ? i : -1).filter(i => i >= 0);
+    const head = tops.length === r.res.length && r.res.length > 1 ? "Dead level" : tops.length > 1 ? `${tops.map(i => esc(hs.g.pl[i].name)).join(" & ")} share the round` : `${esc(hs.g.pl[tops[0]].name)} takes the round`;
+    const step = 1600, end = step * order.length + 400;
+    const cards = order.map((i, j) => {
+      const x = r.res[i], picks = Array.isArray(r.all[i]) ? r.all[i] : [];
+      const how = x.timeout ? "Out of time" : x.blank ? "Blank: two players on 0" : `${x.total} · ${x.label}, ${gapText(x)}`;
+      return `<li class="tv-card tc-${tone(x.pts)}${tops.includes(i) && best > 0 ? " win" : ""}" style="animation-delay:${j * step}ms">
+        <div class="tc-head"><b>${esc(hs.g.pl[i].name)}</b><span class="tc-pts">${signed(x.pts)}</span></div>
+        <div class="tc-how">${how}</div>
+        ${picks.length ? `<div class="tc-picks">${picks.map(p => `<span>${esc(p.n)} <b>${p.g}</b></span>`).join("")}</div>` : ""}</li>`;
+    }).join("");
+    return `<div class="tv-res">${top}
+      <div class="tv-res-body">
+        <div class="tv-res-main">
+          <div class="tv-res-t"><span>Target</span><b>${T}</b><h2 class="tv-head" style="animation-delay:${end}ms">${head}</h2></div>
+          <ol class="tv-cards c${Math.min(order.length, 8)}">${cards}</ol>
+        </div>
+        <div class="tv-table" style="animation-delay:${end}ms"><h3>Table</h3><ol id="tv-table">${tvTable(hs, t, r)}</ol>
+          <p class="tv-hint" id="tv-ready"></p></div>
+      </div></div>`;
+  }
+  // Game over.
+  const order = hs.g.pl.map((p, i) => i).sort((a, b) => t.pts[b] - t.pts[a]), w = t.pts[order[0]], winners = order.filter(i => t.pts[i] === w);
+  const head = winners.length === order.length && order.length > 1 ? "It's a draw" : winners.length > 1 ? `${winners.map(i => esc(hs.g.pl[i].name)).join(" & ")} tie for 1st` : `${esc(hs.g.pl[winners[0]].name)} wins!`;
+  return `<div class="tv-over">${top.replace(/Round \d+ of \d+/, "Full time")}
+    <div class="tv-trophy">🏆</div><h1>${head}</h1>
+    <ol class="tv-final">${order.map(i => `<li class="${t.pts[i] === w ? "win" : ""}"><span class="tf-place">${livePlace(tvPlace(t.pts, i))}</span><b>${esc(hs.g.pl[i].name)}</b>
+      <span class="tf-rounds">${t.rounds.map(r => r ? `<i class="${tone(r.res[i].pts)}">${signed(r.res[i].pts)}</i>` : "").join("")}</span><span class="tf-pts">${num(t.pts[i])}</span></li>`).join("")}</ol>
+    <p class="tv-lead">Tap <b>Play again</b> on any phone to go back to the room</p></div>`;
+}
+function tvTable(hs, t, r) {
+  const order = hs.g.pl.map((p, i) => i).sort((a, b) => t.pts[b] - t.pts[a]);
+  return order.map(i => `<li><span class="tt-place">${livePlace(tvPlace(t.pts, i))}</span><b>${esc(hs.g.pl[i].name)}</b>${r ? `<small class="${tone(r.res[i].pts)}">${signed(r.res[i].pts)}</small>` : ""}<span class="tt-pts">${num(t.pts[i])}</span></li>`).join("");
+}
+// The parts that change without a new screen: who's in, and what everyone is up to.
+function tvParts(L) {
+  const hs = L.hs, el = $("#tv-players");
+  if (!hs) {
+    if (!el) return;
+    const max = TV_MAX, pl = L.players;
+    $("#tv-count").textContent = `${pl.length}/${max}`;
+    el.innerHTML = pl.map((p, i) => `<li><span class="tv-av">${esc(p.name.slice(0, 1).toUpperCase())}</span><b>${esc(p.name)}</b>${i === 0 ? `<small>Captain</small>` : ""}</li>`).join("")
+      + Array.from({ length: Math.max(0, Math.min(max, Math.max(4, pl.length + 1)) - pl.length) }, () => `<li class="empty"><span class="tv-av">+</span>Waiting for a player…</li>`).join("");
+    $("#tv-hint").innerHTML = !pl.length ? "The first person to join is the captain, and starts the game from their phone."
+      : `<b>${esc(pl[0].name)}</b> is the captain. Start the game from your phone when everyone's in. ${L.n} rounds.${L.waiting ? ` The room is full: ${L.waiting} more waiting.` : ""}`;
+    return;
+  }
+  if (hs.ph === "result") {
+    const r = $("#tv-ready"); if (!r) return;
+    const act = hs.g.pl.filter(p => !hs.gone.includes(p.id)), ready = act.filter(p => (hs.p[p.id] || [])[2]).length;
+    r.textContent = ready ? `${ready} of ${act.length} ready for the ${hs.k + 1 < hs.g.n ? "next round" : "final result"}` : "";
+    return;
+  }
+  if (!el || (hs.ph !== "play" && hs.ph !== "reveal")) return;
+  const t = L.tvg;
+  el.className = `tv-tiles c${Math.min(hs.g.pl.length, 8)}`;
+  el.innerHTML = hs.g.pl.map((p, i) => {
+    const s = hs.p[p.id] || [0, 0, 0], out = hs.gone.includes(p.id);
+    const what = out ? `<em class="out">Left</em>` : s[1] ? `<em class="ok">Locked in ✓</em>` : `<em>${s[0] ? `${s[0]} picked` : "Thinking…"}</em>`;
+    return `<li class="${s[1] && !out ? "lk" : ""}${out ? " left" : ""}"><span class="tv-av">${esc(p.name.slice(0, 1).toUpperCase())}</span><span class="tt-who"><b>${esc(p.name)}</b>${what}</span><span class="tt-pts">${num(t.pts[i])}</span></li>`;
+  }).join("");
+}
+function tvClock() {
+  const L = h2h.live, el = $("#tv-clock");
+  if (!L || !L.tv || !L.hs || !el) return;
+  const left = Math.max(0, L.hs.t0 + LIVE_SECS * 1000 - Date.now()), s = Math.ceil(left / 1000);
+  if (el.textContent !== String(s)) el.textContent = s;
+  el.classList.toggle("low", s <= 10);
+}
+
+// ---- the phone side: "Play on a TV"
+function renderTvStart() {
+  const c = tv.cast, st = h2h.setup;
+  if (!c.code) c.code = newCode();
+  const canCast = c.sdk || c.avail;
+  view.innerHTML = `<section class="panel"><h2>📺 Play on a TV</h2>
+    <p class="hint-line" style="margin:0">Put the game on a big screen for a group. Everyone scans the code on the TV and picks on their own phone, up to ${TV_MAX} players. The TV shows the target, the clock and the big reveal.</p>
+    ${canCast ? `<div class="field"><label for="me">Your name</label><input id="me" maxlength="16" placeholder="Your name" value="${esc(liveName())}" ${acct.profile ? "disabled" : ""}></div>` : ""}
+    ${canCast ? `<button class="btn primary" id="tv-cast">📡 Cast to TV</button><span class="hint-line">Your TV and phone need to be on the same Wi-Fi. Your phone becomes a player, and you're the captain.</span>` : ""}
+    <div class="field"><span class="fl">${canCast ? "Or open it on the TV" : "Open it on the TV"}</span>
+      <div class="tv-url">${esc(tvSite())}/tv</div>
+      <span class="hint-line">Type this into the TV's web browser, or open it on a laptop plugged into the TV. Then scan the code that comes up.</span></div>
+    <div class="actions"><button class="btn ghost" id="tv-copy">Copy TV link</button><button class="btn ghost" id="tv-here">Use this screen as the TV</button></div>
+    <p class="hint-line" style="margin:0">Don't mirror your phone's screen to the TV: everyone would see your picks.${/iPhone|iPad/.test(navigator.userAgent) ? " iPhones can't cast from the browser, so use the TV's browser or a laptop." : ""}</p>
+  </section>`;
+  const save = () => { if (!acct.profile && $("#me")) { st.me = $("#me").value.trim(); store.set("h2h", st); } };
+  if ($("#me")) $("#me").oninput = save;
+  $("#tv-copy").onclick = () => copy(tvUrl(), null);
+  $("#tv-here").onclick = () => { location.href = tvUrl(); };
+  if (canCast) $("#tv-cast").onclick = () => { save(); castGo(); };
+  castInit();
+}
+function tvJoin(code) {
+  mode = "h2h";
+  liveJoinCode(code);
+  setMode("h2h");
+}
+// Look for a way to cast: the Google Cast SDK (needs CAST_APP_ID; Chrome on Android or a computer),
+// otherwise the Presentation API (Chrome on a computer can show any page on a Chromecast).
+function castInit() {
+  const c = tv.cast, redraw = () => { if (mode === "tvstart") renderTvStart(); };
+  if (c.tried) return; c.tried = true;
+  const ua = navigator.userAgent;
+  if (CAST_APP_ID && /Chrome\//.test(ua) && !/iPhone|iPad|CriOS|EdgiOS/.test(ua)) {
+    window.__onGCastApiAvailable = ok => {
+      if (!ok) return;
+      try {
+        const ctx = cast.framework.CastContext.getInstance();
+        ctx.setOptions({ receiverApplicationId: CAST_APP_ID, autoJoinPolicy: chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED });
+        c.ctx = ctx; c.sdk = true; redraw();
+      } catch {}
+    };
+    const s = document.createElement("script");
+    s.src = "https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1";
+    document.head.appendChild(s);
+    return;
+  }
+  if (window.PresentationRequest && /^https:/.test(location.protocol)) {
+    try {
+      c.pres = new PresentationRequest([tvUrl(c.code)]);
+      c.pres.getAvailability().then(a => { const up = () => { if (c.avail !== a.value) { c.avail = a.value; redraw(); } }; up(); a.onchange = up; }).catch(() => {});
+    } catch {}
+  }
+}
+async function castGo() {
+  const c = tv.cast;
+  if (c.sdk) {
+    try { await c.ctx.requestSession(); } catch (e) { if (e !== "cancel") toast("Couldn't connect to the TV"); return; }
+    const ses = c.ctx.getCurrentSession(); if (!ses) return;
+    ses.addMessageListener(CAST_NS, (ns, msg) => {
+      let d; try { d = typeof msg === "string" ? JSON.parse(msg) : msg; } catch { return; }
+      const code = cleanCode(d && d.code);
+      if (code.length === 6 && !(h2h.live && h2h.live.code === code)) tvJoin(code);
+    });
+    const hello = () => { if (!(h2h.live && h2h.live.joined)) ses.sendMessage(CAST_NS, { t: "hello" }).catch(() => {}); };
+    hello(); setTimeout(hello, 2500); setTimeout(hello, 6000);   // the TV page may still be loading
+    toast("Casting… the room code is on its way");
+    return;
+  }
+  if (c.pres) {
+    try { await c.pres.start(); tvJoin(c.code); } catch (e) { if (e && e.name !== "NotAllowedError" && e.name !== "AbortError") toast("Couldn't connect to the TV"); }
+  }
+}
+
 if (!ALL.length) view.innerHTML = `<section class="panel"><h2>Player list missing</h2><p class="hint-line">players.js didn't load, so there's nobody to pick.</p></section>`;
 else {
   const ch = readChallenge(), inv = readMatch(), tl = readTeamLink(), lv = readLive();
+  if (TV_PAGE) tvBoot(); else
   if (lv) { h2h.live = lv; setMode("h2h"); } else
   if (tl) { h2h.teamLink = tl; setMode("h2h"); }
   else if (inv) { h2h.invite = inv; setMode("h2h"); }
   else if (ch) { mode = "solo"; soloStart(ch); setMode("solo"); }
   else setMode("home");
 }
-if (!store.get("seenRules", false)) openRules();
+if (!store.get("seenRules", false) && !TV_PAGE) openRules();
 // A shared link opened in this same tab only changes the hash, so load it properly.
-addEventListener("hashchange", () => { if (/^#[gmtL]/.test(location.hash)) location.reload(); });
+addEventListener("hashchange", () => { if (!TV_PAGE && /^#[gmtL]/.test(location.hash)) location.reload(); });
 })();
 </script>
 
