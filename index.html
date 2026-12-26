@@ -354,6 +354,14 @@ small.by { color: var(--muted); font-weight: 500; font-size: .72rem; }
 .challenge.team-t0, .challenge.team-t1 { border-left: 5px solid var(--tc); }
 .tv-next { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 12px; background: var(--board); color: var(--board-ink); }
 .tv-next span { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; opacity: .85; } .tv-next b { font: 800 1.4rem/1.1 var(--display); } .tv-next small { font-size: .85rem; opacity: .9; }
+.hl-q { margin: 0; font: 900 1.7rem/1.1 var(--display); text-transform: uppercase; text-align: center; }
+.hl-picks { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.hl-pick { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 18px 16px; border-radius: 16px; border: 3px solid var(--board-text); background: var(--board); color: var(--board-ink); font: inherit; cursor: pointer; text-align: center; touch-action: manipulation; }
+.hl-pick.ask { background: var(--surface); color: var(--ink); }
+.hl-pick:active { transform: scale(.98); } .hl-pick:disabled { opacity: .55; }
+.hl-pick .hp-n { font: 900 1.9rem/1.05 var(--display); text-transform: uppercase; } .hl-pick .hp-m { font-size: .85rem; opacity: .8; }
+.hl-pick .hp-v { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; opacity: .85; } .hl-pick .hp-v b { font: 900 1.8rem/1 var(--display); letter-spacing: 0; margin-right: 4px; }
+.hl-or { text-align: center; font: 800 1rem/1 var(--display); text-transform: uppercase; color: var(--muted); }
 .tv-set { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 10px; }
 .tv-set summary { cursor: pointer; font-weight: 600; color: var(--muted); font-size: .9rem; }
 .tv-set[open] { gap: 12px; } .tv-set > .field { margin-top: 8px; }
@@ -634,6 +642,7 @@ html.tvmode body { background: radial-gradient(120% 90% at 50% 0%, #17392d 0%, #
 .tv-intro h1 { font: 900 4.4rem/1 var(--display); text-transform: uppercase; color: #fff; text-align: center; margin: .4rem 0 1.6rem !important; }
 .tv-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; flex: 1 0 auto; align-content: start; }
 .tv-steps li { display: flex; flex-direction: column; gap: .7rem; padding: 1.6rem; border-radius: 1.2rem; background: rgb(255 255 255 / .08); animation: tvIn .6s ease-out both; }
+.tv-hlc.more .hv b { color: #6cc79a; }
 .tv-steps li > span { font-size: 3.4rem; line-height: 1; } .tv-steps b { font: 900 2.2rem/1.05 var(--display); text-transform: uppercase; color: #fff; } .tv-steps small { font-size: 1.3rem; line-height: 1.4; color: #cfe0d6; }
 .tv-introbar { height: .6rem; border-radius: 99px; background: rgb(255 255 255 / .1); overflow: hidden; margin: 1.4rem 0 .8rem; }
 .tv-introbar i { display: block; height: 100%; background: #e2b33c; transform-origin: left; animation: tvBar linear both; }
@@ -2943,12 +2952,12 @@ const liveMode = L => L.gk === "hl" ? "hl" : L.tm ? "team" : "ot";
 const INTRO_MS = 15000;
 const GAME_INFO = {
   ot: { icon: "🎯", name: "Hit the Target", line: "Pick players whose career PL goals add up as close to the target as you can." },
-  hl: { icon: "↕️", name: "Higher or Lower", line: "A knockout: more or fewer PL appearances? Get one wrong and you're out." }
+  hl: { icon: "↕️", name: "Higher or Lower", line: "A knockout: who has more PL appearances? Pick wrong and you're out." }
 };
 const gameSteps = (v, tm) => v === "hl" ? [
   ["📺", "Take turns", "When it's your go, the TV shows two players. You can see the first one's Premier League appearances."],
-  ["📱", "Higher or lower?", "On your phone, say if the second player has made more or fewer appearances. You've got 10 seconds."],
-  ["❌", "Wrong and you're out", "Get it wrong or run out of time and you're out at the end of the lap. It gets harder each lap. Last one standing wins."]
+  ["📱", "Who has more?", "On your phone, tap the player you think has made more Premier League appearances. You've got 10 seconds."],
+  ["❌", "Wrong and you're out", "Pick wrong or run out of time and you're out at the end of the lap. It gets harder each lap. Last one standing wins."]
 ] : [
   ["🎯", "A target appears", "Everyone gets the same target number on the TV, say 50."],
   ["📱", tm ? "One pick each" : "Pick 3 to 5 players", tm ? "On your phone, each of you picks one Premier League player. Your team's career PL goals add up. Goals stay hidden until the reveal." : "On your phone, pick players whose career PL goals add up as close to the target as you can. Goals stay hidden until the reveal. 60 seconds."],
@@ -3789,7 +3798,7 @@ function renderLiveHL(L) {
   const a = h.turn && ALL[h.turn.a], b = h.turn && ALL[h.turn.b];
   const ctl = liveIsCaptainNow(L) && m.ph !== "over" ? `<div class="live-ctl"><button class="btn ghost" id="live-pz">${L.paused ? "▶ Resume" : "⏸ Pause"}</button><button class="btn ghost" id="live-stop">■ Stop the game</button></div>` : "";
   const list = `<ul class="live-strip">${pl.map(p => { const s = hlStatus(h, p.id); return `<li class="${p.id === myLiveId ? "me" : ""}${s === "gone" ? " left" : ""}"><span class="ls-who"><b>${esc(liveWho(L, p))}</b><span class="lp-st">${
-    s === "gone" ? `<em class="out">Out</em>` : s === "out" ? `<em class="out">Wrong this lap</em>` : h.turn && h.turn.id === p.id && m.ph !== "over" ? `<em class="ok">Their go</em>` : `<em>Still in</em>`}</span></span></li>`; }).join("")}</ul>`;
+    s === "gone" ? `<em class="out">Out</em>` : s === "out" ? `<em class="out">Wrong this lap</em>` : h.turn && h.turn.id === p.id && m.ph !== "over" ? `<em class="ok">${p.id === myLiveId ? "Your go" : "Their go"}</em>` : `<em>Still in</em>`}</span></span></li>`; }).join("")}</ul>`;
   let body;
   if (m.ph === "over") {
     const w = h.winner, order = [...h.out].reverse();
@@ -3799,20 +3808,21 @@ function renderLiveHL(L) {
         order.map((o, i) => `<li class="${o.id === myLiveId ? "me" : ""}"><span class="lp-place">${livePlace(i + 1 + (w ? 1 : 0) + (m.stop ? h.alive.filter(id => id !== w).length : 0))}</span><b>${esc(hlWho(pl, o.id))}</b><span class="lp-pts">lap ${o.lap + 1}</span></li>`).join("")}</ol>
         <div class="actions"><button class="btn go" id="live-again">Play again</button><button class="btn ghost" id="live-out">Leave</button></div></section>`;
   } else if (my && m.ph === "turn" && !L.paused) {
-    body = `<div class="challenge"><b>Your go!</b> Has ${esc(b.n)} made more or fewer Premier League appearances than ${esc(a.n)}?</div>
-      ${hlCard(a, "known", a.a, true)}${hlCard(b, "ask", "?", true)}
-      <div class="clock" id="clock"></div>
-      <div class="hlbtns"><button class="btn up" data-hl="h">▲ Higher</button><button class="btn down" data-hl="l">▼ Lower</button></div>`;
+    // Tap the player you think has more PL appearances (the TV's answer is "is the second one higher?").
+    const pick = (p, v, val) => `<button class="hl-pick${val === "?" ? " ask" : ""}" data-hl="${v}"><span class="hp-n">${esc(p.n)}</span><span class="hp-m">${esc(hlMeta(p, true))}</span><span class="hp-v"><b>${val}</b> PL apps</span></button>`;
+    body = `<div class="clock" id="clock"></div>
+      <h2 class="hl-q">Your go! Who has more PL appearances?</h2>
+      <div class="hl-picks">${pick(a, "l", a.a)}<span class="hl-or">or</span>${pick(b, "h", "?")}</div>`;
   } else if (m.ph === "show" && h.turn) {
-    const ok = h.ans && h.ans.ok, who = my ? "You" : esc(hlWho(pl, h.turn.id));
+    const ok = h.ans && h.ans.ok, who = my ? "You" : esc(hlWho(pl, h.turn.id)), more = b.a > a.a ? b : a, chose = h.ans && !h.ans.timeout ? (h.ans.v === "h" ? b : a) : null;
     body = `<section class="panel"><h2 class="${ok ? "pos" : "neg"}">${ok ? `✓ ${who} got it right` : h.ans && h.ans.timeout ? `⏱ ${who} ran out of time` : `✗ ${who} got it wrong`}</h2>
-      <p class="hint-line" style="margin:0">${esc(b.n)}: ${b.a} apps · ${esc(a.n)}: ${a.a} apps</p></section>`;
+      <p class="hint-line" style="margin:0">${chose ? `${my ? "You" : who} picked ${esc(chose.n)}. ` : ""}${esc(more.n)} has more: ${more.a} apps to ${(more === a ? b : a).a}.</p></section>`;
   } else {
     body = `<section class="panel"><h2>${L.paused ? "⏸ Paused" : me === "gone" ? "You're out" : h.turn ? `${esc(hlWho(pl, h.turn.id))}'s go` : "Get ready"}</h2>
       <p class="hint-line" style="margin:0">${me === "gone" ? "Watch the TV to see who wins." : "Watch the TV. When it's your go, your pair comes up here."}${h.note ? ` ${esc(h.note)}` : ""}</p></section>`;
   }
   view.innerHTML = `<div style="display:flex;flex-direction:column;gap:14px">
-    <div class="challenge"><b>📺 Higher or Lower</b> Lap ${h.lap + 1} · ${h.alive.length} still in. Wrong answer and you're out at the end of the lap.</div>
+    ${my && m.ph === "turn" && !L.paused ? "" : `<div class="challenge"><b>📺 Higher or Lower</b> Lap ${h.lap + 1} · ${h.alive.length} still in. Pick wrong and you're out at the end of the lap.</div>`}
     ${body}${m.ph !== "over" ? list : ""}${ctl}</div>`;
   if ($("#live-pz")) {
     $("#live-pz").onclick = () => liveCtl(L, L.paused ? "resume" : "pause");
@@ -3840,11 +3850,13 @@ function tvHLHTML(L) {
       <p class="tv-lead">Press <b>Back to the room</b>, or tap Play again on any phone</p></div>`;
   }
   const a = ALL[h.turn.a], b = ALL[h.turn.b], show = hs.ph === "show", ok = show && h.ans && h.ans.ok;
+  const chose = show && h.ans && !h.ans.timeout ? h.ans.v : "", more = b.a > a.a ? "b" : "a";
+  const mark = side => !show ? (side === "a" ? "known" : "ask") : `${side === "a" ? "known" : ""} ${side === more ? "more" : ""} ${chose && (chose === "h" ? "b" : "a") === side ? (ok ? "right" : "wrong") : ""}`;
   const card = (p, val, cls) => `<div class="tv-hlc ${cls}"><div class="hn">${esc(p.n)}</div><div class="hm">${esc(hlMeta(p, true))}</div><div class="hv"><b>${val}</b><span>PL apps</span></div></div>`;
   return `<div class="tv-hl">${top}
-    <div class="tv-hl-who"><b>${esc(hlWho(pl, h.turn.id))}</b><span>${show ? (ok ? "✓ Correct!" : h.ans && h.ans.timeout ? "⏱ Out of time" : "✗ Wrong") : "Higher or lower?"}</span></div>
-    <div class="tv-hl-pair">${card(a, a.a, "known")}<div class="tv-hl-vs">${show ? `<i class="${ok ? "pos" : "neg"}">${b.a > a.a ? "▲" : "▼"}</i>` : `<div class="tv-clock" id="tv-clock">${HL_SECS}</div>`}</div>${card(b, show ? b.a : "?", show ? (ok ? "right" : "wrong") : "ask")}</div>
-    <p class="tv-lead">${h.note ? esc(h.note) : show ? (ok ? "Still in." : `${esc(hlWho(pl, h.turn.id))} is out at the end of this lap, unless everyone goes out.`) : `${esc(b.n)}: more or fewer Premier League appearances than ${esc(a.n)}? Answer on your phone.`}</p>
+    <div class="tv-hl-who"><b>${esc(hlWho(pl, h.turn.id))}</b><span>${show ? (ok ? "✓ Correct!" : h.ans && h.ans.timeout ? "⏱ Out of time" : "✗ Wrong") : "Who has more?"}</span></div>
+    <div class="tv-hl-pair">${card(a, a.a, mark("a"))}<div class="tv-hl-vs">${show ? `<i class="${ok ? "pos" : "neg"}">${ok ? "✓" : "✗"}</i>` : `<div class="tv-clock" id="tv-clock">${HL_SECS}</div>`}</div>${card(b, show ? b.a : "?", mark("b"))}</div>
+    <p class="tv-lead">${h.note ? esc(h.note) : show ? `${b.a > a.a ? esc(b.n) : esc(a.n)} has more. ${ok ? "Still in." : `${esc(hlWho(pl, h.turn.id))} is out at the end of this lap, unless everyone goes out.`}` : "Who has more Premier League appearances? Tap the player on your phone."}</p>
     <ul class="tv-tiles" id="tv-players"></ul>${paused}</div>`;
 }
 function tvHLParts(L) {
