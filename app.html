@@ -2944,7 +2944,7 @@ const gameSteps = (v, tm) => v === "hl" ? [
 ] : [
   ["🎯", "A target appears", "Everyone gets the same target number on the TV, say 50."],
   ["📱", tm ? "One pick each" : "Pick 3 to 5 players", tm ? "On your phone, each of you picks one Premier League player. Your team's career PL goals add up. Goals stay hidden until the reveal." : "On your phone, pick players whose career PL goals add up as close to the target as you can. Goals stay hidden until the reveal. 60 seconds."],
-  ["🏆", "Get as close as you can", "Fletcher 23 + Maguire 15 + P. Neville 9 = 47, so 3 off. Exact = 25, within 5 = 10, within 10 = 5, over or under. No minus points."]
+  ["🏆", "Get as close as you can", "Fletcher 23 + Maguire 15 + P. Neville 9 = 47, so 3 off. Exact = 25, within 5 = 10, within 10 = 5, over or under (tighter on targets of 50 or less). No minus points."]
 ];
 const liveHowHTML = (v, tm) => `<ol class="how-steps">${gameSteps(v, tm).map(([i, t, d]) => `<li><span>${i}</span><div><b>${t}</b><small>${d}</small></div></li>`).join("")}</ol>`;
 // A TV room's lobby on a phone. Everyone gets a welcome while the room fills. Once everyone's in, the captain
