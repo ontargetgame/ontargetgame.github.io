@@ -18,3 +18,7 @@ Each player looks like:
 `id` is the Opta code that premierleague.com and Fantasy PL share. Goals are Premier League league goals only (no cups, no own goals), per the rules doc.
 
 Last build: 2026-12-26, 5,229 players, `check` matched all 35 of Wikipedia's 100-goal scorers. 29 names are shared by two different players (e.g. Mark Hughes, Alan Smith), clubs and years (from `clubs`) tell them apart.
+
+## Weekly update
+
+`.github/workflows/refresh-players.yml` runs every Tuesday at 05:00 UTC (and on demand from the Actions tab). It does `build` then `clubs`, runs `compare.py` (fails if a player disappears or any goal or appearance total goes down) and `check` (skipped if Wikipedia is unreachable), then rebuilds the game and pushes to main, which updates the live site. If any step fails nothing is published and an issue is opened.
