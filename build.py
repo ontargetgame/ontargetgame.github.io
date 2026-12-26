@@ -6,6 +6,7 @@
 Writes players.js (the compact list the page reads) and index.html (app.html
 wrapped as a full page). Upload index.html + players.js to any static host.
 """
+import hashlib
 import json
 from pathlib import Path
 
@@ -38,9 +39,14 @@ for p in doc["players"]:
     c, y = clubs_and_years(p)
     rows.append([p["name"], p["goals"], p.get("apps") or 0, c, y, p.get("position") or ""])
 data = {"asof": doc["generated_at"][:10], "players": rows}
-(HERE / "players.js").write_text("window.FD_DATA=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
+js = "window.FD_DATA=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
+(HERE / "players.js").write_text(js)
 
+# players.js?v=<hash> so browsers fetch the new list as soon as it changes,
+# instead of showing an old cached copy.
 app = (HERE / "app.html").read_text()
+app = app.replace('<script src="players.js"></script>',
+                  f'<script src="players.js?v={hashlib.sha1(js.encode()).hexdigest()[:10]}"></script>')
 
 
 def page(head=""):
