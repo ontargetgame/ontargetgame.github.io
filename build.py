@@ -41,9 +41,17 @@ data = {"asof": doc["generated_at"][:10], "players": rows}
 (HERE / "players.js").write_text("window.FD_DATA=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
 app = (HERE / "app.html").read_text()
-(HERE / "index.html").write_text(
-    '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-    "<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}"
-    "body{margin:0}[hidden]{display:none!important}</style>\n</head>\n<body>\n" + app + "\n</body>\n</html>\n")
-print(f"players.js: {len(rows)} players; index.html written")
+
+
+def page(head=""):
+    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n' + head +
+            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+            "<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}"
+            "body{margin:0}[hidden]{display:none!important}</style>\n</head>\n<body>\n" + app + "\n</body>\n</html>\n")
+
+
+(HERE / "index.html").write_text(page())
+# The TV screen (host mode) lives at /tv/: the same page, loading its files from the site root.
+(HERE / "tv").mkdir(exist_ok=True)
+(HERE / "tv" / "index.html").write_text(page('<base href="../">\n'))
+print(f"players.js: {len(rows)} players; index.html and tv/index.html written")
