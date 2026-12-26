@@ -21,4 +21,4 @@ Last build: 2026-12-26, 5,229 players, `check` matched all 35 of Wikipedia's 100
 
 ## Weekly update
 
-`.github/workflows/refresh-players.yml` runs every Tuesday at 05:00 UTC (and on demand from the Actions tab). It does `build` then `clubs`, runs `compare.py` (fails if a player disappears or any goal or appearance total goes down) and `check`, then rebuilds the game and pushes to main, which updates the live site. If any step fails nothing is published and an issue is opened.
+`.github/workflows/refresh-players.yml` runs every Tuesday at 05:00 UTC (and on demand from the Actions tab). It does `build` then `clubs`, runs `compare.py` (fails if a player disappears or any goal or appearance total goes down) and `check` (skipped if Wikipedia is unreachable), then rebuilds the game and pushes to main, which updates the live site. If any step fails nothing is published and an issue is opened.

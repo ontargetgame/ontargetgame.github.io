@@ -315,8 +315,13 @@ def check(out):
     for p in ours:
         by_last.setdefault(fold(p["name"]).split(" ")[-1], []).append(p)
 
+    try:
+        rows = wiki_top_scorers()
+    except Exception as e:  # Wikipedia sometimes refuses cloud machines; not a data fault
+        print(f"Wikipedia unavailable, check skipped: {e}")
+        return 0
     problems = 0
-    for name, goals in wiki_top_scorers():
+    for name, goals in rows:
         p = by_name.get(fold(name))
         if p is None:
             cands = [c for c in by_last.get(fold(name).split(" ")[-1], []) if c["goals"] >= 90]
