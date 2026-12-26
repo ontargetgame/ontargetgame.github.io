@@ -17,4 +17,4 @@ Each player looks like:
 
 `id` is the Opta code that premierleague.com and Fantasy PL share. Goals are Premier League league goals only (no cups, no own goals), per the rules doc.
 
-Last build: 2026-10-20, 5,218 players, `check` matched all 35 of Wikipedia's 100-goal scorers. 29 names are shared by two different players (e.g. Mark Hughes, Alan Smith), clubs and years (from `clubs`) tell them apart.
+Last build: 2026-12-26, 5,229 players, `check` matched all 35 of Wikipedia's 100-goal scorers. 29 names are shared by two different players (e.g. Mark Hughes, Alan Smith), clubs and years (from `clubs`) tell them apart.
