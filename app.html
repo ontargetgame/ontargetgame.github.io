@@ -336,6 +336,15 @@ small.by { color: var(--muted); font-weight: 500; font-size: .72rem; }
 .live-join input { flex: 1; text-transform: uppercase; letter-spacing: .14em; font-weight: 800; }
 .live-join .btn { flex: none; width: auto; }
 .live-wait { text-align: center; color: var(--muted); font-weight: 600; margin: 0; min-height: 1.2em; }
+.live-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.live-teams .lt { border-radius: 10px; padding: 8px 10px; background: var(--chip); border-top: 4px solid var(--tc); min-width: 0; }
+.team-t0 { --tc: #c8323a; } .team-t1 { --tc: #2f6fd0; }
+.live-teams ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.live-teams li { display: flex; justify-content: space-between; gap: 6px; font-weight: 600; min-width: 0; }
+.live-teams li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-teams li.me span { text-decoration: underline; } .live-teams li.empty { color: var(--muted); font-weight: 500; }
+.challenge.team-t0, .challenge.team-t1 { border-left: 5px solid var(--tc); }
+.live-ctl { display: flex; gap: 8px; } .live-ctl .btn { flex: 1; padding: 10px; font-size: .9rem; }
 .live-gone { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--chip); color: var(--red); font-weight: 600; }
 .clock { display: flex; align-items: center; gap: 10px; }
 .clock i { flex: 1; height: 8px; border-radius: 999px; background: var(--chip); overflow: hidden; }
@@ -433,7 +442,7 @@ small.by { color: var(--muted); font-weight: 500; font-size: .72rem; }
 html.tvmode { font-size: min(calc(100vw / 80), calc(100vh / 45)); background: #0b1411; color-scheme: dark; }
 html.tvmode body { background: radial-gradient(120% 90% at 50% 0%, #17392d 0%, #0b1411 70%); color: #eef4f0; min-height: 100vh; overflow: hidden; margin: 0; font-size: 1rem; }
 #tv { position: fixed; inset: 0; padding: 2.4rem 3rem; display: flex; flex-direction: column; }
-#tv > div { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#tv > #tv-screen { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 #tv h1, #tv h2, #tv h3, #tv p { margin: 0; }
 .tv-brand { display: flex; align-items: center; gap: .6rem; font: 900 1.8rem/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
 .tv-brand svg { width: 2.2rem; height: 2.2rem; }
@@ -539,6 +548,48 @@ html.tvmode body { background: radial-gradient(120% 90% at 50% 0%, #17392d 0%, #
 .tf-rounds { margin-left: auto; display: flex; gap: .4rem; }
 .tf-rounds i { font-style: normal; font-size: .95rem; font-weight: 700; width: 2.6rem; text-align: center; }
 .tf-pts { font: 900 2.2rem/1 var(--display); width: 4rem; text-align: right; }
+/* TV: controls, teams, pause */
+#tv { padding-bottom: 5.4rem !important; }
+#tv-screen { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#tv-screen > div { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.tv-ctl { position: fixed; left: 3rem; right: 3rem; bottom: 1.2rem; display: flex; gap: .7rem; justify-content: flex-end; flex-wrap: wrap; }
+.tv-ctl button { border: 0; border-radius: 99px; padding: .7rem 1.3rem; font: 700 1.05rem/1 var(--body); background: rgb(255 255 255 / .1); color: #eef4f0; }
+.tv-ctl button[data-act="start"] { background: #c8323a; color: #fff; }
+.tv-ctl button:focus, .tv-ctl button:focus-visible { outline: .25rem solid #e2b33c; outline-offset: .2rem; background: rgb(255 255 255 / .22); }
+.tv-ctl button:disabled { opacity: .4; }
+#tv .team-t0 { --tc: #e0454d; } #tv .team-t1 { --tc: #4f8ff0; }
+.tv-score { display: flex; align-items: center; gap: .8rem; font: 900 2rem/1 var(--display); text-transform: uppercase; margin-left: auto; }
+.tv-score span { color: var(--tc); } .tv-score i { font-style: normal; color: #a9bab0; }
+.tv-score + .tv-round { margin-left: 1.5rem; }
+.tv-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.tv-team { border-top: .4rem solid var(--tc); background: rgb(255 255 255 / .05); border-radius: .9rem; padding: .9rem 1rem; display: flex; flex-direction: column; gap: .7rem; }
+.tv-team h3 { font: 800 1.8rem/1 var(--display); text-transform: uppercase; color: var(--tc); }
+.tv-plist.one { grid-template-columns: 1fr; gap: .5rem; }
+.tv-plist.one li { padding: .5rem .8rem; font-size: 1.3rem; }
+.tv-tiles li[class*="team-t"] { box-shadow: inset .35rem 0 0 var(--tc); }
+.tv-tiles li.lk[class*="team-t"] { box-shadow: inset .35rem 0 0 var(--tc), inset 0 0 0 2px #4fb56e; }
+.tv-tiles.c9, .tv-tiles.c10 { grid-template-columns: repeat(5, 1fr); }
+.tv-cards.c9, .tv-cards.c10 { grid-template-columns: repeat(5, 1fr); }
+.tv-cards.c9 .tc-picks span, .tv-cards.c10 .tc-picks span { font-size: .72rem; padding: .12rem .4rem; }
+.tv-cards.c9 .tv-card, .tv-cards.c10 .tv-card { padding: .6rem .7rem; gap: .25rem; }
+.tv-cards.c9 .tc-how, .tv-cards.c10 .tc-how { font-size: .9rem; } .tv-cards.c9 .tc-head b, .tv-cards.c10 .tc-head b { font-size: 1.2rem; }
+.tv-res-body:has(.c9, .c10) .tv-table { flex-basis: 15rem; }
+.tv-res > .tv-res-t { margin-bottom: 1rem; }
+.tv-tcards { grid-template-columns: 1fr 1fr !important; gap: 1.4rem; }
+.tv-tcards .tv-card { border-top: .4rem solid var(--tc); padding: 1.2rem 1.4rem; }
+.tv-tcards .tc-head b { font: 900 2.6rem/1 var(--display); text-transform: uppercase; color: var(--tc); }
+.tv-tcards .tc-pts { font-size: 3rem; } .tv-tcards .tc-how { font-size: 1.4rem; }
+.tv-tcards .tc-picks { flex-direction: column; gap: .5rem; }
+.tv-tcards .tc-picks span { font-size: 1.25rem; padding: .4rem .8rem; border-radius: .6rem; display: flex; gap: .6rem; align-items: baseline; }
+.tv-tcards .tc-picks small { margin-left: auto; color: #a9bab0; font-size: 1rem; }
+.tv-ready { margin-top: 1rem !important; }
+.tv-final li[class*="team-t"] { box-shadow: inset .4rem 0 0 var(--tc); }
+.tv-final li.win[class*="team-t"] { box-shadow: inset .4rem 0 0 var(--tc), inset 0 0 0 2px #e2b33c; }
+.tf-mem { color: #a9bab0; font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.tv-over > .tv-hint { margin-bottom: 1rem !important; }
+.tv-paused { position: absolute; inset: -1rem -1rem -1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; background: rgb(8 14 12 / .82); border-radius: 1rem; }
+.tv-paused[hidden] { display: none; }
+.tv-paused b { font: 900 6rem/1 var(--display); text-transform: uppercase; color: #fff; } .tv-paused span { font-size: 1.4rem; color: #cfe0d6; }
 @keyframes tvIn { from { opacity: 0; transform: translateY(.8rem); } }
 @keyframes tvPop { from { opacity: 0; transform: scale(.7); } }
 @keyframes tvFlip { from { opacity: 0; transform: rotateX(80deg); } }
@@ -731,7 +782,7 @@ const roundCard = (k, target, tag, pts, body) => `<li><details class="rcard"><su
   <span class="rpts"><span class="tag">${tag}</span>${pts}</span></summary>${body}</details></li>`;
 const playerRow = (name, r, picks) => `<div class="prow"><span class="who">${esc(name)}</span>
   <span class="pp ${tone(r.pts)}">${signed(r.pts)}</span>
-  <span class="how">${r.skipped ? "Skipped" : r.timeout ? "Ran out of time: bust" : `${r.total} goals · ${r.blank ? "Blank, two players on 0" : r.label + ", " + gapText(r)}`}</span>
+  <span class="how">${r.away ? "Dropped out, 0 points" : r.skipped ? "Skipped" : r.timeout ? "Ran out of time: bust" : `${r.total} goals · ${r.blank ? "Blank, two players on 0" : r.label + ", " + gapText(r)}`}</span>
   ${picks.length && !r.skipped ? `<div class="chips">${picks.map(p => `<span>${esc(p.n)} <b>${p.g}</b>${p.by ? ` <small class="by">${esc(p.by)}</small>` : ""}</span>`).join("")}</div>` : ""}</div>`;
 const gapText = r => r.timeout ? "out of time" : r.bust ? `${r.gap} over` : r.gap === 0 ? "exact" : `${r.gap} short`;
 
@@ -2433,11 +2484,27 @@ function readLive() {
 }
 const liveLink = L => `${shareBase()}#L${L.code}~${encodeURIComponent(L.name)}`;
 const liveName = () => (acct.profile && acct.profile.username) || h2h.setup.me || "";
-const packLive = picks => picks === "T" ? "T" : picks.map(p => [p.n, p.g]);
-const unpackLive = v => v === "T" ? "T" : Array.isArray(v) ? v.slice(0, 5).map(([n, g]) => ({ n: String(n).slice(0, 40), g: Math.max(0, Math.min(400, g | 0)) })) : "T";
+const packLive = picks => picks === "T" || picks === "X" ? picks : picks.map(p => [p.n, p.g]);
+const unpackLive = v => v === "T" || v === "X" ? v : Array.isArray(v) ? v.slice(0, 5).map(([n, g]) => ({ n: String(n).slice(0, 40), g: Math.max(0, Math.min(400, g | 0)) })) : "T";
 const livePlace = n => ["1st", "2nd", "3rd"][n - 1] || n + "th";
 // TV rooms (host mode) take up to 8 phones; the TV is the referee and isn't a player.
-const TV_MAX = 8;
+const TV_MAX = 10;
+const TEAM_NAMES = ["Home", "Away"];
+const hostGrace = L => L.tvRoom ? 60000 : LIVE_GRACE;   // a TV can be reloaded without ending the match
+// Teams (TV rooms): each team makes as many picks as its biggest side has players. Everyone
+// picks one; in a smaller team the spare picks go round its players, a different one each round.
+function teamSlots(pl, tm, k, id) {
+  const sides = [0, 1].map(t => pl.filter(p => tm[p.id] === t)), S = Math.max(sides[0].length, sides[1].length);
+  const mine = sides[tm[id]] || [], i = mine.findIndex(p => p.id === id); if (i < 0 || !mine.length) return 0;
+  const base = Math.floor(S / mine.length), extra = S % mine.length, pos = ((i - k) % mine.length + mine.length) % mine.length;
+  return Math.min(5, base + (pos < extra ? 1 : 0));
+}
+// A team's picks are everyone's picks put together (a player counted once), marked with who picked them.
+function teamRes(pl, tm, all, T) {
+  const tall = [[], []];
+  pl.forEach((p, i) => { const t = tm[p.id]; if ((t === 0 || t === 1) && Array.isArray(all[i])) all[i].forEach(x => { if (!tall[t].some(y => y.n === x.n)) tall[t].push({ ...x, by: p.name }); }); });
+  return { tall, tres: tall.map(x => x.length ? grade(T, x) : timeoutRes(T)) };
+}
 const liveMax = L => L.tv || L.tvRoom ? TV_MAX : LIVE_MAX;
 // In a TV room the first player in is the captain: they start games from their phone.
 const liveCaptain = L => L.tvRoom && L.players[0] && L.players[0].id === myLiveId;
@@ -2493,7 +2560,7 @@ function liveRefresh(L, full) {
   if (L.tv) { renderLive(); return; }
   if (mode !== "h2h" || h2h.live !== L) return;
   if (full || !L.game || L.game.phase === "over") renderLive();
-  else { liveProgress(L); liveBanner(L); }
+  else { liveProgress(L); liveBanner(L); liveMates(L); }
 }
 function liveTick(L) {
   if (h2h.live !== L || !L.ch || L.status !== "on") return;
@@ -2502,7 +2569,7 @@ function liveTick(L) {
     else { liveMissing(L); hostStep(L); hostSend(L); }
     return;
   }
-  if (L.hostAway && !L.hostLeft && Date.now() - L.hostAway > LIVE_GRACE) { L.hostLeft = true; liveRefresh(L, true); }
+  if (L.hostAway && !L.hostLeft && Date.now() - L.hostAway > hostGrace(L)) { L.hostLeft = true; liveRefresh(L, true); }
   if (L.game) liveUp(L);
   else if (!L.hostHere && mode === "h2h") renderLive();   // "no room with that code" after a few seconds
 }
@@ -2516,27 +2583,64 @@ function hostSync(L) {
   L.players = [...(L.tv ? [] : [{ id: myLiveId, name: L.name, uid: myUid() }]),
     ...guests.slice(0, room).map(id => ({ id, name: String(L.here[id].name || "Player").slice(0, 16), uid: L.here[id].uid || null }))];
   L.waiting = Math.max(0, guests.length - room);
-  hostRoom(L);
+  if (L.tv) {   // keep everyone on a team, new players on the smaller side
+    L.teamOf = L.teamOf || {};
+    const ids = new Set(L.players.map(p => p.id));
+    for (const id of Object.keys(L.teamOf)) if (!ids.has(id)) delete L.teamOf[id];
+    for (const p of L.players) if (!(p.id in L.teamOf)) {
+      const n0 = L.players.filter(x => L.teamOf[x.id] === 0).length, n1 = L.players.filter(x => L.teamOf[x.id] === 1).length;
+      L.teamOf[p.id] = n0 <= n1 ? 0 : 1;
+    }
+  }
+  hostRoom(L); tvSave(L);
 }
-const hostRoom = L => liveSend(L, { t: "room", tv: L.tv ? 1 : 0, n: L.n, nr: L.noRepeat, pl: L.players.map(p => ({ id: p.id, name: p.name })), kick: [...L.kicked], game: L.gameNo });
+const hostRoom = L => liveSend(L, { t: "room", tv: L.tv ? 1 : 0, tm: L.tm ? 1 : 0, to: L.teamOf || {}, n: L.n, nr: L.noRepeat, pl: L.players.map(p => ({ id: p.id, name: p.name })), kick: [...L.kicked], game: L.gameNo });
 function hostKick(L, id) {
   const p = L.players.find(x => x.id === id); if (!p || id === myLiveId) return;
   L.kicked.add(id); hostSync(L); toast(`${p.name} removed`); renderLive();
 }
 function liveStart(L) {
-  if (L.hs || L.players.length < (L.tv ? 1 : 2)) return;
+  if (L.hs || L.players.length < (L.tm ? 4 : L.tv ? 1 : 2)) return;
   L.gameNo = (L.gameNo || 0) + 1; L.game = null; L.missing = {};
-  L.hs = { game: L.gameNo, g: { seed: 1 + Math.floor(Math.random() * 999999999), n: L.n, nr: L.noRepeat, pl: L.players.map(p => ({ ...p })) },
-    k: 0, ph: "play", p: {}, shows: {}, gone: [], all: null, t0: Date.now() };
+  const tm = L.tm ? Object.fromEntries(L.players.map(p => [p.id, L.teamOf[p.id]])) : null;
+  L.hs = { game: L.gameNo, g: { seed: 1 + Math.floor(Math.random() * 999999999), n: L.n, nr: L.noRepeat, pl: L.players.map(p => ({ ...p })), tm },
+    k: 0, ph: "play", p: {}, shows: {}, gone: [], all: null, hist: [], paused: null, t0: Date.now() };
   hostSend(L);
+}
+function hostPause(L, on) {
+  const hs = L.hs; if (!hs || hs.ph === "over") return;
+  const now = Date.now();
+  if (on && !hs.paused) hs.paused = now;
+  else if (!on && hs.paused) { const d = now - hs.paused; hs.t0 += d; if (hs.t1) hs.t1 += d; if (hs.t2) hs.t2 += d; hs.paused = null; }
+  hostSend(L);
+}
+// Stop: the game ends now, with the rounds everyone has finished.
+function hostStop(L) {
+  const hs = L.hs; if (!hs || hs.ph === "over") return;
+  if (!hs.hist[hs.k]) hs.all = null;
+  hs.ph = "over"; hs.stop = 1; hs.paused = null; hostSend(L);
 }
 function liveToLobby(L) { L.hs = null; L.game = null; if (!L.tv) stopClock(); hostSync(L); renderLive(); }
 // A player who drops out of the room for more than a few seconds is out of the match.
+// They're back as soon as they reconnect, and someone who joins with the same name as a player
+// who dropped out (a new phone, or a closed tab) takes over that player's place and score.
 function liveMissing(L) {
   const hs = L.hs, now = Date.now(); L.missing = L.missing || {};
+  const ids = new Set(hs.g.pl.map(p => p.id));
+  for (const id of Object.keys(L.here)) {
+    if (id === myLiveId || ids.has(id) || L.here[id].host || (L.kicked && L.kicked.has(id))) continue;
+    const nm = String(L.here[id].name || "").trim().toLowerCase();
+    const p = hs.g.pl.find(x => x.name.trim().toLowerCase() === nm && (hs.gone.includes(x.id) || !L.here[x.id]));
+    if (!p) continue;
+    const old = p.id; p.id = id; ids.delete(old); ids.add(id);
+    for (const o of [hs.p, hs.shows, hs.all, hs.g.tm, L.teamOf, ...hs.hist].filter(Boolean)) if (old in o) { o[id] = o[old]; delete o[old]; }
+    hs.gone = hs.gone.filter(x => x !== old); delete L.missing[old];
+    const lp = L.players.find(x => x.id === old); if (lp) lp.id = id;
+  }
   for (const p of hs.g.pl) {
-    if (p.id === myLiveId || hs.gone.includes(p.id)) continue;
-    if (L.here[p.id]) delete L.missing[p.id];
+    if (p.id === myLiveId) continue;
+    if (L.here[p.id]) { delete L.missing[p.id]; if (hs.gone.includes(p.id)) hs.gone = hs.gone.filter(x => x !== p.id); }
+    else if (hs.gone.includes(p.id)) continue;
     else if (!L.missing[p.id]) L.missing[p.id] = now;
     else if (now - L.missing[p.id] > LIVE_GRACE) hs.gone.push(p.id);
   }
@@ -2546,7 +2650,7 @@ function hostRecv(L, id, m) {
   if (!hs || m.game !== hs.game || m.k !== hs.k || !hs.g.pl.some(p => p.id === id) || hs.gone.includes(id)) return;
   if (m.t === "p") {
     const o = hs.p[id] || [0, 0, 0];
-    const v = [o[1] ? o[0] : Math.max(0, Math.min(5, m.c | 0)), o[1] || (m.lk ? 1 : 0), o[2] || (m.rd && hs.ph === "result" ? 1 : 0)];
+    const v = [o[1] ? o[0] : Math.max(0, Math.min(5, m.c | 0)), o[1] || (m.lk && hs.ph === "play" ? 1 : 0), o[2] || (m.rd && hs.ph === "result" ? 1 : 0)];
     if (v.join() === o.join()) return;
     hs.p[id] = v;
   } else if (m.t === "show") {
@@ -2559,6 +2663,8 @@ function hostRecv(L, id, m) {
 // Nobody can hold the room up: late lockers go bust, and stragglers are moved on.
 function hostStep(L) {
   const hs = L.hs, now = Date.now(), act = hs.g.pl.filter(p => !hs.gone.includes(p.id)), s = id => hs.p[id] || [0, 0, 0];
+  if (hs.paused || hs.ph === "over") return;
+  if (!act.length) return;   // everyone has dropped out: wait for someone to come back (or stop the game)
   if (hs.ph === "play") {
     if (now > hs.t0 + LIVE_SECS * 1000 + LIVE_GRACE) act.forEach(p => { if (!s(p.id)[1]) { hs.p[p.id] = [s(p.id)[0], 1, 0]; hs.shows[p.id] = "T"; } });
     if (act.every(p => s(p.id)[1])) { hs.ph = "reveal"; hs.t1 = now; }
@@ -2566,7 +2672,8 @@ function hostStep(L) {
   if (hs.ph === "reveal") {
     if (now > hs.t1 + 15000) act.forEach(p => { if (!(p.id in hs.shows)) hs.shows[p.id] = "T"; });
     if (act.every(p => p.id in hs.shows)) {
-      hs.all = {}; hs.g.pl.forEach(p => { hs.all[p.id] = packLive(hs.shows[p.id] || "T"); });
+      hs.all = {}; hs.g.pl.forEach(p => { hs.all[p.id] = packLive(hs.shows[p.id] || "X"); });
+      hs.hist[hs.k] = hs.all;
       hs.ph = "result"; hs.t2 = now;
     }
   }
@@ -2578,8 +2685,9 @@ function hostStep(L) {
 }
 function hostSend(L) {
   const hs = L.hs; if (!hs) return;
-  const m = { t: "st", game: hs.game, g: hs.g, k: hs.k, ph: hs.ph, p: hs.p, gone: hs.gone, all: hs.all };
-  liveSend(L, m);
+  const rem = hs.ph === "play" ? Math.max(0, hs.t0 + LIVE_SECS * 1000 - (hs.paused || Date.now())) : 0;
+  const m = { t: "st", game: hs.game, g: hs.g, k: hs.k, ph: hs.ph, p: hs.p, gone: hs.gone, all: hs.all, h: hs.hist, rem, pz: hs.paused ? 1 : 0, stop: hs.stop || 0, tv: L.tv ? 1 : 0 };
+  liveSend(L, m); tvSave(L);
   if (L.tv) tvOnSt(L); else liveOnSt(L, m);
 }
 
@@ -2594,6 +2702,7 @@ function liveMsg(L, m) {
     if (m.t === "cmd") tvCmd(L, m.from, m); else hostRecv(L, m.from, m);
     return;
   }
+  if (m.t === "tp") { liveOnMate(L, m); return; }
   if (!L.hostId || m.from !== L.hostId) return;   // only the host runs the room
   if (m.t === "bye") { L.hostLeft = true; L.hostHere = false; liveRefresh(L, true); }
   else if (m.t === "room") liveOnRoom(L, m);
@@ -2608,8 +2717,8 @@ function liveOnRoom(L, m) {
     renderLive(); return;
   }
   const pl = (Array.isArray(m.pl) ? m.pl : []).slice(0, TV_MAX).map(p => ({ id: String(p.id), name: String(p.name || "Player").slice(0, 16) }));
-  const key = JSON.stringify([pl, m.n, m.nr, m.tv]);
-  L.tvRoom = !!m.tv;
+  const key = JSON.stringify([pl, m.n, m.nr, m.tv, m.tm, m.to]);
+  L.tvRoom = !!m.tv; L.tm = !!m.tm; L.teamOf = m.to && typeof m.to === "object" ? m.to : {};
   L.players = pl; L.n = m.n; L.noRepeat = !!m.nr; L.watching = false;
   L.full = !pl.some(p => p.id === myLiveId) && pl.length >= liveMax(L);
   if (key !== L.roomKey || !L.seenRoom) { L.roomKey = key; L.seenRoom = true; liveRefresh(L, true); }
@@ -2621,25 +2730,65 @@ function liveOnSt(L, m) {
     if (!L.watching) { L.watching = true; L.game = null; L.gameNo = m.game; liveRefresh(L, true); }
     return;
   }
-  L.watching = false;
+  L.watching = false; if (m.tv) L.tvRoom = true;
   let full = false;
   if (!L.game || m.game > L.gameNo) { liveBegin(L, m, me); full = true; }
   const g = L.game; if (g.phase === "over") return;
+  m.g.pl.forEach((p, i) => { if (g.pl[i]) g.pl[i].id = String(p.id); }); g.me = me;   // someone may have rejoined on a new phone
+  if (g.tm && m.g.tm) g.tm = m.g.tm;
   g.st = m;
   while (g.rounds.length - 1 < m.k && g.rounds.length < g.n) { liveRound(L); full = true; }
+  // Rounds that finished before I (re)joined: fill them in from the host's history.
+  const h = Array.isArray(m.h) ? m.h : [];
+  for (let j = 0; j < Math.min(m.k, g.rounds.length); j++) {
+    const rj = g.rounds[j];
+    if (!rj.res && h[j]) { rj.mine = unpackLive(h[j][myLiveId] || "X"); liveReveal(L, rj, h[j]); rj.revealed = rj.shownRes = rj.ready = true; full = true; }
+  }
   const r = g.rounds[m.k]; if (!r) return;
-  if (m.ph !== "play" && r.mine === null) { r.mine = r.picks.length >= 3 ? r.picks.slice() : "T"; stopClock(); full = true; }
+  if (m.ph !== "play" && r.mine === null) { r.mine = liveMineOf(g, r); stopClock(); full = true; }
+  if (m.ph === "play" && r.mine === null) {   // keep my clock in step with the host's, and stop it while paused
+    const was = L.paused; L.paused = !!m.pz;
+    if (L.paused) { if (!was) { stopClock(); full = true; } }
+    else { const dl = Date.now() + (m.rem | 0); if (was || Math.abs(dl - r.deadline) > 1500) { r.deadline = dl; full = true; } }
+  } else L.paused = !!m.pz;
   if (m.ph === "reveal") liveUp(L);   // everyone's locked in: send my picks
   if ((m.ph === "result" || m.ph === "over") && m.all && !r.res) { liveReveal(L, r, m.all); full = true; }
-  if (m.ph === "over" && r.res && m.k === g.n - 1) { liveOver(L); full = true; }
+  if (m.ph === "over" && m.stop) { g.rounds = g.rounds.filter(x => x.res); g.stopped = true; liveOver(L); full = true; }
+  else if (m.ph === "over" && r.res && m.k === g.n - 1) { liveOver(L); full = true; }
   liveRefresh(L, full);
 }
+// In a team game I pick my share of my team's players, and see my teammates' picks (names only) as they make them.
+const liveMyTeam = g => g.tm ? g.tm[myLiveId] : -1;
+const liveSlotsFor = (g, k) => g.tm ? teamSlots(g.pl, g.tm, k, myLiveId) || 1 : 5;
+const liveMineOf = (g, r) => g.tm ? (r.picks.length ? r.picks.slice() : "T") : r.picks.length >= 3 ? r.picks.slice() : "T";
+function liveOnMate(L, m) {
+  const g = L.game; if (!g || !g.tm || m.game !== L.gameNo || m.from === myLiveId || g.tm[m.from] !== liveMyTeam(g)) return;
+  const r = g.rounds[m.k]; if (!r || r.res) return;
+  const v = (Array.isArray(m.picks) ? m.picks : []).slice(0, 5).map(([id, n]) => ({ id: id | 0, n: String(n).slice(0, 40) }));
+  const key = JSON.stringify(v); if (r.matesKey && r.matesKey[m.from] === key) return;
+  (r.matesKey = r.matesKey || {})[m.from] = key; (r.mates = r.mates || {})[m.from] = v;
+  liveBlock(g, r); liveMates(L);
+}
+function liveBlock(g, r) {
+  if (!r.block) r.block = new Set();
+  r.block.clear(); if (g.noRepeat) g.used.forEach(x => r.block.add(x));
+  Object.values(r.mates || {}).forEach(v => v.forEach(p => r.block.add(p.id)));
+}
+function liveMatesHTML(L) {
+  const g = L.game; if (!g || !g.tm) return "";
+  const t = liveMyTeam(g), k = g.rounds.length - 1, r = g.rounds[k];
+  const mates = g.pl.filter(p => g.tm[p.id] === t && p.id !== myLiveId);
+  return `<div class="challenge team-t${t}"><b>${TEAM_NAMES[t]}</b> You pick ${liveSlotsFor(g, k) === 1 ? "1 player" : liveSlotsFor(g, k) + " players"} this round.
+    ${mates.map(p => { const v = (r.mates || {})[p.id] || []; return `<br>${esc(p.name)}: ${v.length ? v.map(x => esc(x.n)).join(", ") : "<i>thinking…</i>"}`; }).join("")}</div>`;
+}
+function liveMates(L) { const el = $("#live-mates"); if (el && L.game && !L.game.rounds[L.game.rounds.length - 1].res) el.innerHTML = liveMatesHTML(L); }
 // What I tell the host: how many I've picked, whether I've locked in, whether I'm ready for the
 // next round, and (only once the host says everyone is locked in) my picks.
 function liveUp(L) {
   const g = L.game; if (!g || g.phase === "over") return;
   const k = g.rounds.length - 1, r = g.rounds[k]; if (!r) return;
   const out = [{ t: "p", game: L.gameNo, k, c: Array.isArray(r.mine) ? r.mine.length : r.picks.length, lk: r.mine !== null, rd: !!r.ready }];
+  if (g.tm && !r.res && !L.host) out.push({ t: "tp", game: L.gameNo, k, picks: (Array.isArray(r.mine) ? r.mine : r.picks).map(p => [p.id, p.n]) });
   if (r.mine !== null && !r.res && g.st && g.st.k === k && g.st.ph === "reveal") out.push({ t: "show", game: L.gameNo, k, picks: packLive(r.mine) });
   for (const m of out) { if (L.host) queueMicrotask(() => hostRecv(L, myLiveId, m)); else liveSend(L, m); }
 }
@@ -2647,31 +2796,41 @@ function liveBegin(L, m, me) {
   const s = m.g;
   L.gameNo = m.game; L.missing = {};
   L.game = { seed: s.seed, n: s.n, noRepeat: !!s.nr, me, targets: gameTargets(s.seed, s.n), rounds: [], used: new Set(), phase: "play",
-    pl: s.pl.map(p => ({ id: String(p.id), name: String(p.name || "Player").slice(0, 16), uid: p.uid || null })), pts: s.pl.map(() => 0) };
+    pl: s.pl.map(p => ({ id: String(p.id), name: String(p.name || "Player").slice(0, 16), uid: p.uid || null })), pts: s.pl.map(() => 0),
+    tm: s.tm && typeof s.tm === "object" ? s.tm : null, tpts: [0, 0] };
 }
 function liveRound(L) {
   const g = L.game, k = g.rounds.length;
   g.rounds.push({ target: g.targets[k], picks: [], mine: null, ready: false, deadline: Date.now() + LIVE_SECS * 1000, res: null });
   g.phase = "play"; L.toTop = true;
 }
-const liveRes = (T, picks) => picks === "T" ? timeoutRes(T) : grade(T, picks);
+const awayRes = T => ({ ...skippedRes(T), away: true, label: "Dropped out" });
+const liveRes = (T, picks) => picks === "T" ? timeoutRes(T) : picks === "X" ? awayRes(T) : grade(T, picks);
 function liveReveal(L, r, all) {
   const g = L.game;
   if (all[myLiveId] === "T") r.mine = "T";
   r.all = g.pl.map((p, i) => i === g.me && Array.isArray(r.mine) ? r.mine : unpackLive(all[p.id]));
-  r.res = r.all.map(x => liveRes(r.target, x));
-  r.res.forEach((x, i) => { g.pts[i] += x.pts; });
+  if (g.tm) {   // everyone on a team shares its score
+    Object.assign(r, teamRes(g.pl, g.tm, r.all, r.target));
+    r.tres.forEach((x, t) => { g.tpts[t] += x.pts; });
+    r.res = g.pl.map(p => r.tres[g.tm[p.id]] || skippedRes(r.target));
+    g.pts = g.pl.map(p => g.tpts[g.tm[p.id]] || 0);
+  } else {
+    r.res = r.all.map(x => liveRes(r.target, x));
+    r.res.forEach((x, i) => { g.pts[i] += x.pts; });
+  }
   if (Array.isArray(r.mine)) r.mine.forEach(p => g.used.add(p.id));
   g.phase = "reveal"; stopClock();
 }
 function liveOver(L) {
   const g = L.game; g.phase = "over"; stopClock();
+  if (g.tm || g.stopped) return;   // only full games between individuals count for head-to-head records
   g.pl.forEach((p, i) => { if (i !== g.me) recordResult(p.uid, `l${L.code}${L.gameNo}-${p.id}`, "live", g.pts[g.me], g.pts[i], g.n); });
 }
 function liveLock(L, r, timedOut) {
   if (r.mine !== null) return;
   stopClock();
-  r.mine = r.picks.length >= 3 ? r.picks.slice() : "T";
+  r.mine = liveMineOf(L.game, r);
   if (timedOut) toast(r.mine === "T" ? "Out of time: bust" : "Time's up: locked in");
   liveUp(L);
   if (!r.res) renderLive();
@@ -2694,6 +2853,7 @@ function liveProgHTML(L) {
 }
 function liveProgress(L) { const el = $("#live-prog"); if (el && L.game) el.innerHTML = liveProgHTML(L); }
 function liveBanner(L) {
+  const pz = $("#live-pause"); if (pz && !!L.paused === pz.hidden) { renderLive(); return; }
   const el = $("#live-gone"); if (!el) return;
   const g = L.game, gone = g && g.st ? g.st.gone || [] : [];
   const msg = !L.host && L.hostLeft ? `${esc(L.hostName || "The host")} has left, so this match can't carry on.`
@@ -2703,6 +2863,24 @@ function liveBanner(L) {
 const liveGoneHTML = `<p class="live-gone" id="live-gone" hidden><span></span> <button class="linkish" id="live-quit">Leave</button></p>`;
 const liveLobbyList = L => `<ul class="live-pl">${L.players.map((p, i) => `<li class="${p.id === myLiveId ? "me" : ""}"><span class="dot on"></span><b>${esc(liveWho(L, p))}</b>${i === 0 ? `<small class="lp-tag">${L.tvRoom ? "Captain" : "Host"}</small>` : ""}${(L.host || liveCaptain(L)) && i > 0 ? `<button class="linkish lp-kick" data-kick="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">Remove</button>` : ""}</li>`).join("")}${
   Array.from({ length: Math.max(0, (L.tvRoom ? Math.min(TV_MAX, Math.max(4, L.players.length + 1)) : LIVE_MAX) - L.players.length) }, () => `<li class="empty"><span class="dot"></span>Open spot</li>`).join("")}</ul>`;
+// The two teams in the lobby; the captain can move players across or shuffle.
+function liveTeamsHTML(L, ctl) {
+  return `<div class="field"><span class="fl">Teams · ${L.players.length}/${liveMax(L)} players</span><div class="live-teams">${[0, 1].map(t => `<div class="lt team-t${t}"><b>${TEAM_NAMES[t]}</b><ul>${
+    L.players.filter(p => L.teamOf[p.id] === t).map(p => `<li class="${p.id === myLiveId ? "me" : ""}"><span>${esc(liveWho(L, p))}${L.players[0] && L.players[0].id === p.id ? " ⭐" : ""}</span>${ctl ? `<button class="linkish" data-mv="${esc(p.id)}" aria-label="Move ${esc(p.name)} to ${TEAM_NAMES[1 - t]}">${t ? "‹ Move" : "Move ›"}</button>` : ""}</li>`).join("") || `<li class="empty">Nobody yet</li>`}</ul></div>`).join("")}</div>
+    ${ctl ? `<button class="linkish" id="live-shuf" style="align-self:flex-start">Shuffle the teams</button>` : ""}</div>`;
+}
+// Pause and stop: the captain's phone in a TV room, the host's phone in a phone room.
+const liveIsCaptainNow = L => {
+  const g = L.game, st = g && g.st; if (!st) return false;
+  if (L.host) return true;
+  if (!L.tvRoom) return false;
+  const first = st.g.pl.find(p => !(st.gone || []).includes(p.id)); return !!first && first.id === myLiveId;
+};
+function liveCtl(L, act) {
+  if (L.host) { if (act === "stop") hostStop(L); else hostPause(L, act === "pause"); }
+  else liveSend(L, { t: "cmd", c: act });
+}
+const liveTeamMsg = (tres, mine) => tres[0].pts === tres[1].pts ? "Level" : (tres[0].pts > tres[1].pts ? 0 : 1) === mine ? "Your team takes the round" : `${TEAM_NAMES[tres[0].pts > tres[1].pts ? 0 : 1]} take the round`;
 function liveRoundMsg(L, res) {
   const best = Math.max(...res.map(x => x.pts)), tops = res.map((x, i) => x.pts === best ? i : -1).filter(i => i >= 0), g = L.game;
   if (tops.length === res.length) return "Dead level";
@@ -2720,7 +2898,7 @@ function renderLive() {
   // Opened a link: ask for a name, then join.
   if (!L.joined) {
     view.innerHTML = L.from === "TV" ? `<section class="panel"><h2>📺 Join the game on the TV</h2>
-      <p class="hint-line" style="margin:0">Room ${L.code.toUpperCase()}. You pick on this phone, and the target, the clock and everyone's picks show up on the TV.</p>
+      <p class="hint-line" style="margin:0">Room ${L.code.toUpperCase()}. You pick on this phone, and the target, the clock and everyone's picks show up on the TV. Dropped out mid-game? Join with the same name to get your place and points back.</p>
       <div class="field"><label for="live-me">Your name</label><input id="live-me" maxlength="16" placeholder="Your name" value="${esc(liveName())}"></div>
       <div class="actions"><button class="btn primary" id="live-join">Join</button><button class="btn ghost" id="live-no">Not now</button></div></section>`
       : `<section class="panel"><h2>⚽ You've been challenged</h2>
@@ -2768,12 +2946,15 @@ function renderLive() {
         : lost ? `<div class="live-who"><span class="dot"></span>${stale ? `No room open with code <b>${CODE}</b> yet. Check the code, or ask your friend to open the room.` : `Looking for room <b>${CODE}</b>…`}</div>`
         : L.watching ? `<div class="live-who"><span class="dot on"></span>A match is already going in this room. You'll be in the next one if there's space.</div>`
         : L.full ? `<div class="live-who"><span class="dot"></span>This room is full (${liveMax(L)} players). You'll get in if someone leaves.</div>`
-        : liveCaptain(L) ? `<div class="field"><span class="fl">Players ${L.players.length}/${liveMax(L)}</span>${liveLobbyList(L)}</div>
+        : liveCaptain(L) ? `<div class="field"><span class="fl">Game</span><div class="seg" role="group" aria-label="Game type">
+             <button data-tm="0" aria-pressed="${!L.tm}">Everyone for themselves</button><button data-tm="1" aria-pressed="${!!L.tm}">Teams</button></div>
+             ${L.tm ? `<span class="hint-line">Two teams. Everyone picks one player a round and the team's picks add up. You see your teammates' picks, not their goals.${L.players.length < 4 ? " Teams needs at least 4 players." : ""}</span>` : ""}</div>
+           ${L.tm ? liveTeamsHTML(L, true) : `<div class="field"><span class="fl">Players ${L.players.length}/${liveMax(L)}</span>${liveLobbyList(L)}</div>`}
            <div class="field"><span class="fl">Rounds</span><div class="seg" role="group" aria-label="Number of rounds">
              ${[3, 5, 10].map(k => `<button data-n="${k}" aria-pressed="${(L.n || 5) === k}">${k} rounds</button>`).join("")}</div>
              <span class="hint-line">You're the captain, so you start the game. Everyone else watches the TV and picks on their phone.</span></div>
-           <div class="actions"><button class="btn go" id="live-go">Start game</button></div>`
-        : `<div class="field"><span class="fl">Players ${L.players.length}/${liveMax(L)}</span>${liveLobbyList(L)}</div>
+           <div class="actions"><button class="btn go" id="live-go" ${L.tm && L.players.length < 4 ? "disabled" : ""}>Start game</button></div>`
+        : `${L.tvRoom && L.tm ? liveTeamsHTML(L, false) : `<div class="field"><span class="fl">Players ${L.players.length}/${liveMax(L)}</span>${liveLobbyList(L)}</div>`}
            <div class="live-who"><span class="dot on"></span>${L.tvRoom ? `Waiting for ${esc(L.players[0] ? L.players[0].name : "the captain")} to start the game on their phone… Keep an eye on the TV.` : `Waiting for ${esc(L.hostName || "the host")} to start… ${L.n || 5} rounds, 60 seconds each.`}</div>`;
       view.innerHTML = `<section class="panel"><h2>${L.tvRoom ? "📺 TV room" : "Live room"}</h2>
         <div class="live-code"><span>Room</span><b>${CODE}</b></div>
@@ -2784,21 +2965,41 @@ function renderLive() {
         $("#live-go").onclick = () => { liveSend(L, { t: "cmd", c: "start" }); const b = $("#live-go"); b.disabled = true; b.textContent = "Starting…"; };
         view.querySelectorAll("[data-n]").forEach(b => b.onclick = () => { L.n = +b.dataset.n; liveSend(L, { t: "cmd", c: "n", n: L.n }); renderLive(); });
         view.querySelectorAll("[data-kick]").forEach(b => b.onclick = () => liveSend(L, { t: "cmd", c: "kick", id: b.dataset.kick }));
+        view.querySelectorAll("[data-tm]").forEach(b => b.onclick = () => { L.tm = b.dataset.tm === "1"; liveSend(L, { t: "cmd", c: "tm", v: L.tm ? 1 : 0 }); renderLive(); });
+        view.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => liveSend(L, { t: "cmd", c: "mv", id: b.dataset.mv }));
+        const sh = $("#live-shuf"); if (sh) sh.onclick = () => liveSend(L, { t: "cmd", c: "shuf" });
       }
     }
     back(); return;
   }
   const me = g.me, pos = 1 + g.pts.filter(v => v > g.pts[me]).length;
+  if (g.phase === "over" && g.tm) {
+    const mt = liveMyTeam(g), w = g.tpts[0] === g.tpts[1] ? -1 : g.tpts[0] > g.tpts[1] ? 0 : 1;
+    view.innerHTML = `<div style="display:flex;flex-direction:column;gap:14px">${liveGoneHTML}
+      <section class="board"><div><div class="lab">📺 Teams · ${g.rounds.length}${g.stopped ? ` of ${g.n}` : ""} rounds</div><div class="num" style="font-size:clamp(2rem,10vw,2.8rem)">${w < 0 ? "Draw" : w === mt ? "Your team wins" : TEAM_NAMES[w] + " win"}</div>
+        <div class="lab">${TEAM_NAMES[0]} ${num(g.tpts[0])} – ${num(g.tpts[1])} ${TEAM_NAMES[1]}${g.stopped ? " · stopped early" : ""}</div></div></section>
+      <section class="panel"><h2>Round by round</h2>
+        <ol class="rounds">${g.rounds.map((r, k) => roundCard(k, r.target, r.tres[0].pts === r.tres[1].pts ? "Level" : TEAM_NAMES[r.tres[0].pts > r.tres[1].pts ? 0 : 1],
+          [0, 1].map(t => `<span class="${tone(r.tres[t].pts)}">${signed(r.tres[t].pts)}</span>`).join(" · "),
+          [0, 1].map(t => playerRow(TEAM_NAMES[t], r.tres[t], r.tall[t])).join(""))).join("")}</ol>
+        <div class="actions"><button class="btn go" id="live-again">Play again</button><button class="btn ghost" id="live-out">Leave</button></div>
+        <p class="hint-line" style="margin:0">Play again takes everyone back to the room on the TV.</p></section></div>`;
+    $("#live-again").onclick = () => { liveSend(L, { t: "cmd", c: "lobby" }); const b = $("#live-again"); b.disabled = true; b.textContent = "Back to the room…"; };
+    $("#live-out").onclick = () => { liveLeave(); setMode("h2h"); };
+    const q = $("#live-quit"); if (q) q.onclick = () => { liveLeave(); setMode("h2h"); };
+    liveBanner(L);
+    return;
+  }
   if (g.phase === "over") {
     const order = g.pl.map((p, i) => i).sort((a, b) => g.pts[b] - g.pts[a]), top = g.pts[order[0]], tops = order.filter(i => g.pts[i] === top);
     const head = tops.length === g.pl.length ? "Draw" : tops.length > 1 ? (tops.includes(me) ? "You tie for 1st" : "Tie for 1st") : tops[0] === me ? "You win" : `${esc(g.pl[tops[0]].name)} wins`;
     const sub = g.pl.length === 2 ? `${num(g.pts[me])} – ${num(g.pts[1 - me])}` : `You came ${livePlace(pos)} with ${num(g.pts[me])}`;
     const opps = g.pl.filter((p, i) => i !== me), signedIn = opps.filter(p => p.uid);
-    const rec = !acct.profile ? `<button class="linkish" data-signin>Sign in</button> to keep a record of your matches against friends.`
+    const rec = g.stopped ? "Games that are stopped early aren't saved to head-to-head records." : !acct.profile ? `<button class="linkish" data-signin>Sign in</button> to keep a record of your matches against friends.`
       : !signedIn.length ? `${opps.length > 1 ? "Nobody else here is" : `${esc(opps[0].name)} isn't`} signed in, so this match isn't saved to your head-to-head records.`
       : `✓ Saved to your head-to-head records${opps.length > 1 ? ` against ${signedIn.map(p => esc(p.name)).join(", ")}` : ""}.`;
     view.innerHTML = `<div style="display:flex;flex-direction:column;gap:14px">${liveGoneHTML}
-      <section class="board"><div><div class="lab">Live · ${g.n} rounds · ${g.pl.length} players</div><div class="num" style="font-size:clamp(2rem,10vw,2.8rem)">${head}</div><div class="lab">${sub}</div></div></section>
+      <section class="board"><div><div class="lab">Live · ${g.stopped ? `${g.rounds.length} of ${g.n} rounds, stopped early` : `${g.n} rounds`} · ${g.pl.length} players</div><div class="num" style="font-size:clamp(2rem,10vw,2.8rem)">${head}</div><div class="lab">${sub}</div></div></section>
       ${g.pl.length > 2 ? `<section class="panel"><h2>Final table</h2><ol class="live-pl final">${order.map(i => `<li class="${i === me ? "me" : ""}"><span class="lp-place">${livePlace(1 + g.pts.filter(v => v > g.pts[i]).length)}</span><b>${esc(liveWho(L, g.pl[i]))}</b><span class="lp-pts">${num(g.pts[i])}</span></li>`).join("")}</ol></section>` : ""}
       <section class="panel"><h2>Round by round</h2>
         <ol class="rounds">${g.rounds.map((r, k) => {
@@ -2825,29 +3026,42 @@ function renderLive() {
     <div class="challenge"><b>${L.tvRoom ? "📺 TV" : "Live"} · ${g.pl.length} players</b> ${L.tvRoom ? "Pick on here, watch the reveal on the TV." : "Same target, 60 seconds. Picks show when everyone has locked in."}</div>
     <section class="stats three" aria-label="Score">
       <div class="stat"><b>${g.rounds.length}/${g.n}</b><span>Round</span></div>
-      <div class="stat"><b>${num(g.pts[me])}</b><span>Your points</span></div>
-      <div class="stat"><b>${livePlace(pos)}</b><span>Position</span></div></section>
+      ${g.tm ? `<div class="stat"><b>${num(g.tpts[0])}</b><span>${TEAM_NAMES[0]}${liveMyTeam(g) === 0 ? " (you)" : ""}</span></div>
+      <div class="stat"><b>${num(g.tpts[1])}</b><span>${TEAM_NAMES[1]}${liveMyTeam(g) === 1 ? " (you)" : ""}</span></div>`
+      : `<div class="stat"><b>${num(g.pts[me])}</b><span>Your points</span></div>
+      <div class="stat"><b>${livePlace(pos)}</b><span>Position</span></div>`}</section>
+    <p class="live-gone" id="live-pause" ${L.paused ? "" : "hidden"}>⏸ The game is paused.</p>
     ${boardHTML(r.target)}
     ${r.res ? "" : `<div class="clock" id="clock"></div>`}
+    ${g.tm && !r.res ? `<div id="live-mates">${liveMatesHTML(L)}</div>` : ""}
     <div id="live-prog" aria-label="Players in the room"></div>
-    <div id="pick"></div>
+    <div id="pick" ${L.paused && r.mine === null ? "hidden" : ""}></div>
     <div class="actions" id="acts">${r.res ? "" : `<button class="btn primary" id="lock" disabled>Lock in</button>`}</div>
-    <div id="res"></div></div>`;
+    <div id="res"></div>
+    ${liveIsCaptainNow(L) ? `<div class="live-ctl"><button class="btn ghost" id="live-pz">${L.paused ? "▶ Resume" : "⏸ Pause"}</button><button class="btn ghost" id="live-stop">■ Stop the game</button></div>` : ""}</div>`;
+  if ($("#live-pz")) {
+    $("#live-pz").onclick = () => liveCtl(L, L.paused ? "resume" : "pause");
+    $("#live-stop").onclick = () => { if (confirm("Stop the game now? The rounds you've finished will count.")) liveCtl(L, "stop"); };
+  }
   const q = $("#live-quit"); if (q) q.onclick = () => { liveLeave(); setMode("h2h"); };
   liveBanner(L); liveProgress(L);
   if (L.toTop) { L.toTop = false; window.scrollTo({ top: 0 }); }
   const mine = Array.isArray(r.mine) ? r.mine : r.picks;
-  const pk = picker($("#pick"), { id: "live-search", picks: r.mine === null ? r.picks : mine, pool: PICKABLE, used: g.noRepeat ? g.used : null, onChange: sync });
+  const need = g.tm ? liveSlotsFor(g, g.rounds.length - 1) : 3;
+  if (g.tm) liveBlock(g, r);
+  const pk = picker($("#pick"), { id: "live-search", picks: r.mine === null ? r.picks : mine, pool: PICKABLE, used: g.tm ? r.block : g.noRepeat ? g.used : null, onChange: sync,
+    max: g.tm ? need : 5, min: need });
   function sync() {
-    const b = $("#lock"); if (b) b.disabled = r.picks.length < 3 || r.mine !== null;
-    if (!r.res) $("#gapline").textContent = r.mine === "T" ? "Bust" : r.mine ? "Locked in" : r.picks.length < 3 ? `Pick ${3 - r.picks.length} more` : `${r.picks.length} picked · lock in`;
+    const b = $("#lock"); if (b) b.disabled = r.picks.length < need || r.mine !== null || L.paused;
+    if (!r.res) $("#gapline").textContent = r.mine === "T" ? (g.tm ? "No pick" : "Bust") : r.mine ? "Locked in" : r.picks.length < need ? `Pick ${need - r.picks.length} more` : `${r.picks.length} picked · lock in`;
     if (r.mine === null) { liveProgress(L); liveUp(L); }
   }
   if (!r.res) {
     if (r.mine !== null) { pk.lock(); $("#lock").hidden = true; $("#clock").hidden = true; }
     else {
       $("#lock").onclick = () => liveLock(L, r, false);
-      startClock($("#clock"), r.deadline, LIVE_SECS, () => { if (h2h.live === L && L.game === g && r.mine === null) liveLock(L, r, true); });
+      if (L.paused) { $("#clock").innerHTML = `<span>Paused</span>`; }
+      else startClock($("#clock"), r.deadline, LIVE_SECS, () => { if (h2h.live === L && L.game === g && r.mine === null && !L.paused) liveLock(L, r, true); });
     }
     sync();
     return;
@@ -2860,7 +3074,9 @@ function renderLive() {
     r.shownRes = true;
     $("#tot").textContent = rm.total; $("#gapline").textContent = rm.timeout ? "Out of time" : gapText(rm);
     const order2 = [me, ...g.pl.map((p, i) => i).filter(i => i !== me)];
-    $("#res").innerHTML = `<section class="panel"><h2>${liveRoundMsg(L, r.res)}</h2>
+    $("#res").innerHTML = g.tm ? `<section class="panel"><h2>${liveTeamMsg(r.tres, liveMyTeam(g))}</h2>
+      <div class="rcard">${[0, 1].map(t => playerRow(TEAM_NAMES[t] + (t === liveMyTeam(g) ? " (you)" : ""), r.tres[t], r.tall[t])).join("")}</div></section>`
+      : `<section class="panel"><h2>${liveRoundMsg(L, r.res)}</h2>
       <div class="rcard">${order2.map(i => playerRow(liveWho(L, g.pl[i]), r.res[i], Array.isArray(r.all[i]) ? r.all[i] : [])).join("")}</div></section>`;
     $("#acts").innerHTML = `<button class="btn go" id="next" ${r.ready ? "disabled" : ""}>${r.ready ? "Waiting for the others…" : last ? "See the result" : "Next round"}</button>`;
     $("#res").after($("#acts"));
@@ -2898,10 +3114,15 @@ function tvStart(code) {
   if (h2h.live) liveLeave();
   mode = "tv"; document.documentElement.classList.add("tvmode");
   $("#app").hidden = true; $("#tv").hidden = false;
-  h2h.live = { code: code || newCode(), host: true, tv: true, joined: true, n: 5, noRepeat: false,
-    name: "The TV", kicked: new Set(), players: [], gameNo: 0 };
+  // A TV that's reloaded mid-game picks up where it was (same room, same scores).
+  let sv = null; try { sv = JSON.parse(sessionStorage.getItem("ot.tv") || "null"); } catch {}
+  if (code || !sv || Date.now() - sv.at > 30 * 60000) sv = null;
+  h2h.live = { code: sv ? sv.code : code || newCode(), host: true, tv: true, joined: true, n: sv ? sv.n : 5, noRepeat: false,
+    name: "The TV", kicked: new Set(sv ? sv.kicked : []), players: [], gameNo: sv ? sv.gameNo : 0, tm: sv ? !!sv.tm : false, teamOf: sv ? sv.teamOf || {} : {} };
+  if (sv && sv.hs) h2h.live.hs = sv.hs;
   history.replaceState(null, "", location.pathname + location.search);
-  tv.key = "";
+  $("#tv").innerHTML = `<div id="tv-screen"></div><div class="tv-ctl" id="tv-ctl"></div>`;
+  tv.key = ""; tv.ctlKey = "";
   if (!tv.qr) {
     tv.qr = true;
     const s = document.createElement("script"); s.src = "vendor/qrcode-generator-2.0.4.js";
@@ -2910,6 +3131,22 @@ function tvStart(code) {
   }
   liveConnect(); tvRender(h2h.live);
   clearInterval(tv.clock); tv.clock = setInterval(tvClock, 250);
+  if (!tv.keys) {   // TV remotes: arrows move between the buttons, OK presses them
+    tv.keys = true;
+    addEventListener("keydown", e => {
+      sndWake();
+      const bs = [...document.querySelectorAll("#tv-ctl button:not([disabled])")]; if (!bs.length) return;
+      const i = bs.indexOf(document.activeElement);
+      if (["ArrowRight", "ArrowDown"].includes(e.key)) { e.preventDefault(); bs[(i + 1) % bs.length].focus(); }
+      else if (["ArrowLeft", "ArrowUp"].includes(e.key)) { e.preventDefault(); bs[(i - 1 + bs.length) % bs.length].focus(); }
+      else if ((e.key === "Enter" || e.key === " ") && i < 0) { e.preventDefault(); bs[0].focus(); }
+    });
+    addEventListener("pointerdown", sndWake);
+  }
+}
+function tvSave(L) {
+  if (!L.tv) return;
+  try { sessionStorage.setItem("ot.tv", JSON.stringify({ at: Date.now(), code: L.code, n: L.n, tm: L.tm ? 1 : 0, teamOf: L.teamOf, kicked: [...L.kicked], gameNo: L.gameNo, hs: L.hs || null })); } catch {}
 }
 // The Cast receiver: the Chromecast loads /tv/?cast. A phone that casts says hello and gets the room code back.
 function castReceiver() {
@@ -2928,26 +3165,57 @@ function castReceiver() {
   };
   document.head.appendChild(s);
 }
-// Phone commands to the TV: the captain runs the lobby; anyone can go again once a game is over.
+// The captain now: the first player in the lobby, or the first one still connected in a game.
+const tvCaptainId = L => L.hs ? (L.hs.g.pl.find(p => !L.hs.gone.includes(p.id)) || {}).id : (L.players[0] || {}).id;
+// What the TV's own buttons and the captain's phone can do. Anyone can go again once a game is over.
+function tvAct(L, c, m = {}) {
+  const hs = L.hs;
+  if (c === "lobby") { if (hs && hs.ph === "over") liveToLobby(L); return; }
+  if (hs) {
+    if (c === "pause") hostPause(L, true);
+    else if (c === "resume") hostPause(L, false);
+    else if (c === "stop") hostStop(L);
+    return;
+  }
+  if (c === "start") { sndWake(); liveStart(L); return; }
+  if (c === "n" && [3, 5, 10].includes(m.n)) L.n = m.n;
+  else if (c === "tm") L.tm = !!m.v;
+  else if (c === "kick") { hostKick(L, String(m.id)); return; }
+  else if (c === "mv" && String(m.id) in L.teamOf) L.teamOf[m.id] = 1 - L.teamOf[m.id];
+  else if (c === "shuf") { const ids = shuffle(L.players.map(p => p.id)); ids.forEach((id, i) => { L.teamOf[id] = i % 2; }); }
+  else return;
+  hostRoom(L); tvSave(L); tvRender(L);
+}
 function tvCmd(L, from, m) {
   if (!L.tv) return;
-  if (m.c === "lobby") { if (L.hs && L.hs.ph === "over" && L.hs.g.pl.some(p => p.id === from)) liveToLobby(L); return; }
-  if (L.hs || !L.players[0] || from !== L.players[0].id) return;
-  if (m.c === "start") liveStart(L);
-  else if (m.c === "n" && [3, 5, 10].includes(m.n)) { L.n = m.n; hostRoom(L); tvRender(L); }
-  else if (m.c === "kick") hostKick(L, String(m.id));
+  if (m.c === "lobby") { if (L.hs && L.hs.g.pl.some(p => p.id === from)) tvAct(L, "lobby"); return; }
+  if (from !== tvCaptainId(L)) return;
+  tvAct(L, m.c, m);
 }
-// The TV keeps its own copy of each round's results to show.
+// Each finished round, worked out again from the referee's history (so a reload or a rejoin can't get it wrong).
+function tvGame(L) {
+  const hs = L.hs; if (!hs) return null;
+  if (!tv.g || tv.g.game !== hs.game || tv.g.seed !== hs.g.seed) tv.g = { game: hs.game, seed: hs.g.seed, targets: gameTargets(hs.g.seed, hs.g.n) };
+  const g = tv.g, pl = hs.g.pl, tm = hs.g.tm;
+  g.rounds = hs.hist.map((h, k) => {
+    if (!h) return null;
+    const T = g.targets[k], all = pl.map(p => unpackLive(h[p.id] || "X")), res = all.map(x => liveRes(T, x));
+    return tm ? { target: T, all, res, ...teamRes(pl, tm, all, T) } : { target: T, all, res };
+  });
+  g.pts = pl.map((p, i) => g.rounds.reduce((a, r) => a + (r ? r.res[i].pts : 0), 0));
+  g.tpts = [0, 1].map(t => g.rounds.reduce((a, r) => a + (r && r.tres ? r.tres[t].pts : 0), 0));
+  return g;
+}
 function tvOnSt(L) {
   const hs = L.hs; if (!hs) return;
-  if (!L.tvg || L.tvg.game !== hs.game) L.tvg = { game: hs.game, targets: gameTargets(hs.g.seed, hs.g.n), rounds: [], pts: hs.g.pl.map(() => 0) };
-  const t = L.tvg;
-  if ((hs.ph === "result" || hs.ph === "over") && hs.all && !t.rounds[hs.k]) {
-    const T = t.targets[hs.k], all = hs.g.pl.map(p => unpackLive(hs.all[p.id]));
-    const res = all.map(x => liveRes(T, x));
-    t.before = t.pts.slice();
-    res.forEach((x, i) => { t.pts[i] += x.pts; });
-    t.rounds[hs.k] = { target: T, all, res };
+  if (tv.lastPh !== `${hs.game}.${hs.k}.${hs.ph}`) {   // sound cues when something changes
+    const was = tv.lastPh; tv.lastPh = `${hs.game}.${hs.k}.${hs.ph}`;
+    const gk = `${hs.game}.${hs.k}`;
+    if (was) {
+      if ((hs.ph === "reveal" || hs.ph === "result") && tv.whistled !== gk) { tv.whistled = gk; sndWhistle(1); }   // everyone locked in early
+      if (hs.ph === "over") setTimeout(sndFanfare, 600);
+      if (hs.ph === "play" && hs.k === 0) sndWhistle(1);   // kick-off
+    }
   }
   tvRender(L);
 }
@@ -2958,21 +3226,26 @@ const tvQR = text => {
 };
 const tvSite = () => shareBase().replace(/^https?:\/\//, "").replace(/\/$/, "");
 const tvPlace = (pts, i) => 1 + pts.filter(v => v > pts[i]).length;
+const tvAv = p => `<span class="tv-av">${esc(p.name.slice(0, 1).toUpperCase())}</span>`;
 
 function tvRender(L) {
   if (mode !== "tv" || h2h.live !== L) return;
-  const el = $("#tv"), hs = L.hs;
+  const el = $("#tv-screen"), hs = L.hs; if (!el) return;
   const key = !acct.sb && acct.state === "off" ? "off" : !acct.sb || !L.status || L.status === "connecting" ? "conn"
-    : L.status === "error" ? "err" : !hs ? "lobby" : `${hs.game}.${hs.k}.${hs.ph}`;
-  if (key !== tv.key) { tv.key = key; el.innerHTML = tvHTML(L, key); }
-  tvParts(L);
+    : L.status === "error" ? "err" : !hs ? `lobby${L.tm ? "t" : ""}` : `${hs.game}.${hs.k}.${hs.ph}`;
+  if (key !== tv.key) {
+    tv.key = key; tv.revealSnd = null; el.innerHTML = tvHTML(L, key);
+    if (tv.revealSnd) tv.revealSnd.forEach(ms => setTimeout(() => { if (tv.key === key) sndFlip(); }, ms + 100));
+  }
+  tvParts(L); tvCtl(L);
+  const pz = $("#tv-paused"); if (pz) pz.hidden = !(hs && hs.paused);
 }
 function tvHTML(L, key) {
   const CODE = L.code.toUpperCase(), hs = L.hs;
   const msg = (h, p) => `<div class="tv-msg"><div class="tv-brand">${TV_LOGO} On Target</div><h1>${h}</h1><p>${p}</p></div>`;
   if (key === "off") return msg("Can't connect", "The TV needs an internet connection to run the game. Check the Wi-Fi and reload.");
   if (key === "conn") return msg("Getting the room ready…", "One moment.");
-  if (key === "err") return msg("Connection lost", "Couldn't reach the game server. Reload this page to make a new room.");
+  if (key === "err") return msg("Connection lost", "Couldn't reach the game server. Reload this page to try again.");
   if (!hs) return `<div class="tv-lobby">
       <div class="tv-join">
         <div class="tv-brand">${TV_LOGO} On Target</div>
@@ -2983,30 +3256,47 @@ function tvHTML(L, key) {
         <div class="tv-code">${CODE}</div>
       </div>
       <div class="tv-side">
-        <h2>Players <span id="tv-count"></span></h2>
-        <ul class="tv-plist" id="tv-players"></ul>
+        <h2>${L.tm ? "Teams" : "Players"} <span id="tv-count"></span></h2>
+        ${L.tm ? `<div class="tv-teams" id="tv-players"></div>` : `<ul class="tv-plist" id="tv-players"></ul>`}
         <p class="tv-hint" id="tv-hint"></p>
-        <div class="tv-how"><b>How it works</b><span>Everyone gets the same target. Pick 3 to 5 Premier League players on your phone whose career goals add up as close to it as you can, without going over. 60 seconds a round. The picks are revealed here.</span></div>
+        <div class="tv-how"><b>How it works</b><span>${L.tm ? "Two teams, everyone on their own phone. Each of you picks one Premier League player a round (you can see your teammates' picks, not their goals), and your team's goals add up as close to the target as you can, without going over." : "Everyone gets the same target. Pick 3 to 5 Premier League players on your phone whose career goals add up as close to it as you can, without going over."} 60 seconds a round. The picks are revealed here.</span></div>
       </div>
     </div>`;
-  const t = L.tvg, k = hs.k, n = hs.g.n, T = t.targets[k];
-  const top = `<div class="tv-top"><div class="tv-brand sm">${TV_LOGO} On Target</div><div class="tv-round">Round ${k + 1} of ${n}</div><div class="tv-room">Room <b>${CODE}</b></div></div>`;
+  const g = tvGame(L), k = hs.k, n = hs.g.n, T = g.targets[k], tm = hs.g.tm;
+  const score = tm ? `<div class="tv-score"><span class="team-t0">${TEAM_NAMES[0]}</span><b>${num(g.tpts[0])}</b><i>–</i><b>${num(g.tpts[1])}</b><span class="team-t1">${TEAM_NAMES[1]}</span></div>` : "";
+  const top = `<div class="tv-top"><div class="tv-brand sm">${TV_LOGO} On Target</div>${score}<div class="tv-round">Round ${k + 1} of ${n}</div><div class="tv-room">Room <b>${CODE}</b></div></div>`;
+  const paused = `<div class="tv-paused" id="tv-paused" hidden><b>⏸ Paused</b><span>Resume from the TV or the captain's phone</span></div>`;
   if (hs.ph === "play" || hs.ph === "reveal") return `<div class="tv-play">${top}
       <div class="tv-mid">
         <div class="tv-target"><span>Target</span><b>${T}</b><small>Scores within ${zone(T)}</small></div>
         <div class="tv-clockbox">${hs.ph === "play" ? `<div class="tv-clock" id="tv-clock">60</div><span>seconds</span>` : `<div class="tv-locked">Everyone's locked in!</div>`}</div>
       </div>
-      <p class="tv-lead">${hs.ph === "play" ? "Pick 3 to 5 players on your phone, then lock in" : "Here come the picks…"}</p>
-      <ul class="tv-tiles" id="tv-players"></ul></div>`;
-  if (hs.ph === "result") {
-    const r = t.rounds[k]; if (!r) return msg("Here come the picks…", "");
+      <p class="tv-lead">${hs.ph === "play" ? (tm ? "Everyone pick one player on your phone, then lock in" : "Pick 3 to 5 players on your phone, then lock in") : "Here come the picks…"}</p>
+      <ul class="tv-tiles" id="tv-players"></ul>${paused}</div>`;
+  const over = hs.ph === "over";
+  const r = g.rounds[k];
+  if (!over && hs.ph === "result" && r) {
+    const step = tm ? 2600 : 1600;
+    if (tm) {
+      const order = r.tres[0].pts === r.tres[1].pts ? [0, 1] : r.tres[0].pts < r.tres[1].pts ? [0, 1] : [1, 0], w = r.tres[0].pts === r.tres[1].pts ? -1 : order[1];
+      const end = step * 2 + 400;
+      tv.revealSnd = [0, step];
+      return `<div class="tv-res">${top}
+        <div class="tv-res-t"><span>Target</span><b>${T}</b><h2 class="tv-head" style="animation-delay:${end}ms">${w < 0 ? "Level!" : `${TEAM_NAMES[w]} take the round`}</h2></div>
+        <ol class="tv-cards tv-tcards">${order.map((t, j) => { const x = r.tres[t]; return `<li class="tv-card team-t${t} tc-${tone(x.pts)}${t === w && x.pts > 0 ? " win" : ""}" style="animation-delay:${j * step}ms">
+          <div class="tc-head"><b>${TEAM_NAMES[t]}</b><span class="tc-pts">${signed(x.pts)}</span></div>
+          <div class="tc-how">${x.timeout ? "No picks" : x.blank ? `${x.total} · Blank: two players on 0` : `${x.total} · ${x.label}, ${gapText(x)}`}</div>
+          <div class="tc-picks">${r.tall[t].map(p => `<span>${esc(p.n)} <b>${p.g}</b> <small>${esc(p.by)}</small></span>`).join("")}</div></li>`; }).join("")}</ol>
+        <p class="tv-hint tv-ready" id="tv-ready"></p>${paused}</div>`;
+    }
     const order = hs.g.pl.map((p, i) => i).sort((a, b) => r.res[a].pts - r.res[b].pts || r.res[a].total - r.res[b].total);
     const best = Math.max(...r.res.map(x => x.pts)), tops = r.res.map((x, i) => x.pts === best ? i : -1).filter(i => i >= 0);
     const head = tops.length === r.res.length && r.res.length > 1 ? "Dead level" : tops.length > 1 ? `${tops.map(i => esc(hs.g.pl[i].name)).join(" & ")} share the round` : `${esc(hs.g.pl[tops[0]].name)} takes the round`;
-    const step = 1600, end = step * order.length + 400;
+    const end = step * order.length + 400;
+    tv.revealSnd = order.map((_, j) => j * step);
     const cards = order.map((i, j) => {
       const x = r.res[i], picks = Array.isArray(r.all[i]) ? r.all[i] : [];
-      const how = x.timeout ? "Out of time" : x.blank ? "Blank: two players on 0" : `${x.total} · ${x.label}, ${gapText(x)}`;
+      const how = x.away ? "Dropped out" : x.timeout ? "Out of time" : x.blank ? "Blank: two players on 0" : `${x.total} · ${x.label}, ${gapText(x)}`;
       return `<li class="tv-card tc-${tone(x.pts)}${tops.includes(i) && best > 0 ? " win" : ""}" style="animation-delay:${j * step}ms">
         <div class="tc-head"><b>${esc(hs.g.pl[i].name)}</b><span class="tc-pts">${signed(x.pts)}</span></div>
         <div class="tc-how">${how}</div>
@@ -3016,36 +3306,49 @@ function tvHTML(L, key) {
       <div class="tv-res-body">
         <div class="tv-res-main">
           <div class="tv-res-t"><span>Target</span><b>${T}</b><h2 class="tv-head" style="animation-delay:${end}ms">${head}</h2></div>
-          <ol class="tv-cards c${Math.min(order.length, 8)}">${cards}</ol>
+          <ol class="tv-cards c${Math.min(order.length, 10)}">${cards}</ol>
         </div>
-        <div class="tv-table" style="animation-delay:${end}ms"><h3>Table</h3><ol id="tv-table">${tvTable(hs, t, r)}</ol>
+        <div class="tv-table" style="animation-delay:${end}ms"><h3>Table</h3><ol id="tv-table">${tvTable(hs, g, r)}</ol>
           <p class="tv-hint" id="tv-ready"></p></div>
-      </div></div>`;
+      </div>${paused}</div>`;
   }
-  // Game over.
-  const order = hs.g.pl.map((p, i) => i).sort((a, b) => t.pts[b] - t.pts[a]), w = t.pts[order[0]], winners = order.filter(i => t.pts[i] === w);
+  // Full time (or stopped early).
+  const played = g.rounds.filter(Boolean).length, sub = hs.stop ? `Stopped after ${played} of ${n} rounds` : "";
+  const topO = top.replace(/Round \d+ of \d+/, "Full time");
+  if (tm) {
+    const w = g.tpts[0] === g.tpts[1] ? -1 : g.tpts[0] > g.tpts[1] ? 0 : 1;
+    return `<div class="tv-over">${topO}<div class="tv-trophy">🏆</div><h1>${w < 0 ? "It's a draw" : `${TEAM_NAMES[w]} win!`}</h1>${sub ? `<p class="tv-hint">${sub}</p>` : ""}
+      <ol class="tv-final">${(w === 1 ? [1, 0] : [0, 1]).map(t => `<li class="team-t${t}${t === w ? " win" : ""}"><b>${TEAM_NAMES[t]}</b><small class="tf-mem">${hs.g.pl.filter(p => tm[p.id] === t).map(p => esc(p.name)).join(", ")}</small>
+        <span class="tf-rounds">${g.rounds.map(r => r ? `<i class="${tone(r.tres[t].pts)}">${signed(r.tres[t].pts)}</i>` : "").join("")}</span><span class="tf-pts">${num(g.tpts[t])}</span></li>`).join("")}</ol>
+      <p class="tv-lead">Press <b>Back to the room</b>, or tap Play again on any phone</p></div>`;
+  }
+  const order = hs.g.pl.map((p, i) => i).sort((a, b) => g.pts[b] - g.pts[a]), w = g.pts[order[0]], winners = order.filter(i => g.pts[i] === w);
   const head = winners.length === order.length && order.length > 1 ? "It's a draw" : winners.length > 1 ? `${winners.map(i => esc(hs.g.pl[i].name)).join(" & ")} tie for 1st` : `${esc(hs.g.pl[winners[0]].name)} wins!`;
-  return `<div class="tv-over">${top.replace(/Round \d+ of \d+/, "Full time")}
-    <div class="tv-trophy">🏆</div><h1>${head}</h1>
-    <ol class="tv-final">${order.map(i => `<li class="${t.pts[i] === w ? "win" : ""}"><span class="tf-place">${livePlace(tvPlace(t.pts, i))}</span><b>${esc(hs.g.pl[i].name)}</b>
-      <span class="tf-rounds">${t.rounds.map(r => r ? `<i class="${tone(r.res[i].pts)}">${signed(r.res[i].pts)}</i>` : "").join("")}</span><span class="tf-pts">${num(t.pts[i])}</span></li>`).join("")}</ol>
-    <p class="tv-lead">Tap <b>Play again</b> on any phone to go back to the room</p></div>`;
+  return `<div class="tv-over">${topO}
+    <div class="tv-trophy">🏆</div><h1>${head}</h1>${sub ? `<p class="tv-hint">${sub}</p>` : ""}
+    <ol class="tv-final">${order.map(i => `<li class="${g.pts[i] === w ? "win" : ""}"><span class="tf-place">${livePlace(tvPlace(g.pts, i))}</span><b>${esc(hs.g.pl[i].name)}</b>
+      <span class="tf-rounds">${g.rounds.map(r => r ? `<i class="${tone(r.res[i].pts)}">${signed(r.res[i].pts)}</i>` : "").join("")}</span><span class="tf-pts">${num(g.pts[i])}</span></li>`).join("")}</ol>
+    <p class="tv-lead">Press <b>Back to the room</b>, or tap Play again on any phone</p></div>`;
 }
-function tvTable(hs, t, r) {
-  const order = hs.g.pl.map((p, i) => i).sort((a, b) => t.pts[b] - t.pts[a]);
-  return order.map(i => `<li><span class="tt-place">${livePlace(tvPlace(t.pts, i))}</span><b>${esc(hs.g.pl[i].name)}</b>${r ? `<small class="${tone(r.res[i].pts)}">${signed(r.res[i].pts)}</small>` : ""}<span class="tt-pts">${num(t.pts[i])}</span></li>`).join("");
+function tvTable(hs, g, r) {
+  const order = hs.g.pl.map((p, i) => i).sort((a, b) => g.pts[b] - g.pts[a]);
+  return order.map(i => `<li><span class="tt-place">${livePlace(tvPlace(g.pts, i))}</span><b>${esc(hs.g.pl[i].name)}</b>${r ? `<small class="${tone(r.res[i].pts)}">${signed(r.res[i].pts)}</small>` : ""}<span class="tt-pts">${num(g.pts[i])}</span></li>`).join("");
 }
 // The parts that change without a new screen: who's in, and what everyone is up to.
 function tvParts(L) {
   const hs = L.hs, el = $("#tv-players");
   if (!hs) {
     if (!el) return;
-    const max = TV_MAX, pl = L.players;
-    $("#tv-count").textContent = `${pl.length}/${max}`;
-    el.innerHTML = pl.map((p, i) => `<li><span class="tv-av">${esc(p.name.slice(0, 1).toUpperCase())}</span><b>${esc(p.name)}</b>${i === 0 ? `<small>Captain</small>` : ""}</li>`).join("")
-      + Array.from({ length: Math.max(0, Math.min(max, Math.max(4, pl.length + 1)) - pl.length) }, () => `<li class="empty"><span class="tv-av">+</span>Waiting for a player…</li>`).join("");
-    $("#tv-hint").innerHTML = !pl.length ? "The first person to join is the captain, and starts the game from their phone."
-      : `<b>${esc(pl[0].name)}</b> is the captain. Start the game from your phone when everyone's in. ${L.n} rounds.${L.waiting ? ` The room is full: ${L.waiting} more waiting.` : ""}`;
+    const pl = L.players, cap = L.players[0];
+    $("#tv-count").textContent = `${pl.length}/${TV_MAX}`;
+    const n = pl.length;
+    if (n > (tv.lastN || 0) && tv.lastN != null) sndDing();
+    tv.lastN = n;
+    if (L.tm) el.innerHTML = [0, 1].map(t => `<div class="tv-team team-t${t}"><h3>${TEAM_NAMES[t]}</h3><ul class="tv-plist one">${pl.filter(p => L.teamOf[p.id] === t).map(p => `<li>${tvAv(p)}<b>${esc(p.name)}</b>${p === cap ? "<small>Captain</small>" : ""}</li>`).join("") || `<li class="empty">Nobody yet</li>`}</ul></div>`).join("");
+    else el.innerHTML = pl.map((p, i) => `<li>${tvAv(p)}<b>${esc(p.name)}</b>${i === 0 ? `<small>Captain</small>` : ""}</li>`).join("")
+      + Array.from({ length: Math.max(0, Math.min(TV_MAX, Math.max(4, n + 1)) - n) }, () => `<li class="empty"><span class="tv-av">+</span>Waiting for a player…</li>`).join("");
+    $("#tv-hint").innerHTML = !n ? "The first person to join is the captain, and can run the game from their phone. Or use the buttons on this screen."
+      : `<b>${esc(cap.name)}</b> is the captain. Start when everyone's in, from the captain's phone or the button below. ${L.n} rounds.${L.tm && n < 4 ? " Teams needs at least 4 players." : ""}${L.waiting ? ` The room is full: ${L.waiting} more waiting.` : ""}`;
     return;
   }
   if (hs.ph === "result") {
@@ -3055,21 +3358,110 @@ function tvParts(L) {
     return;
   }
   if (!el || (hs.ph !== "play" && hs.ph !== "reveal")) return;
-  const t = L.tvg;
-  el.className = `tv-tiles c${Math.min(hs.g.pl.length, 8)}`;
-  el.innerHTML = hs.g.pl.map((p, i) => {
-    const s = hs.p[p.id] || [0, 0, 0], out = hs.gone.includes(p.id);
-    const what = out ? `<em class="out">Left</em>` : s[1] ? `<em class="ok">Locked in ✓</em>` : `<em>${s[0] ? `${s[0]} picked` : "Thinking…"}</em>`;
-    return `<li class="${s[1] && !out ? "lk" : ""}${out ? " left" : ""}"><span class="tv-av">${esc(p.name.slice(0, 1).toUpperCase())}</span><span class="tt-who"><b>${esc(p.name)}</b>${what}</span><span class="tt-pts">${num(t.pts[i])}</span></li>`;
+  const g = tvGame(L), tm = hs.g.tm;
+  const idx = hs.g.pl.map((p, i) => i).sort((a, b) => tm ? tm[hs.g.pl[a].id] - tm[hs.g.pl[b].id] : 0);
+  el.className = `tv-tiles c${Math.min(hs.g.pl.length, 10)}`;
+  el.innerHTML = idx.map(i => {
+    const p = hs.g.pl[i], s = hs.p[p.id] || [0, 0, 0], out = hs.gone.includes(p.id);
+    const what = out ? `<em class="out">Dropped out · can rejoin</em>` : s[1] ? `<em class="ok">Locked in ✓</em>` : `<em>${s[0] ? `${s[0]} picked` : "Thinking…"}</em>`;
+    return `<li class="${s[1] && !out ? "lk" : ""}${out ? " left" : ""}${tm ? ` team-t${tm[p.id]}` : ""}">${tvAv(p)}<span class="tt-who"><b>${esc(p.name)}</b>${what}</span>${tm ? "" : `<span class="tt-pts">${num(g.pts[i])}</span>`}</li>`;
   }).join("");
+}
+// The TV's own buttons, for a mouse, a touch screen or a TV remote (arrows and OK).
+function tvCtl(L) {
+  const el = $("#tv-ctl"); if (!el) return;
+  const hs = L.hs, live = L.status === "on" && acct.sb;
+  const snd = sndState();
+  const key = JSON.stringify([live, hs ? `${hs.ph}${hs.paused ? "p" : ""}` : "lobby", L.tm, L.n, L.players.length, snd]);
+  if (key === tv.ctlKey) return;
+  const had = document.activeElement && el.contains(document.activeElement) ? document.activeElement.dataset.act : null;
+  tv.ctlKey = key;
+  const b = (act, label, dis) => `<button data-act="${act}" ${dis ? "disabled" : ""}>${label}</button>`;
+  let h = "";
+  if (live && !hs) h = b("start", "▶ Start game", L.players.length < (L.tm ? 4 : 1)) + b("n", `Rounds: ${L.n}`) + b("tm", L.tm ? "Teams: on" : "Teams: off") + (L.tm ? b("shuf", "Shuffle teams") : "");
+  else if (live && hs && hs.ph !== "over") h = b(hs.paused ? "resume" : "pause", hs.paused ? "▶ Resume" : "⏸ Pause") + b("stop", "■ Stop game");
+  else if (live && hs) h = b("lobby", "Back to the room");
+  h += b("snd", snd === "on" ? "🔊 Sound on" : snd === "blocked" ? "🔇 Press OK for sound" : "🔇 Sound off");
+  el.innerHTML = h;
+  el.querySelectorAll("button").forEach(x => x.onclick = () => {
+    const a = x.dataset.act; sndWake();
+    if (a === "snd") { if (sndState() === "blocked") sndWake(true); else { snd_.on = !snd_.on; store.set("tvSound", snd_.on); if (!snd_.on) sndStopMusic(); } tvCtl(L); }
+    else if (a === "n") tvAct(L, "n", { n: L.n === 3 ? 5 : L.n === 5 ? 10 : 3 });
+    else if (a === "tm") tvAct(L, "tm", { v: !L.tm });
+    else if (a === "stop") { if (confirm("Stop the game now? The rounds you've finished will count.")) tvAct(L, "stop"); }
+    else tvAct(L, a);
+  });
+  if (had) { const f = el.querySelector(`[data-act="${had}"]`) || el.querySelector("button:not([disabled])"); if (f) f.focus(); }
 }
 function tvClock() {
   const L = h2h.live, el = $("#tv-clock");
+  if (L && L.tv) tvMusic(L);
   if (!L || !L.tv || !L.hs || !el) return;
-  const left = Math.max(0, L.hs.t0 + LIVE_SECS * 1000 - Date.now()), s = Math.ceil(left / 1000);
-  if (el.textContent !== String(s)) el.textContent = s;
+  const hs = L.hs, left = Math.max(0, hs.t0 + LIVE_SECS * 1000 - (hs.paused || Date.now())), s = Math.ceil(left / 1000);
+  if (el.textContent !== String(s)) { el.textContent = s; if (s <= 5 && s > 0 && !hs.paused && hs.ph === "play") sndTick(); }
   el.classList.toggle("low", s <= 10);
+  if (left <= 0 && hs.ph === "play" && tv.whistled !== `${hs.game}.${hs.k}`) { tv.whistled = `${hs.game}.${hs.k}`; sndWhistle(3); }
 }
+
+// ---- sound on the TV, all made in the browser (no audio files): a referee's whistle, countdown
+// ticks, a ding when someone joins, a light beat while everyone picks, and a fanfare at full time.
+// Browsers keep sound off until someone presses something on the page.
+const snd_ = { ctx: null, on: store.get("tvSound", true), beat: 0, next: 0 };
+function sndWake(force) {
+  if (!snd_.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; try { snd_.ctx = new C(); } catch { return; } }
+  if (snd_.ctx.state === "suspended") snd_.ctx.resume().then(() => { tv.ctlKey = ""; if (h2h.live && h2h.live.tv) tvCtl(h2h.live); }).catch(() => {});
+  if (force) { snd_.on = true; store.set("tvSound", true); }
+}
+const sndState = () => !snd_.on ? "off" : !snd_.ctx || snd_.ctx.state !== "running" ? "blocked" : "on";
+const sndOK = () => mode === "tv" && sndState() === "on";
+function sndNote(f, t0, dur, type = "sine", vol = .15, f2) {
+  const c = snd_.ctx, o = c.createOscillator(), gn = c.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+  gn.gain.setValueAtTime(0.0001, t0); gn.gain.exponentialRampToValueAtTime(vol, t0 + .01); gn.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(gn).connect(c.destination); o.start(t0); o.stop(t0 + dur + .02);
+}
+// A pea whistle: a high tone with a fast warble, plus a breath of noise. blasts = 1 (start) or 3 (time's up).
+function sndWhistle(blasts = 1) {
+  if (!sndOK()) return;
+  const c = snd_.ctx, now = c.currentTime + .05, pattern = blasts === 3 ? [[0, .22], [.32, .22], [.64, .9]] : [[0, .55]];
+  for (const [at, dur] of pattern) {
+    const t0 = now + at, o = c.createOscillator(), lfo = c.createOscillator(), ld = c.createGain(), gn = c.createGain();
+    o.type = "sine"; o.frequency.value = 2750; lfo.frequency.value = 32; ld.gain.value = 190;
+    lfo.connect(ld).connect(o.frequency);
+    gn.gain.setValueAtTime(0.0001, t0); gn.gain.exponentialRampToValueAtTime(.22, t0 + .02); gn.gain.setValueAtTime(.22, t0 + dur - .05); gn.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(gn).connect(c.destination);
+    const len = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * .5;
+    const nz = c.createBufferSource(), bp = c.createBiquadFilter(), ng = c.createGain();
+    nz.buffer = buf; bp.type = "bandpass"; bp.frequency.value = 2800; bp.Q.value = 3; ng.gain.value = .05;
+    nz.connect(bp).connect(ng).connect(c.destination);
+    o.start(t0); lfo.start(t0); nz.start(t0); o.stop(t0 + dur + .02); lfo.stop(t0 + dur + .02); nz.stop(t0 + dur);
+  }
+}
+function sndTick() { if (sndOK()) sndNote(1250, snd_.ctx.currentTime + .01, .07, "square", .06); }
+function sndDing() { if (!sndOK()) return; const t = snd_.ctx.currentTime + .02; sndNote(880, t, .25, "triangle", .12); sndNote(1320, t + .09, .35, "triangle", .1); }
+function sndFlip() { if (sndOK()) sndNote(420, snd_.ctx.currentTime + .01, .18, "triangle", .1, 840); }
+function sndFanfare() {
+  if (!sndOK()) return;
+  const t = snd_.ctx.currentTime + .05;
+  [[523, 0, .16], [659, .16, .16], [784, .32, .16], [1047, .48, .7], [784, .9, .16], [1047, 1.06, .9]].forEach(([f, at, d]) => { sndNote(f, t + at, d, "square", .07); sndNote(f / 2, t + at, d, "triangle", .08); });
+}
+// The beat: a soft kick and hi-hat with a bass line, only while everyone is picking (and faster for the last 10 seconds).
+function tvMusic(L) {
+  const hs = L.hs, playing = hs && hs.ph === "play" && !hs.paused && sndOK();
+  if (!playing) { snd_.next = 0; return; }
+  const c = snd_.ctx, left = hs.t0 + LIVE_SECS * 1000 - Date.now(), spb = left < 10000 ? .3 : .42;
+  if (!snd_.next || snd_.next < c.currentTime) snd_.next = c.currentTime + .05;
+  const bass = [110, 110, 131, 98];
+  while (snd_.next < c.currentTime + .35) {
+    const t = snd_.next, b = snd_.beat++;
+    if (b % 2 === 0) sndNote(90, t, .14, "sine", .16, 45);
+    sndNote(6000 + (b % 2) * 1500, t + spb / 2, .03, "square", .012);
+    if (b % 2 === 0) sndNote(bass[(b >> 1) % 4], t, spb * 1.6, "triangle", .05);
+    snd_.next += spb;
+  }
+}
+function sndStopMusic() { snd_.next = 0; }
 
 // ---- the phone side: "Play on a TV"
 function renderTvStart() {
