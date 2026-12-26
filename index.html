@@ -659,8 +659,8 @@ html.tvmode body { background: radial-gradient(120% 90% at 50% 0%, #17392d 0%, #
       <p class="ov-intro">Two Premier League games. Here's each one in a few seconds.</p>
       <article class="ovc t-ot">
         <div class="ovh"><h3>Hit the Target</h3><span class="ovv">137</span></div>
-        <p>Get a target number. Pick 3 to 5 players whose career PL goals add up as close to it as you can, without going over.</p>
-        <ul><li>Exact hit = 30 points, and every goal short costs a point</li><li>Go over and you lose points</li><li>Daily, Solo or Head-to-head with friends</li></ul>
+        <p>Get a target number. Pick 3 to 5 players whose career PL goals add up as close to it as you can, over or under.</p>
+        <ul><li>Exact hit = 25 points, within 5 = 10, within 10 = 5</li><li>No minus points, and level on points the closer player wins</li><li>Daily, Solo or Head-to-head with friends</li></ul>
         <button class="btn" data-deck="slides">Full rules</button>
       </article>
       <article class="ovc t-hl">
@@ -688,19 +688,18 @@ html.tvmode body { background: radial-gradient(120% 90% at 50% 0%, #17392d 0%, #
       <section class="slide" aria-label="3 of 5">
         <div class="vis"><div class="mini-cards">
           <div class="mc up"><span class="q">23</span>Fletcher</div><div class="mc up"><span class="q">15</span>Maguire</div><div class="mc up"><span class="q">9</span>P. Neville</div></div>
-          <div class="sum"><b>47</b> / 50 · 3 short · <span class="pos">+18 pts</span></div></div>
+          <div class="sum"><b>47</b> / 50 · 3 short · <span class="pos">+5 pts</span></div></div>
         <h3>Reveal</h3>
-        <p>Their goals add up. Get as close as you can without going over.</p>
+        <p>Their goals add up. Get as close as you can, over or under.</p>
       </section>
       <section class="slide" aria-label="4 of 5">
         <div class="vis"><div class="ladder">
-          <div><span>Exact</span><i style="--w:100%;--c:var(--gold)"></i><b>30</b></div>
-          <div><span>1 short</span><i style="--w:67%"></i><b>20</b></div>
-          <div><span>10 short</span><i style="--w:37%"></i><b>11</b></div>
-          <div><span>20 short</span><i style="--w:4%"></i><b>1</b></div>
-          <div><span>Over</span><i style="--w:67%;--c:var(--red)"></i><b class="neg">−1 a goal</b></div></div></div>
+          <div><span>Exact</span><i style="--w:100%;--c:var(--gold)"></i><b>25</b></div>
+          <div><span>Within 5</span><i style="--w:40%"></i><b>10</b></div>
+          <div><span>Within 10</span><i style="--w:20%"></i><b>5</b></div>
+          <div><span>Further</span><i style="--w:2%"></i><b>0</b></div></div></div>
         <h3>Closer = more points</h3>
-        <p>Each goal short costs a point. Go over and you lose points. Small targets give you less room.</p>
+        <p>Over or under counts the same, and you never lose points. Targets of 50 or less are tighter: within 2 for 10, within 5 for 5. Level on points? The closer player wins.</p>
       </section>
       <section class="slide" aria-label="5 of 5">
         <div class="vis"><div class="modes">
@@ -776,31 +775,28 @@ const store = {
 };
 
 // ---------------------------------------------------------------- rules
-// Scoring zone: how far short still scores. 20 for most targets, tighter on small
-// ones (a third of the target, at least 5) and wider on big ones (a tenth of it).
-const zone = target => Math.max(5, Math.min(Math.round(target / 3), Math.max(20, Math.round(target / 10))));
+// Scoring: exact = 25, within 5 either side = 10, within 10 = 5, further = 0. Over and
+// under count the same and nothing scores below 0. Targets of 50 or less are tighter: 2 and 5.
+const bands = target => target <= 50 ? [2, 5] : [5, 10];
+const zone = target => bands(target)[1];
 
 function grade(target, picks) {
-  // Exact = 30. Short by 1 = 20, sliding down to 1 point at the edge of the zone.
-  // Over loses a point per goal over, capped at -20. One player on 0 goals is
-  // free; two or more make the round a Blank, which can't score above 0.
-  const total = picks.reduce((a, p) => a + p.g, 0), W = zone(target);
-  let r;
-  if (total > target) { const gap = total - target; r = { bust: true, gap, pts: -Math.min(gap, 20), label: "Bust", cls: "bust" }; }
-  else {
-    const gap = target - total;
-    const pts = gap === 0 ? 30 : gap > W ? 0 : Math.round(20 - 19 * (gap - 1) / Math.max(1, W - 1));
-    r = gap === 0 ? { gap, pts, label: "Bullseye", cls: "bullseye" }
-      : gap <= Math.ceil(W / 4) ? { gap, pts, label: "Treble", cls: "treble" }
-      : gap <= Math.ceil(W * .75) ? { gap, pts, label: "Double", cls: "double" }
-      : gap <= W ? { gap, pts, label: "On the board", cls: "board" }
-      : { gap, pts, label: "Missed the board", cls: "miss" };
-  }
-  r.zone = W; r.total = total;
+  // One player on 0 goals is free; two or more make the round a Blank, worth 0.
+  const total = picks.reduce((a, p) => a + p.g, 0), gap = Math.abs(total - target), [b1, b2] = bands(target);
+  const r = gap === 0 ? { pts: 25, label: "Bullseye", cls: "bullseye" }
+    : gap <= b1 ? { pts: 10, label: "Treble", cls: "treble" }
+    : gap <= b2 ? { pts: 5, label: "Double", cls: "double" }
+    : { pts: 0, label: "Missed the board", cls: "miss" };
+  Object.assign(r, { gap, far: gap, over: total > target, zone: b2, total });
   const zeros = picks.filter(p => p.g === 0);
-  if (zeros.length >= 2) Object.assign(r, { blank: zeros, pts: Math.min(r.pts, 0), label: "Blank", cls: "bust" });
+  if (zeros.length >= 2) Object.assign(r, { blank: zeros, pts: 0, far: target, label: "Blank", cls: "bust" });
   return r;
 }
+// Ties: more points first; level on points, whoever was closer (fewer goals away) wins.
+// A round with no answer (out of time, skipped, dropped out, Blank) counts as the whole target away.
+const far = r => r.far ?? r.gap ?? 0;
+const rkey = r => r.pts * 1e6 - far(r);
+const sumFar = (rounds, get) => rounds.reduce((a, r) => a + (r ? far(get(r)) : 0), 0);
 const num = n => n < 0 ? "−" + -n : String(n);
 const signed = n => (n > 0 ? "+" : "") + num(n);
 const tone = n => n > 0 ? "pos" : n < 0 ? "neg" : "zero";
@@ -811,9 +807,9 @@ const roundCard = (k, target, tag, pts, body) => `<li><details class="rcard"><su
   <span class="rpts"><span class="tag">${tag}</span>${pts}</span></summary>${body}</details></li>`;
 const playerRow = (name, r, picks) => `<div class="prow"><span class="who">${esc(name)}</span>
   <span class="pp ${tone(r.pts)}">${signed(r.pts)}</span>
-  <span class="how">${r.away ? "Dropped out, 0 points" : r.skipped ? "Skipped" : r.timeout ? "Ran out of time: bust" : `${r.total} goals · ${r.blank ? "Blank, two players on 0" : r.label + ", " + gapText(r)}`}</span>
+  <span class="how">${r.away ? "Dropped out, 0 points" : r.skipped ? "Skipped" : r.timeout ? "Ran out of time, 0 points" : `${r.total} goals · ${r.blank ? "Blank, two players on 0" : r.label + ", " + gapText(r)}`}</span>
   ${picks.length && !r.skipped ? `<div class="chips">${picks.map(p => `<span>${esc(p.n)} <b>${p.g}</b>${p.by ? ` <small class="by">${esc(p.by)}</small>` : ""}</span>`).join("")}</div>` : ""}</div>`;
-const gapText = r => r.timeout ? "out of time" : r.bust ? `${r.gap} over` : r.gap === 0 ? "exact" : `${r.gap} short`;
+const gapText = r => r.timeout ? "out of time" : r.gap === 0 ? "exact" : r.over ? `${r.gap} over` : `${r.gap} short`;
 
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const rint = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
@@ -1029,7 +1025,7 @@ function boardHTML(target, extra = "") {
 // gives a friend exactly the same targets.
 const solo = {
   setup: store.get("solo", { rounds: 5, noRepeat: false }),
-  best: store.get("bestGame", {}),  // best total per game length
+  best: store.get("bestGame2", {}),  // best total per game length
   game: null,
 };
 const repeatToggle = (on, id) => `<div class="seg" role="group" aria-label="Repeat players">
@@ -1039,8 +1035,10 @@ const repeatToggle = (on, id) => `<div class="seg" role="group" aria-label="Repe
 const ART_URL = "https://claude.ai/artifact/TZpB1WfXGKDZwgXCEM4mSX";
 const shareBase = () => /^https?:$/.test(location.protocol) && !/claude/.test(location.hostname) ? location.origin + location.pathname.replace(/tv\/?$/, "") : ART_URL;
 function readChallenge() {
-  const m = location.hash.match(/^#g(\d{1,9})r(3|5|10)(x?)(?:s(-?\d{1,3}))?$/);
-  return m ? { seed: +m[1], rounds: +m[2], noRepeat: !!m[3], score: m[4] == null ? null : +m[4] } : null;
+  // Scores in links made before the 25/10/5 scoring (…s<score>) aren't comparable, so those
+  // open as just the targets; newer links use …t<score>.
+  const m = location.hash.match(/^#g(\d{1,9})r(3|5|10)(x?)(?:([st])(-?\d{1,3}))?$/);
+  return m ? { seed: +m[1], rounds: +m[2], noRepeat: !!m[3], score: m[4] === "t" ? +m[5] : null } : null;
 }
 function rng(seed) {  // mulberry32
   return () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
@@ -1073,9 +1071,9 @@ function soloRound(g) {
   renderSolo(g);
 }
 
-const skippedRes = T => ({ skipped: true, pts: 0, label: "Skipped", cls: "miss", gap: T, total: 0 });
-// Online, running out of time with fewer than 3 players picked is a bust.
-const timeoutRes = T => ({ bust: true, timeout: true, pts: -20, label: "Out of time", cls: "bust", gap: 0, total: 0, zone: zone(T) });
+const skippedRes = T => ({ skipped: true, pts: 0, label: "Skipped", cls: "miss", gap: T, far: T, total: 0 });
+// Online, running out of time with fewer than 3 players picked scores 0.
+const timeoutRes = T => ({ timeout: true, pts: 0, label: "Out of time", cls: "bust", gap: T, far: T, total: 0, zone: zone(T) });
 let shown = null;  // the game on screen, so a reveal that finishes after a mode switch doesn't redraw
 function renderSolo(g = solo.game) {
   shown = g;
@@ -1118,11 +1116,11 @@ function renderSolo(g = solo.game) {
     r.res = skippedRes(r.target); r.done = true;
     soloNext(g);
   };
-  // Online matches: 60 seconds a round. Out of time reveals what's picked, or busts with fewer than 3.
+  // Online matches: 60 seconds a round. Out of time reveals what's picked, or scores 0 with fewer than 3.
   if (r.deadline && !r.done) startClock($("#clock"), r.deadline, LIVE_SECS, () => {
     if (shown !== g || r.done || revealBtn.dataset.going) return;
     if (r.picks.length >= 3) { toast("Time's up: revealing"); revealBtn.click(); }
-    else { r.res = timeoutRes(r.target); r.done = true; toast("Out of time: bust"); g.points += r.res.pts; renderSolo(g); }
+    else { r.res = timeoutRes(r.target); r.done = true; toast("Out of time: 0 points"); g.points += r.res.pts; renderSolo(g); }
   });
   revealBtn.onclick = async () => {
     stopClock(); revealBtn.dataset.going = "1";
@@ -1143,7 +1141,7 @@ function renderSolo(g = solo.game) {
   $("#res").innerHTML = `<section class="result">
     <div class="verdict"><span class="lbl ${res.cls}">${res.label}</span><span class="pts">${signed(res.pts)} pts</span></div>
     <div class="hint-line">${resultText(res)}</div>
-    ${mind ? `<div class="mind">${res.gap === 0 && !res.bust ? "Another way to hit it" : "The game had in mind"}: ${mind}</div>` : ""}
+    ${mind ? `<div class="mind">${res.gap === 0 && !res.timeout ? "Another way to hit it" : "The game had in mind"}: ${mind}</div>` : ""}
   </section>${on && on.opp ? oppRoundHTML(g, r) : ""}`;
   if (on && on.opp) $("#res").after($("#acts"));  // see who took the round before moving on
   $("#next").onclick = () => soloNext(g);
@@ -1151,18 +1149,17 @@ function renderSolo(g = solo.game) {
 }
 function resultText(res) {
   return res.blank ? `${res.blank.map(p => esc(p.n)).join(" and ")} have never scored a Premier League goal. You can only use one player on 0, so this round is a Blank: ${num(res.pts)} points.`
-    : res.timeout ? `Out of time with fewer than 3 players picked = ${num(res.pts)} points`
-    : res.bust ? `${res.gap} over the target = ${num(res.pts)} points`
-    : res.gap === 0 ? "Exact hit = 30 points"
-    : res.gap > res.zone ? `${res.gap} short. You needed to be within ${res.zone} to score`
-    : `${res.gap} short = ${res.pts} point${res.pts === 1 ? "" : "s"}`;
+    : res.timeout ? "Out of time with fewer than 3 players picked = 0 points"
+    : res.gap === 0 ? "Exact hit = 25 points"
+    : res.gap > res.zone ? `${gapText(res)}. You needed to be within ${res.zone} to score`
+    : `${gapText(res)} = ${res.pts} points`;
 }
 function soloNext(g) {
   if (g.rounds.length < g.n) { soloRound(g); window.scrollTo({ top: 0 }); return; }
   g.over = true;
   if (g.daily) dailySave(g);
-  if (!g.online && !g.daily && (solo.best[g.n] == null || g.points > solo.best[g.n])) { g.newBest = solo.best[g.n] != null; solo.best[g.n] = g.points; store.set("bestGame", solo.best); }
-  if (!g.online && !g.daily && !g.challenge && g.n === 5) submitScore("solo5", g.points, null, { r: g.targets });
+  if (!g.online && !g.daily && (solo.best[g.n] == null || g.points > solo.best[g.n])) { g.newBest = solo.best[g.n] != null; solo.best[g.n] = g.points; store.set("bestGame2", solo.best); }
+  if (!g.online && !g.daily && !g.challenge && g.n === 5) submitScore(LB_SOLO, g.points, null, { r: g.targets });
   renderSolo(g); window.scrollTo({ top: 0 });
 }
 
@@ -1194,7 +1191,7 @@ function renderSoloSummary() {
   });
   const share = [...lines, "", `Try and beat my score 👇 ${shareBase()}`].join("\n");
   // The challenge text leaves the players out so it doesn't give the answers away.
-  const challenge = `I scored ${signed(g.points)} over ${g.n} rounds of On Target 🎯 Same targets, try and beat my score 👇 ${shareBase()}#g${g.seed}r${g.n}${g.noRepeat ? "x" : ""}s${g.points}`;
+  const challenge = `I scored ${signed(g.points)} over ${g.n} rounds of On Target 🎯 Same targets, try and beat my score 👇 ${shareBase()}#g${g.seed}r${g.n}${g.noRepeat ? "x" : ""}t${g.points}`;
   const vsFriend = ch && ch.score != null
     ? (g.points > ch.score ? `You beat your friend's ${num(ch.score)}.` : g.points < ch.score ? `Your friend's ${num(ch.score)} wins this one.` : `Level with your friend on ${num(ch.score)}.`) : "";
   view.innerHTML = `<div style="display:flex;flex-direction:column;gap:14px">
@@ -1213,7 +1210,7 @@ function renderSoloSummary() {
   $("#share").onclick = () => copy(share, $("#share-text"));
   $("#challenge").onclick = () => copy(challenge, $("#share-text"));
   $("#again").onclick = () => { solo.game = null; soloStart(); window.scrollTo({ top: 0 }); };
-  if ($("#to-lb")) $("#to-lb").onclick = () => openLB("solo5");
+  if ($("#to-lb")) $("#to-lb").onclick = () => openLB(LB_SOLO);
   $("#settings").onclick = () => { solo.game = null; renderSoloSetup(); };
 }
 
@@ -1239,7 +1236,7 @@ function renderSetup() {
     ${whereToggle(team ? "teams" : "phone")}
     <p class="hint-line" style="margin:0">${team
       ? `Two teams, one phone. Each round every teammate picks one player, then passes the phone on. You can see who your teammates picked but not their goals, and no conferring. The team's players add up to its total.`
-      : "Pass one phone around. Same target each round, picks stay secret until everyone has chosen. Everyone scores points for how close they get, and going over loses points."}</p>
+      : "Pass one phone around. Same target each round, picks stay secret until everyone has chosen. Everyone scores points for how close they get, over or under. Level on points, the closer player wins."}</p>
     ${team ? "" : `<div class="field"><span class="fl">Players</span>
       <div class="seg" role="group" aria-label="Number of players">
         ${[2, 3, 4, 5, 6].map(k => `<button data-count="${k}" aria-pressed="${count === k}">${k}</button>`).join("")}</div></div>`}
@@ -1293,11 +1290,15 @@ const topOf = arr => { const mx = Math.max(...arr), at = arr.flatMap((v, i) => v
 const fmtName = m => (m.team ? `${m.team}-a-side · ` : "") + (m.fmt === "online" || m.fmt === "linked" ? `${m.fmt === "online" ? "Online · " : ""}${m.rounds.length} rounds · most points`
     : m.linked ? `5 rounds · vs ${esc(m.linked.teams[1 - m.linked.me])}` : m.fmt === "bo5" ? "5 rounds · most points wins" : "First to 5 round wins");
 const lead = m => m.fmt === "ft5" ? m.score : m.pts;
-const matchOver = m => m.fmt === "online" || m.fmt === "linked" || (m.fixed ? m.rounds.length >= m.fixed : null) || (m.fmt === "bo5" ? m.rounds.length >= 5 && topOf(m.pts) >= 0 : Math.max(...m.score) >= 5);
+// What decides the match: round wins for First to 5, otherwise points with closeness breaking a tie.
+const leadKey = m => m.fmt === "ft5" ? m.score : m.pts.map((p, i) => p * 1e6 - sumFar(m.rounds, r => r.res[i]));
+// True when the leader is level on points with someone and only won by being closer.
+const onCloseness = (pts, w) => w >= 0 && pts.some((v, i) => i !== w && v === pts[w]);
+const matchOver = m => m.fmt === "online" || m.fmt === "linked" || (m.fixed ? m.rounds.length >= m.fixed : null) || (m.fmt === "bo5" ? m.rounds.length >= 5 && topOf(leadKey(m)) >= 0 : Math.max(...m.score) >= 5);
 function scoreHTML(m) {
   const n = m.rounds.length + (m.cur && m.cur.phase !== "done" ? 1 : 0);
   const L = lead(m);
-  const N = m.names.length, top = topOf(L);
+  const N = m.names.length, top = topOf(leadKey(m));
   const side = i => `<div class="side2 ${i === top ? "lead" : ""}"><span class="nm">${esc(m.names[i])}</span>
     <span class="sc ${m.fmt !== "ft5" ? tone(L[i]) : ""}">${num(L[i])}</span>
     <span class="unit">${m.fmt !== "ft5" ? "points" : `rounds won · <span class="${tone(m.pts[i])}">${signed(m.pts[i])} pts</span>`}</span></div>`;
@@ -1376,7 +1377,7 @@ function renderH2H() {
     $(`#tl${i}`).innerHTML = `<span class="lbl ${res[i].cls}">${res[i].label}</span> · ${res[i].blank ? "two players on 0" : gapText(res[i])}<br><b class="${tone(res[i].pts)}">${signed(res[i].pts)} pts</b>`;
   };
   const conclude = () => {
-    const w = topOf(res.map(r => r.pts));
+    const w = topOf(res.map(rkey));
     if (c.phase !== "done") {
       c.phase = "done"; if (w >= 0) m.score[w]++;
       res.forEach((r, i) => { m.pts[i] += r.pts; });
@@ -1384,7 +1385,7 @@ function renderH2H() {
     }
     if (w >= 0 && !m.linked) $(`#side${w}`).classList.add("win");
     const over = matchOver(m);
-    const msg = m.linked ? `${signed(res[0].pts)} pts. Compare with ${esc(m.linked.teams[1 - m.linked.me])}` : w >= 0 ? `${esc(m.names[w])} takes the round` : res.every(r => r.bust) ? (res.length > 2 ? "Everyone bust" : "Both bust") : "Dead level";
+    const msg = m.linked ? `${signed(res[0].pts)} pts. Compare with ${esc(m.linked.teams[1 - m.linked.me])}` : w >= 0 ? `${esc(m.names[w])} takes the round${onCloseness(res.map(r => r.pts), w) ? ", closer to the target" : ""}` : res.every(r => r.pts === 0) ? "Nobody scored" : "Dead level";
     const mind = c.combo ? c.combo.map(p => `<b>${esc(p.n)}</b> ${p.g}`).join(" + ") + ` = ${c.target}` : "";
     $("#rmsg").innerHTML = `<section class="result"><p class="round-msg">${msg}</p>
       ${mind ? `<div class="mind">The game had in mind: ${mind}</div>` : ""}
@@ -1408,12 +1409,12 @@ function renderH2H() {
 }
 
 function summaryText(m) {
-  const L = lead(m), w = topOf(L), unit = m.fmt !== "ft5" ? " pts" : "";
+  const L = lead(m), K = leadKey(m), w = topOf(K), unit = m.fmt !== "ft5" ? " pts" : "";
   const head = m.names.length > 2
-    ? [w >= 0 ? `🏆 ${m.names[w]} wins` : "🤝 Level at the top",
-       ...everyone(m).sort((a, b) => L[b] - L[a]).map((i, k) => `${k + 1}. ${m.names[i]} ${num(L[i])}${unit}`)]
+    ? [w >= 0 ? `🏆 ${m.names[w]} wins${m.fmt !== "ft5" && onCloseness(L, w) ? " (closer overall)" : ""}` : "🤝 Level at the top",
+       ...everyone(m).sort((a, b) => K[b] - K[a]).map((i, k) => `${k + 1}. ${m.names[i]} ${num(L[i])}${unit}`)]
     : [w < 0 ? `🤝 ${m.names[0]} and ${m.names[1]} drew on ${num(L[0])}${unit}`
-       : `🏆 ${m.names[w]} beat ${m.names[1 - w]} ${num(L[w])} – ${num(L[1 - w])}${unit}`];
+       : `🏆 ${m.names[w]} beat ${m.names[1 - w]} ${num(L[w])} – ${num(L[1 - w])}${unit}${m.fmt !== "ft5" && onCloseness(L, w) ? " (closer overall)" : ""}`];
   const lines = [`On Target 🎯 ${m.team ? "Teams" : "Head-to-head"} (${m.fmt === "online" || m.fmt === "linked" ? `${m.fmt === "online" ? "online, " : ""}${m.rounds.length} rounds` : m.fmt === "bo5" ? "Best of 5" : "First to 5"})`, ...head, ""];
   m.rounds.forEach((r, k) => {
     lines.push(`Round ${k + 1} · Target ${r.target} · ${r.w >= 0 ? m.names[r.w] + " wins" : "level"}`);
@@ -1427,9 +1428,9 @@ function summaryText(m) {
 }
 
 function summaryHTML(m, acts, note = "") {
-  const w = topOf(lead(m));
+  const w = topOf(leadKey(m)), tb = m.fmt !== "ft5" && onCloseness(m.pts, w);
   return `<div style="display:flex;flex-direction:column;gap:14px">
-    <section class="board"><div><div class="lab">${w < 0 ? "Match drawn" : "Match won by"}</div><div class="num" style="font-size:clamp(2.6rem,13vw,4rem);overflow-wrap:anywhere">${w < 0 ? "Level" : esc(m.names[w])}</div></div></section>
+    <section class="board"><div><div class="lab">${w < 0 ? "Match drawn" : tb ? "Level on points, closer overall" : "Match won by"}</div><div class="num" style="font-size:clamp(2.6rem,13vw,4rem);overflow-wrap:anywhere">${w < 0 ? "Level" : esc(m.names[w])}</div></div></section>
     ${scoreHTML(m)}
     <section class="panel"><h2>Round by round</h2>
       <p class="hint-line" style="margin:0">Tap a round to see the picks.</p>
@@ -1660,7 +1661,7 @@ function matchOf(names, sides, targets, noRepeat) {
   const m = { names, fmt: "online", noRepeat, score: [0, 0], pts: [0, 0], rounds: [], cur: { phase: "done" } };
   targets.forEach((T, k) => {
     const res = [0, 1].map(i => resOf(T, sides[i][k]));
-    const w = topOf(res.map(r => r.pts));
+    const w = topOf(res.map(rkey));
     if (w >= 0) m.score[w]++;
     m.pts[0] += res[0].pts; m.pts[1] += res[1].pts;
     const pk = i => Array.isArray(sides[i][k]) ? sides[i][k] : [];
@@ -1671,7 +1672,7 @@ function matchOf(names, sides, targets, noRepeat) {
 // After the friend reveals a round: the inviter's picks for it and who took it.
 function oppRoundHTML(g, r) {
   const on = g.online, k = g.rounds.indexOf(r), opp = on.opp[k], o = resOf(r.target, opp), me = r.res;
-  const msg = me.pts > o.pts ? "You take the round" : o.pts > me.pts ? `${esc(on.names[0])} takes the round` : "Dead level";
+  const msg = rkey(me) > rkey(o) ? "You take the round" : rkey(o) > rkey(me) ? `${esc(on.names[0])} takes the round` : "Dead level";
   return `<section class="panel"><h2>${msg}</h2>
     <div class="rcard">${playerRow(on.names[0], o, Array.isArray(opp) ? opp : [])}${playerRow("You", me, r.picks)}</div></section>`;
 }
@@ -1713,7 +1714,7 @@ function renderInvite(inv) {
   if (inv.sides.length === 2) {
     const m = matchOf(inv.names, inv.sides, inv.targets, inv.noRepeat), text = summaryText(m);
     const u = inv.uids || [], side = acct.user ? u.indexOf(acct.user.id) : -1, oppUid = side >= 0 ? u[1 - side] : null;
-    if (side >= 0) recordResult(oppUid, "t" + inv.seed.toString(36), "turns", m.pts[side], m.pts[1 - side], inv.n);
+    if (side >= 0) recordResult(oppUid, "t" + inv.seed.toString(36), "turns", m.pts[side], m.pts[1 - side], inv.n, sumFar(m.rounds, r => r.res[side]), sumFar(m.rounds, r => r.res[1 - side]));
     view.innerHTML = summaryHTML(m, `<button class="btn primary" id="share">Copy summary</button><button class="btn" id="rematch">New online match</button>`, side >= 0 || !acct.user ? recordNote(side >= 0 ? oppUid : null) : "");
     $("#share").onclick = () => copy(text, $("#share-text"));
     $("#rematch").onclick = () => { h2h.invite = null; st.where = "online"; store.set("h2h", st); history.replaceState(null, "", location.pathname); renderSetup(); };
@@ -1749,7 +1750,7 @@ function renderOnlineEnd(g) {
   }
   const m = matchOf(on.names, [on.opp, g.rounds.map(r => r.res.timeout ? "T" : r.res.skipped ? null : r.picks)], g.targets, g.noRepeat);
   const from = esc(on.names[0]), oppUid = (on.uids || [])[0];
-  recordResult(oppUid, "t" + g.seed.toString(36), "turns", m.pts[1], m.pts[0], g.n);
+  recordResult(oppUid, "t" + g.seed.toString(36), "turns", m.pts[1], m.pts[0], g.n, sumFar(m.rounds, r => r.res[1]), sumFar(m.rounds, r => r.res[0]));
   view.innerHTML = summaryHTML(m, `<button class="btn primary" id="back">Send result to ${from}</button><button class="btn" id="rematch">Challenge ${from} back</button>`,
     `<p class="hint-line" style="margin:0">${from} can't see your picks until you send the result.</p>${recordNote(oppUid)}`);
   $("#back").onclick = () => send(`${summaryText(m).split("\n")[1]} on On Target 🎯 Every round:`, link);
@@ -1781,15 +1782,15 @@ function dailySave(g) {
   const keys = Object.keys(L.days).sort();  // keep the last 60 days
   keys.slice(0, -60).forEach(k => delete L.days[k]);
   store.set("daily", L);
-  submitScore("daily", g.points, key, { r: g.targets });
+  submitScore(LB_DAILY, g.points, key, { r: g.targets });
 }
 // Rebuild a finished daily from storage so it shows after a reload.
 function dailyFromLog(key) {
   const d = daily.log.days[key];
   const rounds = d.r.map(([T, p]) => { const picks = p ? p.map(([n, g]) => ({ n, g })) : []; return { target: T, picks, res: p ? grade(T, picks) : skippedRes(T), done: true }; });
-  return { n: rounds.length, rounds, points: d.pts, over: true, daily: { key, no: dayNo(key) } };
+  return { n: rounds.length, rounds, points: rounds.reduce((a, r) => a + r.res.pts, 0), over: true, daily: { key, no: dayNo(key) } };
 }
-const dailyIcon = r => r.skipped ? "⬜" : r.gap === 0 && !r.bust ? "🎯" : r.pts >= 15 ? "🟩" : r.pts > 0 ? "🟨" : r.pts < 0 ? "🟥" : "⬜";
+const dailyIcon = r => r.skipped ? "⬜" : r.gap === 0 && !r.timeout ? "🎯" : r.pts >= 10 ? "🟩" : r.pts > 0 ? "🟨" : "⬜";
 function untilTomorrow() {
   const now = new Date(), next = new Date(now); next.setHours(24, 0, 0, 0);
   const mins = Math.ceil((next - now) / 6e4);
@@ -1818,7 +1819,7 @@ function renderDailyEnd(g) {
       <p class="hint-line" style="margin:0">Your share doesn't show your players, so it won't spoil today's targets for anyone.</p>
     </section></div>`;
   $("#share").onclick = () => send(text, shareBase());
-  $("#to-lb").onclick = () => openLB("daily");
+  $("#to-lb").onclick = () => openLB(LB_DAILY);
 }
 function renderDaily() {
   const key = dayKey();
@@ -2153,15 +2154,15 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !rulesEl.h
 const SB_URL = "https://yaadccukstmttbpxjdlf.supabase.co";
 const SB_KEY = "sb_publishable_INcO6XZ33ADqcFxMvpsljA_prY1m7bY";
 const BADGES = ["⚽", "🎯", "🦁", "🦅", "🐓", "🍒", "🔨", "⭐", "🐝", "🦊", "🧤", "🏆"];
-const SYNC_KEYS = ["bestGame", "daily", "hlBest"];
+const SYNC_KEYS = ["bestGame2", "daily", "hlBest"];
 const acct = { sb: null, state: "loading", user: null, profile: null, sent: null, err: "", busy: false, pushTimer: null, synced: false, editName: false };
 const acctEl = $("#acct");
 let acctReturn = null;
 
-const localStats = () => ({ bestGame: solo.best, daily: daily.log, hlBest: hl.best });
+const localStats = () => ({ bestGame2: solo.best, daily: daily.log, hlBest: hl.best });
 function mergeStats(a, b) {
   const best = {};
-  [a.bestGame || {}, b.bestGame || {}].forEach(o => Object.entries(o).forEach(([k, v]) => { if (typeof v === "number") best[k] = best[k] == null ? v : Math.max(best[k], v); }));
+  [a.bestGame2 || {}, b.bestGame2 || {}].forEach(o => Object.entries(o).forEach(([k, v]) => { if (typeof v === "number") best[k] = best[k] == null ? v : Math.max(best[k], v); }));
   const da = a.daily || {}, db = b.daily || {}, days = { ...(db.days || {}), ...(da.days || {}) };
   Object.keys(days).sort().slice(0, -60).forEach(k => delete days[k]);
   const la = da.last || "", lb = db.last || "", last = la >= lb ? la : lb;
@@ -2169,11 +2170,11 @@ function mergeStats(a, b) {
   const dl = { last: last || null, streak, best: Math.max(da.best || 0, db.best || 0, streak), played: Math.max(da.played || 0, db.played || 0, Object.keys(days).length), days };
   const ha = a.hlBest || {}, hb = b.hlBest || {};
   const hlb = { easy: Math.max(ha.easy || 0, hb.easy || 0), hard: Math.max(ha.hard || 0, hb.hard || 0) };
-  return { bestGame: best, daily: dl, hlBest: hlb };
+  return { bestGame2: best, daily: dl, hlBest: hlb };
 }
 function applyStats(s) {
-  solo.best = s.bestGame; daily.log = s.daily; hl.best = s.hlBest;
-  rawSet("bestGame", s.bestGame); rawSet("daily", s.daily); rawSet("hlBest", s.hlBest);
+  solo.best = s.bestGame2; daily.log = s.daily; hl.best = s.hlBest;
+  rawSet("bestGame2", s.bestGame2); rawSet("daily", s.daily); rawSet("hlBest", s.hlBest);
 }
 // Saving any synced stat also queues an upload when signed in.
 const rawSet = store.set;
@@ -2388,9 +2389,10 @@ startAccounts();
 // keyed by the opponent's account. Results wait in a queue until the account has loaded.
 const myUid = () => acct.profile && acct.user ? acct.user.id : null;
 const recQueue = [];
-function recordResult(opp, key, kind, my, theirs, rounds) {
+// myFar / oppFar: goals away in total, which settle a match that's level on points.
+function recordResult(opp, key, kind, my, theirs, rounds, myFar, oppFar) {
   if (!opp) return;
-  recQueue.push({ p_opp: opp, p_key: key, p_kind: kind, p_my: my, p_opp_pts: theirs, p_rounds: rounds });
+  recQueue.push({ p_opp: opp, p_key: key, p_kind: kind, p_my: my, p_opp_pts: theirs, p_rounds: rounds, p_my_far: myFar, p_opp_far: oppFar });
   flushRecords();
 }
 function flushRecords() {
@@ -2421,10 +2423,13 @@ async function loadRivals() {
 // ---------------------------------------------------------------- leaderboards
 // Four boards, each with Today and All-time. Scores go up only for signed-in players;
 // anyone can look. "Today" is UK time, except the daily challenge, which goes by its number.
+// Hit the Target boards restarted with the 25/10/5 scoring (Dec 2026). Old scores stay in the
+// database under 'daily' and 'solo5'; the site now reads and writes these boards instead.
+const LB_DAILY = "daily_v2", LB_SOLO = "solo5_v2", LB_OLD = { daily: LB_DAILY, solo5: LB_SOLO };
 const LB_GAMES = [
-  { id: "daily", group: "ot", tab: "📅 Daily", title: "Daily challenge",
+  { id: LB_DAILY, group: "ot", tab: "📅 Daily", title: "Daily challenge",
     today: () => `Today's daily (#${dayNo(dayKey())}). One go each, same targets for everyone.`, all: "Every daily score added up, so playing every day counts." },
-  { id: "solo5", group: "ot", tab: "🎯 Solo", title: "Solo · 5 rounds",
+  { id: LB_SOLO, group: "ot", tab: "🎯 Solo", title: "Solo · 5 rounds",
     today: () => "Best 5-round solo game today. Games from challenge links don't count.", all: "Best 5-round solo game ever." },
   { id: "hl_easy", group: "hl", tab: "Easy", title: "Easy",
     today: () => "Best streak today.", all: "Best streak ever." },
@@ -2432,7 +2437,8 @@ const LB_GAMES = [
     today: () => "Best streak today.", all: "Best streak ever." },
 ];
 const LB_GROUPS = { ot: { name: "Hit the Target", icon: "🎯" }, hl: { name: "Higher or Lower", icon: "↕️" } };
-const lb = { ...{ game: "daily", period: "today", last: { ot: "daily", hl: "hl_easy" } }, ...store.get("lb", {}), rows: null, err: "", seq: 0 };
+const lb = { ...{ game: LB_DAILY, period: "today", last: { ot: LB_DAILY, hl: "hl_easy" } }, ...store.get("lb", {}), rows: null, err: "", seq: 0 };
+lb.game = LB_OLD[lb.game] || lb.game; lb.last = { ...lb.last, ot: LB_OLD[lb.last.ot] || lb.last.ot || LB_DAILY };
 const saveLB = () => store.set("lb", { game: lb.game, period: lb.period, last: lb.last });
 
 function submitScore(game, score, day, detail) {
@@ -2442,7 +2448,7 @@ function submitScore(game, score, day, detail) {
 // After signing in, today's daily (if already played as a guest) goes on the board too.
 function submitTodaysDaily() {
   const k = dayKey(), d = daily.log.days[k];
-  if (d) submitScore("daily", d.pts, k, { r: d.r.map(x => x[0]) });
+  if (d) submitScore(LB_DAILY, dailyFromLog(k).points, k, { r: d.r.map(x => x[0]) });
 }
 function openLB(game) {
   if (game) { lb.game = game; lb.last[game.startsWith("hl") ? "hl" : "ot"] = game; saveLB(); }
@@ -2452,7 +2458,7 @@ async function loadLB() {
   if (!acct.sb) return;
   const seq = ++lb.seq;
   lb.rows = null; lb.err = "";
-  const { data, error } = await acct.sb.rpc("leaderboard", { p_game: lb.game, p_period: lb.period, p_day: lb.game === "daily" && lb.period === "today" ? dayKey() : null });
+  const { data, error } = await acct.sb.rpc("leaderboard", { p_game: lb.game, p_period: lb.period, p_day: lb.game === LB_DAILY && lb.period === "today" ? dayKey() : null });
   if (seq !== lb.seq) return;
   lb.rows = error ? [] : data; lb.err = error ? "Couldn't load the leaderboard. Check your connection." : "";
   if (mode === "lb") paintLBList();
@@ -2488,7 +2494,7 @@ function paintLBList() {
   let prev = 0;
   el.innerHTML = `<ol class="lb-rows">${lb.rows.map(r => {
     const gap = r.rank > prev + 1 && prev ? `<li class="lb-gap" aria-hidden="true">⋯</li>` : ""; prev = Number(r.rank);
-    const sub = lb.game === "daily" && lb.period === "all" ? `<small>${r.games} day${r.games == 1 ? "" : "s"}</small>` : "";
+    const sub = lb.game === LB_DAILY && lb.period === "all" ? `<small>${r.games} day${r.games == 1 ? "" : "s"}</small>` : "";
     return `${gap}<li class="${r.is_me ? "me" : ""}${r.rank <= 3 ? " top" : ""}"><span class="lb-rank">${r.rank}</span><span class="lb-who"><span class="bdg">${esc(r.badge)}</span><b>${esc(r.username)}</b>${r.is_me ? `<em>you</em>` : ""}</span><span class="lb-score"><b>${num(Number(r.score))}</b>${sub || `<small>${unit}</small>`}</span></li>`;
   }).join("")}</ol>`;
 }
@@ -2499,7 +2505,7 @@ function paintLBList() {
 // sees who's in, can remove anyone, and starts when ready. The host's phone is the referee:
 // players tell it how many players they've picked and when they lock in (never who), it sends
 // everyone the state of the round, and only once everyone has locked in does it ask for the picks
-// and send them all out together, so nobody can copy. Out of time with fewer than 3 picks = bust.
+// and send them all out together, so nobody can copy. Out of time with fewer than 3 picks = 0 points.
 // Every message is re-sent every 2 seconds while it matters, and is safe to receive twice.
 const LIVE_SECS = 60, LIVE_MAX = 4, LIVE_GRACE = 6000;
 const CODE_ABC = "abcdefghjkmnpqrstuvwxyz23456789";   // no 0/o, 1/i/l to mix up when typing
@@ -2871,13 +2877,13 @@ function liveReveal(L, r, all) {
 function liveOver(L) {
   const g = L.game; g.phase = "over"; stopClock();
   if (g.tm || g.stopped) return;   // only full games between individuals count for head-to-head records
-  g.pl.forEach((p, i) => { if (i !== g.me) recordResult(p.uid, `l${L.code}${L.gameNo}-${p.id}`, "live", g.pts[g.me], g.pts[i], g.n); });
+  g.pl.forEach((p, i) => { if (i !== g.me) recordResult(p.uid, `l${L.code}${L.gameNo}-${p.id}`, "live", g.pts[g.me], g.pts[i], g.n, sumFar(g.rounds, r => r.res[g.me]), sumFar(g.rounds, r => r.res[i])); });
 }
 function liveLock(L, r, timedOut) {
   if (r.mine !== null) return;
   stopClock();
   r.mine = liveMineOf(L.game, r);
-  if (timedOut) toast(r.mine === "T" ? "Out of time: bust" : "Time's up: locked in");
+  if (timedOut) toast(r.mine === "T" ? "Out of time: 0 points" : "Time's up: locked in");
   liveUp(L);
   if (!r.res) renderLive();
 }
@@ -2935,9 +2941,16 @@ function liveCtl(L, act) {
   if (L.host) { if (act === "stop") hostStop(L); else hostPause(L, act === "pause"); }
   else liveSend(L, { t: "cmd", c: act });
 }
-const liveTeamMsg = (tres, mine) => tres[0].pts === tres[1].pts ? "Level" : (tres[0].pts > tres[1].pts ? 0 : 1) === mine ? "Your team takes the round" : `${TEAM_NAMES[tres[0].pts > tres[1].pts ? 0 : 1]} take the round`;
+// The team that takes a round: more points, then closer. -1 if level on both.
+const teamTop = tres => topOf(tres.map(rkey));
+const liveTeamMsg = (tres, mine) => teamTop(tres) < 0 ? "Level" : teamTop(tres) === mine ? "Your team takes the round" : `${TEAM_NAMES[teamTop(tres)]} take the round`;
+// Players level at the top of a round: most points, then closest.
+const roundTops = res => { const best = Math.max(...res.map(rkey)); return res.map((x, i) => rkey(x) === best ? i : -1).filter(i => i >= 0); };
+// Match ranking keys for a live or TV game: points, then fewer goals away in total.
+const gameKeys = g => g.pts.map((p, i) => p * 1e6 - sumFar(g.rounds, r => r.res[i]));
+const teamKeys = g => g.tpts.map((p, t) => p * 1e6 - sumFar(g.rounds, r => r.tres[t]));
 function liveRoundMsg(L, res) {
-  const best = Math.max(...res.map(x => x.pts)), tops = res.map((x, i) => x.pts === best ? i : -1).filter(i => i >= 0), g = L.game;
+  const tops = roundTops(res), g = L.game;
   if (tops.length === res.length) return "Dead level";
   if (tops.length > 1) return tops.includes(g.me) ? "You share the round" : `${tops.map(i => esc(g.pl[i].name)).join(" & ")} share the round`;
   return tops[0] === g.me ? "You take the round" : `${esc(g.pl[tops[0]].name)} takes the round`;
@@ -2958,7 +2971,7 @@ function renderLive() {
       <div class="actions"><button class="btn primary" id="live-join">Join</button><button class="btn ghost" id="live-no">Not now</button></div></section>`
       : `<section class="panel"><h2>⚽ You've been challenged</h2>
       <p style="margin:0"><b>${esc(L.from || "A friend")}</b> wants to play you live. Who has the better ball knowledge?</p>
-      <p class="hint-line" style="margin:0">Everyone gets the same target and picks 3 to 5 Premier League players whose career goals add up as close to it as you can, without going over. 60 seconds a round, up to 4 players, and you see each other's picks once everyone has locked in.</p>
+      <p class="hint-line" style="margin:0">Everyone gets the same target and picks 3 to 5 Premier League players whose career goals add up as close to it as you can, over or under. 60 seconds a round, up to 4 players, and you see each other's picks once everyone has locked in.</p>
       <div class="field"><label for="live-me">Your name</label><input id="live-me" maxlength="16" placeholder="Your name" value="${esc(liveName())}"></div>
       <div class="actions"><button class="btn primary" id="live-join">Join room</button><button class="btn ghost" id="live-no">Not now</button></div></section>`;
     $("#live-join").onclick = () => { const nm = $("#live-me").value.trim(); if (!acct.profile) { h2h.setup.me = nm; store.set("h2h", h2h.setup); } L.name = nm || "Player"; L.joined = true; liveConnect(); renderLive(); };
@@ -3034,14 +3047,14 @@ function renderLive() {
     back(); return;
   }
   if (g.hl) { renderLiveHL(L); return; }
-  const me = g.me, pos = 1 + g.pts.filter(v => v > g.pts[me]).length;
+  const me = g.me, gk = g.rounds.every(r => r.res) ? gameKeys(g) : g.pts, pos = 1 + gk.filter(v => v > gk[me]).length;
   if (g.phase === "over" && g.tm) {
-    const mt = liveMyTeam(g), w = g.tpts[0] === g.tpts[1] ? -1 : g.tpts[0] > g.tpts[1] ? 0 : 1;
+    const mt = liveMyTeam(g), w = topOf(teamKeys(g));
     view.innerHTML = `<div style="display:flex;flex-direction:column;gap:14px">${liveGoneHTML}
       <section class="board"><div><div class="lab">📺 Teams · ${g.rounds.length}${g.stopped ? ` of ${g.n}` : ""} rounds</div><div class="num" style="font-size:clamp(2rem,10vw,2.8rem)">${w < 0 ? "Draw" : w === mt ? "Your team wins" : TEAM_NAMES[w] + " win"}</div>
-        <div class="lab">${TEAM_NAMES[0]} ${num(g.tpts[0])} – ${num(g.tpts[1])} ${TEAM_NAMES[1]}${g.stopped ? " · stopped early" : ""}</div></div></section>
+        <div class="lab">${TEAM_NAMES[0]} ${num(g.tpts[0])} – ${num(g.tpts[1])} ${TEAM_NAMES[1]}${onCloseness(g.tpts, w) ? " · won on closeness" : ""}${g.stopped ? " · stopped early" : ""}</div></div></section>
       <section class="panel"><h2>Round by round</h2>
-        <ol class="rounds">${g.rounds.map((r, k) => roundCard(k, r.target, r.tres[0].pts === r.tres[1].pts ? "Level" : TEAM_NAMES[r.tres[0].pts > r.tres[1].pts ? 0 : 1],
+        <ol class="rounds">${g.rounds.map((r, k) => roundCard(k, r.target, teamTop(r.tres) < 0 ? "Level" : TEAM_NAMES[teamTop(r.tres)],
           [0, 1].map(t => `<span class="${tone(r.tres[t].pts)}">${signed(r.tres[t].pts)}</span>`).join(" · "),
           [0, 1].map(t => playerRow(TEAM_NAMES[t], r.tres[t], r.tall[t])).join(""))).join("")}</ol>
         <div class="actions"><button class="btn go" id="live-again">Play again</button><button class="btn ghost" id="live-out">Leave</button></div>
@@ -3053,19 +3066,20 @@ function renderLive() {
     return;
   }
   if (g.phase === "over") {
-    const order = g.pl.map((p, i) => i).sort((a, b) => g.pts[b] - g.pts[a]), top = g.pts[order[0]], tops = order.filter(i => g.pts[i] === top);
+    const order = g.pl.map((p, i) => i).sort((a, b) => gk[b] - gk[a]), top = gk[order[0]], tops = order.filter(i => gk[i] === top);
     const head = tops.length === g.pl.length ? "Draw" : tops.length > 1 ? (tops.includes(me) ? "You tie for 1st" : "Tie for 1st") : tops[0] === me ? "You win" : `${esc(g.pl[tops[0]].name)} wins`;
-    const sub = g.pl.length === 2 ? `${num(g.pts[me])} – ${num(g.pts[1 - me])}` : `You came ${livePlace(pos)} with ${num(g.pts[me])}`;
+    const tbNote = tops.length === 1 && onCloseness(g.pts, tops[0]) ? " · level on points, closer overall" : "";
+    const sub = (g.pl.length === 2 ? `${num(g.pts[me])} – ${num(g.pts[1 - me])}` : `You came ${livePlace(pos)} with ${num(g.pts[me])}`) + tbNote;
     const opps = g.pl.filter((p, i) => i !== me), signedIn = opps.filter(p => p.uid);
     const rec = g.stopped ? "Games that are stopped early aren't saved to head-to-head records." : !acct.profile ? `<button class="linkish" data-signin>Sign in</button> to keep a record of your matches against friends.`
       : !signedIn.length ? `${opps.length > 1 ? "Nobody else here is" : `${esc(opps[0].name)} isn't`} signed in, so this match isn't saved to your head-to-head records.`
       : `✓ Saved to your head-to-head records${opps.length > 1 ? ` against ${signedIn.map(p => esc(p.name)).join(", ")}` : ""}.`;
     view.innerHTML = `<div style="display:flex;flex-direction:column;gap:14px">${liveGoneHTML}
       <section class="board"><div><div class="lab">Live · ${g.stopped ? `${g.rounds.length} of ${g.n} rounds, stopped early` : `${g.n} rounds`} · ${g.pl.length} players</div><div class="num" style="font-size:clamp(2rem,10vw,2.8rem)">${head}</div><div class="lab">${sub}</div></div></section>
-      ${g.pl.length > 2 ? `<section class="panel"><h2>Final table</h2><ol class="live-pl final">${order.map(i => `<li class="${i === me ? "me" : ""}"><span class="lp-place">${livePlace(1 + g.pts.filter(v => v > g.pts[i]).length)}</span><b>${esc(liveWho(L, g.pl[i]))}</b><span class="lp-pts">${num(g.pts[i])}</span></li>`).join("")}</ol></section>` : ""}
+      ${g.pl.length > 2 ? `<section class="panel"><h2>Final table</h2><ol class="live-pl final">${order.map(i => `<li class="${i === me ? "me" : ""}"><span class="lp-place">${livePlace(1 + gk.filter(v => v > gk[i]).length)}</span><b>${esc(liveWho(L, g.pl[i]))}</b><span class="lp-pts">${num(g.pts[i])}</span></li>`).join("")}</ol></section>` : ""}
       <section class="panel"><h2>Round by round</h2>
         <ol class="rounds">${g.rounds.map((r, k) => {
-          const best = Math.max(...r.res.map(x => x.pts)), w = r.res.map((x, i) => x.pts === best ? i : -1).filter(i => i >= 0);
+          const w = roundTops(r.res);
           const tag = w.length === g.pl.length ? "Level" : w.length > 1 ? "Shared" : esc(liveWho(L, g.pl[w[0]]));
           const order2 = [me, ...g.pl.map((p, i) => i).filter(i => i !== me)];
           return roundCard(k, r.target, tag, order2.map(i => `<span class="${tone(r.res[i].pts)}">${signed(r.res[i].pts)}</span>`).join(" · "),
@@ -3115,7 +3129,7 @@ function renderLive() {
     max: g.tm ? need : 5, min: need });
   function sync() {
     const b = $("#lock"); if (b) b.disabled = r.picks.length < need || r.mine !== null || L.paused;
-    if (!r.res) $("#gapline").textContent = r.mine === "T" ? (g.tm ? "No pick" : "Bust") : r.mine ? "Locked in" : r.picks.length < need ? `Pick ${need - r.picks.length} more` : `${r.picks.length} picked · lock in`;
+    if (!r.res) $("#gapline").textContent = r.mine === "T" ? (g.tm ? "No pick" : "Out of time") : r.mine ? "Locked in" : r.picks.length < need ? `Pick ${need - r.picks.length} more` : `${r.picks.length} picked · lock in`;
     if (r.mine === null) { liveProgress(L); liveUp(L); }
   }
   if (!r.res) {
@@ -3378,7 +3392,7 @@ function tvHTML(L, key) {
         <h2>${teamsNext ? "Teams" : "Players"} <span id="tv-count"></span></h2>
         ${teamsNext ? `<div class="tv-teams" id="tv-players"></div>` : `<ul class="tv-plist" id="tv-players"></ul>`}
         <p class="tv-hint" id="tv-hint"></p>
-        <div class="tv-how"><b>How it works</b><span>${hlNext ? "A knockout. Take turns, each with your own pair of players: has the second one made more or fewer Premier League appearances? 10 seconds to answer on your phone. Get it wrong and you're out at the end of the lap (unless everyone goes out). It gets harder each lap. Last one standing wins." : teamsNext ? "Two teams, everyone on their own phone. Each of you picks one Premier League player a round (you can see your teammates' picks, not their goals), and your team's goals add up as close to the target as you can, without going over." : "Everyone gets the same target. Pick 3 to 5 Premier League players on your phone whose career goals add up as close to it as you can, without going over."} ${hlNext ? "" : "60 seconds a round. The picks are revealed here."}</span></div>
+        <div class="tv-how"><b>How it works</b><span>${hlNext ? "A knockout. Take turns, each with your own pair of players: has the second one made more or fewer Premier League appearances? 10 seconds to answer on your phone. Get it wrong and you're out at the end of the lap (unless everyone goes out). It gets harder each lap. Last one standing wins." : teamsNext ? "Two teams, everyone on their own phone. Each of you picks one Premier League player a round (you can see your teammates' picks, not their goals), and your team's goals add up as close to the target as you can, over or under." : "Everyone gets the same target. Pick 3 to 5 Premier League players on your phone whose career goals add up as close to it as you can, over or under."} ${hlNext ? "" : "60 seconds a round. The picks are revealed here."}</span></div>
       </div>
     </div>`;
   const g = tvGame(L), k = hs.k, n = hs.g.n, T = g.targets[k], tm = hs.g.tm;
@@ -3397,7 +3411,7 @@ function tvHTML(L, key) {
   if (!over && hs.ph === "result" && r) {
     const step = tm ? 2600 : 1600;
     if (tm) {
-      const order = r.tres[0].pts === r.tres[1].pts ? [0, 1] : r.tres[0].pts < r.tres[1].pts ? [0, 1] : [1, 0], w = r.tres[0].pts === r.tres[1].pts ? -1 : order[1];
+      const w = teamTop(r.tres), order = w === 0 ? [1, 0] : [0, 1];
       const end = step * 2 + 400;
       tv.revealSnd = [0, step];
       return `<div class="tv-res">${top}
@@ -3408,8 +3422,8 @@ function tvHTML(L, key) {
           <div class="tc-picks">${r.tall[t].map(p => `<span>${esc(p.n)} <b>${p.g}</b> <small>${esc(p.by)}</small></span>`).join("")}</div></li>`; }).join("")}</ol>
         <p class="tv-hint tv-ready" id="tv-ready"></p>${paused}</div>`;
     }
-    const order = hs.g.pl.map((p, i) => i).sort((a, b) => r.res[a].pts - r.res[b].pts || r.res[a].total - r.res[b].total);
-    const best = Math.max(...r.res.map(x => x.pts)), tops = r.res.map((x, i) => x.pts === best ? i : -1).filter(i => i >= 0);
+    const order = hs.g.pl.map((p, i) => i).sort((a, b) => rkey(r.res[a]) - rkey(r.res[b]));
+    const tops = roundTops(r.res), best = Math.max(...r.res.map(x => x.pts));
     const head = tops.length === r.res.length && r.res.length > 1 ? "Dead level" : tops.length > 1 ? `${tops.map(i => esc(hs.g.pl[i].name)).join(" & ")} share the round` : `${esc(hs.g.pl[tops[0]].name)} takes the round`;
     const end = step * order.length + 400;
     tv.revealSnd = order.map((_, j) => j * step);
@@ -3435,23 +3449,23 @@ function tvHTML(L, key) {
   const played = g.rounds.filter(Boolean).length, sub = hs.stop ? `Stopped after ${played} of ${n} rounds` : "";
   const topO = top.replace(/Round \d+ of \d+/, "Full time");
   if (tm) {
-    const w = g.tpts[0] === g.tpts[1] ? -1 : g.tpts[0] > g.tpts[1] ? 0 : 1;
-    return `<div class="tv-over">${topO}<div class="tv-trophy">🏆</div><h1>${w < 0 ? "It's a draw" : `${TEAM_NAMES[w]} win!`}</h1>${sub ? `<p class="tv-hint">${sub}</p>` : ""}
+    const w = topOf(teamKeys(g));
+    return `<div class="tv-over">${topO}<div class="tv-trophy">🏆</div><h1>${w < 0 ? "It's a draw" : `${TEAM_NAMES[w]} win!`}</h1>${onCloseness(g.tpts, w) ? `<p class="tv-hint">Level on points: ${TEAM_NAMES[w]} were closer overall</p>` : ""}${sub ? `<p class="tv-hint">${sub}</p>` : ""}
       <ol class="tv-final">${(w === 1 ? [1, 0] : [0, 1]).map(t => `<li class="team-t${t}${t === w ? " win" : ""}"><b>${TEAM_NAMES[t]}</b><small class="tf-mem">${hs.g.pl.filter(p => tm[p.id] === t).map(p => esc(p.name)).join(", ")}</small>
         <span class="tf-rounds">${g.rounds.map(r => r ? `<i class="${tone(r.tres[t].pts)}">${signed(r.tres[t].pts)}</i>` : "").join("")}</span><span class="tf-pts">${num(g.tpts[t])}</span></li>`).join("")}</ol>
       <p class="tv-lead">Press <b>Back to the room</b>, or tap Play again on any phone</p></div>`;
   }
-  const order = hs.g.pl.map((p, i) => i).sort((a, b) => g.pts[b] - g.pts[a]), w = g.pts[order[0]], winners = order.filter(i => g.pts[i] === w);
+  const gk = gameKeys(g), order = hs.g.pl.map((p, i) => i).sort((a, b) => gk[b] - gk[a]), w = gk[order[0]], winners = order.filter(i => gk[i] === w);
   const head = winners.length === order.length && order.length > 1 ? "It's a draw" : winners.length > 1 ? `${winners.map(i => esc(hs.g.pl[i].name)).join(" & ")} tie for 1st` : `${esc(hs.g.pl[winners[0]].name)} wins!`;
   return `<div class="tv-over">${topO}
-    <div class="tv-trophy">🏆</div><h1>${head}</h1>${sub ? `<p class="tv-hint">${sub}</p>` : ""}
-    <ol class="tv-final">${order.map(i => `<li class="${g.pts[i] === w ? "win" : ""}"><span class="tf-place">${livePlace(tvPlace(g.pts, i))}</span><b>${esc(hs.g.pl[i].name)}</b>
+    <div class="tv-trophy">🏆</div><h1>${head}</h1>${winners.length === 1 && onCloseness(g.pts, winners[0]) ? `<p class="tv-hint">Level on points: closer overall</p>` : ""}${sub ? `<p class="tv-hint">${sub}</p>` : ""}
+    <ol class="tv-final">${order.map(i => `<li class="${gk[i] === w ? "win" : ""}"><span class="tf-place">${livePlace(tvPlace(gk, i))}</span><b>${esc(hs.g.pl[i].name)}</b>
       <span class="tf-rounds">${g.rounds.map(r => r ? `<i class="${tone(r.res[i].pts)}">${signed(r.res[i].pts)}</i>` : "").join("")}</span><span class="tf-pts">${num(g.pts[i])}</span></li>`).join("")}</ol>
     <p class="tv-lead">Press <b>Back to the room</b>, or tap Play again on any phone</p></div>`;
 }
 function tvTable(hs, g, r) {
-  const order = hs.g.pl.map((p, i) => i).sort((a, b) => g.pts[b] - g.pts[a]);
-  return order.map(i => `<li><span class="tt-place">${livePlace(tvPlace(g.pts, i))}</span><b>${esc(hs.g.pl[i].name)}</b>${r ? `<small class="${tone(r.res[i].pts)}">${signed(r.res[i].pts)}</small>` : ""}<span class="tt-pts">${num(g.pts[i])}</span></li>`).join("");
+  const gk = gameKeys(g), order = hs.g.pl.map((p, i) => i).sort((a, b) => gk[b] - gk[a]);
+  return order.map(i => `<li><span class="tt-place">${livePlace(tvPlace(gk, i))}</span><b>${esc(hs.g.pl[i].name)}</b>${r ? `<small class="${tone(r.res[i].pts)}">${signed(r.res[i].pts)}</small>` : ""}<span class="tt-pts">${num(g.pts[i])}</span></li>`).join("");
 }
 // The parts that change without a new screen: who's in, and what everyone is up to.
 function tvParts(L) {
