@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T20:01:48+00:00",
+ "generated_at": "2026-12-29T13:32:02+00:00",
  "season": "English Premier League Season 2026/2027",
  "source": "premierleague.com (Pulselive) all-time; Fantasy PL for current squads",
  "count": 5229,
@@ -448,7 +448,7 @@
    "id": "p223094",
    "pl_id": 65970,
    "name": "Erling Haaland",
-   "goals": 127,
+   "goals": 128,
    "apps": 149,
    "position": "F",
    "current": true,
@@ -1351,7 +1351,7 @@
    "pl_id": 3452,
    "name": "Danny Welbeck",
    "goals": 90,
-   "apps": 414,
+   "apps": 415,
    "position": "F",
    "current": true,
    "goals_before_season": 90,
@@ -1394,33 +1394,11 @@
    ]
   },
   {
-   "id": "p44346",
-   "pl_id": 4481,
-   "name": "Olivier Giroud",
-   "goals": 90,
-   "apps": 255,
-   "position": "F",
-   "current": false,
-   "goals_before_season": 90,
-   "clubs": [
-    [
-     "Arsenal",
-     2012,
-     2018
-    ],
-    [
-     "Chelsea",
-     2017,
-     2021
-    ]
-   ]
-  },
-  {
    "id": "p176297",
    "pl_id": 13565,
    "name": "Marcus Rashford",
-   "goals": 89,
-   "apps": 305,
+   "goals": 90,
+   "apps": 306,
    "position": "F",
    "current": true,
    "goals_before_season": 89,
@@ -1439,6 +1417,28 @@
      "Man Utd",
      2026,
      2027
+    ]
+   ]
+  },
+  {
+   "id": "p44346",
+   "pl_id": 4481,
+   "name": "Olivier Giroud",
+   "goals": 90,
+   "apps": 255,
+   "position": "F",
+   "current": false,
+   "goals_before_season": 90,
+   "clubs": [
+    [
+     "Arsenal",
+     2012,
+     2018
+    ],
+    [
+     "Chelsea",
+     2017,
+     2021
     ]
    ]
   },
@@ -1894,7 +1894,7 @@
    "pl_id": 23396,
    "name": "Bruno Fernandes",
    "goals": 78,
-   "apps": 245,
+   "apps": 246,
    "position": "M",
    "current": true,
    "goals_before_season": 71,
@@ -2798,7 +2798,7 @@
    "pl_id": 66360,
    "name": "Bryan Mbeumo",
    "goals": 58,
-   "apps": 185,
+   "apps": 186,
    "position": "F",
    "current": true,
    "goals_before_season": 53,
@@ -3751,7 +3751,7 @@
    "pl_id": 49293,
    "name": "Cole Palmer",
    "goals": 51,
-   "apps": 131,
+   "apps": 132,
    "position": "M",
    "current": true,
    "goals_before_season": 47,
@@ -3916,6 +3916,28 @@
    ]
   },
   {
+   "id": "p219847",
+   "pl_id": 20810,
+   "name": "Kai Havertz",
+   "goals": 50,
+   "apps": 180,
+   "position": "F",
+   "current": true,
+   "goals_before_season": 43,
+   "clubs": [
+    [
+     "Chelsea",
+     2020,
+     2023
+    ],
+    [
+     "Arsenal",
+     2023,
+     2027
+    ]
+   ]
+  },
+  {
    "id": "p15005",
    "pl_id": 513,
    "name": "Mark Bright",
@@ -3998,28 +4020,6 @@
      "Liverpool",
      2000,
      2002
-    ]
-   ]
-  },
-  {
-   "id": "p219847",
-   "pl_id": 20810,
-   "name": "Kai Havertz",
-   "goals": 49,
-   "apps": 179,
-   "position": "F",
-   "current": true,
-   "goals_before_season": 43,
-   "clubs": [
-    [
-     "Chelsea",
-     2020,
-     2023
-    ],
-    [
-     "Arsenal",
-     2023,
-     2027
     ]
    ]
   },
@@ -4530,6 +4530,38 @@
    ]
   },
   {
+   "id": "p475168",
+   "pl_id": 72371,
+   "name": "João Pedro",
+   "goals": 45,
+   "apps": 132,
+   "position": "F",
+   "current": true,
+   "goals_before_season": 37,
+   "clubs": [
+    [
+     "Watford",
+     2019,
+     2020
+    ],
+    [
+     "Watford",
+     2021,
+     2022
+    ],
+    [
+     "Brighton",
+     2023,
+     2025
+    ],
+    [
+     "Chelsea",
+     2025,
+     2027
+    ]
+   ]
+  },
+  {
    "id": "p2048",
    "pl_id": 598,
    "name": "Robbie Earle",
@@ -4715,7 +4747,7 @@
    "pl_id": 21584,
    "name": "Eberechi Eze",
    "goals": 43,
-   "apps": 192,
+   "apps": 193,
    "position": "M",
    "current": true,
    "goals_before_season": 41,
@@ -4918,38 +4950,6 @@
      "Leicester",
      2024,
      2025
-    ]
-   ]
-  },
-  {
-   "id": "p475168",
-   "pl_id": 72371,
-   "name": "João Pedro",
-   "goals": 42,
-   "apps": 131,
-   "position": "F",
-   "current": true,
-   "goals_before_season": 37,
-   "clubs": [
-    [
-     "Watford",
-     2019,
-     2020
-    ],
-    [
-     "Watford",
-     2021,
-     2022
-    ],
-    [
-     "Brighton",
-     2023,
-     2025
-    ],
-    [
-     "Chelsea",
-     2025,
-     2027
     ]
    ]
   },
@@ -5269,7 +5269,7 @@
    "pl_id": 11419,
    "name": "Martin Ødegaard",
    "goals": 40,
-   "apps": 192,
+   "apps": 193,
    "position": "M",
    "current": true,
    "goals_before_season": 35,
@@ -6148,7 +6148,7 @@
    "pl_id": 3712,
    "name": "Jordan Henderson",
    "goals": 36,
-   "apps": 472,
+   "apps": 473,
    "position": "M",
    "current": true,
    "goals_before_season": 34,
@@ -6180,7 +6180,7 @@
    "pl_id": 15259,
    "name": "Morgan Gibbs-White",
    "goals": 36,
-   "apps": 206,
+   "apps": 207,
    "position": "M",
    "current": true,
    "goals_before_season": 33,
@@ -7132,7 +7132,7 @@
    "pl_id": 14580,
    "name": "Mason Mount",
    "goals": 32,
-   "apps": 193,
+   "apps": 194,
    "position": "M",
    "current": true,
    "goals_before_season": 32,
@@ -8421,6 +8421,33 @@
    ]
   },
   {
+   "id": "p166989",
+   "pl_id": 5865,
+   "name": "Youri Tielemans",
+   "goals": 28,
+   "apps": 260,
+   "position": "M",
+   "current": true,
+   "goals_before_season": 26,
+   "clubs": [
+    [
+     "Leicester",
+     2018,
+     2023
+    ],
+    [
+     "Aston Villa",
+     2023,
+     2026
+    ],
+    [
+     "Man Utd",
+     2026,
+     2027
+    ]
+   ]
+  },
+  {
    "id": "p41733",
    "pl_id": 7114,
    "name": "Georginio Wijnaldum",
@@ -8574,7 +8601,7 @@
    "pl_id": 23968,
    "name": "Morgan Rogers",
    "goals": 27,
-   "apps": 101,
+   "apps": 102,
    "position": "M",
    "current": true,
    "goals_before_season": 21,
@@ -8674,33 +8701,6 @@
      "Fulham",
      2006,
      2012
-    ]
-   ]
-  },
-  {
-   "id": "p166989",
-   "pl_id": 5865,
-   "name": "Youri Tielemans",
-   "goals": 27,
-   "apps": 259,
-   "position": "M",
-   "current": true,
-   "goals_before_season": 26,
-   "clubs": [
-    [
-     "Leicester",
-     2018,
-     2023
-    ],
-    [
-     "Aston Villa",
-     2023,
-     2026
-    ],
-    [
-     "Man Utd",
-     2026,
-     2027
     ]
    ]
   },
@@ -9237,7 +9237,7 @@
    "pl_id": 15202,
    "name": "Declan Rice",
    "goals": 25,
-   "apps": 328,
+   "apps": 329,
    "position": "M",
    "current": true,
    "goals_before_season": 25,
@@ -9259,7 +9259,7 @@
    "pl_id": 14451,
    "name": "Eddie Nketiah",
    "goals": 25,
-   "apps": 169,
+   "apps": 170,
    "position": "F",
    "current": true,
    "goals_before_season": 24,
@@ -9766,6 +9766,28 @@
    ]
   },
   {
+   "id": "p114243",
+   "pl_id": 9662,
+   "name": "Jacob Murphy",
+   "goals": 24,
+   "apps": 234,
+   "position": "M",
+   "current": true,
+   "goals_before_season": 22,
+   "clubs": [
+    [
+     "Newcastle",
+     2017,
+     2019
+    ],
+    [
+     "Newcastle",
+     2020,
+     2027
+    ]
+   ]
+  },
+  {
    "id": "p19197",
    "pl_id": 4084,
    "name": "Jason Puncheon",
@@ -10227,28 +10249,6 @@
    ]
   },
   {
-   "id": "p114243",
-   "pl_id": 9662,
-   "name": "Jacob Murphy",
-   "goals": 23,
-   "apps": 234,
-   "position": "M",
-   "current": true,
-   "goals_before_season": 22,
-   "clubs": [
-    [
-     "Newcastle",
-     2017,
-     2019
-    ],
-    [
-     "Newcastle",
-     2020,
-     2027
-    ]
-   ]
-  },
-  {
    "id": "p50471",
    "pl_id": 4224,
    "name": "James McArthur",
@@ -10511,7 +10511,7 @@
    "pl_id": 21998,
    "name": "Pedro Neto",
    "goals": 23,
-   "apps": 196,
+   "apps": 197,
    "position": "F",
    "current": true,
    "goals_before_season": 20,
@@ -10863,7 +10863,7 @@
    "pl_id": 50234,
    "name": "Gabriel Magalhães",
    "goals": 22,
-   "apps": 208,
+   "apps": 209,
    "position": "D",
    "current": true,
    "goals_before_season": 20,
@@ -11475,7 +11475,7 @@
    "pl_id": 35670,
    "name": "Jørgen Strand Larsen",
    "goals": 21,
-   "apps": 83,
+   "apps": 84,
    "position": "F",
    "current": true,
    "goals_before_season": 18,
@@ -13384,7 +13384,7 @@
    "pl_id": 5220,
    "name": "Fabian Schär",
    "goals": 18,
-   "apps": 216,
+   "apps": 217,
    "position": "D",
    "current": true,
    "goals_before_season": 18,
@@ -13494,7 +13494,7 @@
    "pl_id": 51813,
    "name": "Liam Delap",
    "goals": 18,
-   "apps": 81,
+   "apps": 82,
    "position": "F",
    "current": true,
    "goals_before_season": 13,
@@ -13678,7 +13678,7 @@
    "pl_id": 67407,
    "name": "Noni Madueke",
    "goals": 18,
-   "apps": 106,
+   "apps": 107,
    "position": "F",
    "current": true,
    "goals_before_season": 16,
@@ -14258,7 +14258,7 @@
    "pl_id": 14446,
    "name": "Joe Willock",
    "goals": 17,
-   "apps": 198,
+   "apps": 199,
    "position": "M",
    "current": true,
    "goals_before_season": 15,
@@ -14662,7 +14662,7 @@
    "pl_id": 49259,
    "name": "Anthony Elanga",
    "goals": 16,
-   "apps": 156,
+   "apps": 157,
    "position": "F",
    "current": true,
    "goals_before_season": 14,
@@ -14846,7 +14846,7 @@
    "pl_id": 31936,
    "name": "Iliman Ndiaye",
    "goals": 16,
-   "apps": 82,
+   "apps": 83,
    "position": "F",
    "current": true,
    "goals_before_season": 15,
@@ -15762,7 +15762,7 @@
    "pl_id": 9566,
    "name": "Harry Maguire",
    "goals": 15,
-   "apps": 306,
+   "apps": 307,
    "position": "D",
    "current": true,
    "goals_before_season": 15,
@@ -17191,7 +17191,7 @@
    "pl_id": 32728,
    "name": "Viktor Gyökeres",
    "goals": 14,
-   "apps": 48,
+   "apps": 49,
    "position": "F",
    "current": true,
    "goals_before_season": 14,
@@ -17636,6 +17636,23 @@
     [
      "Bournemouth",
      2025,
+     2027
+    ]
+   ]
+  },
+  {
+   "id": "p248875",
+   "pl_id": 54156,
+   "name": "Jérémy Doku",
+   "goals": 13,
+   "apps": 101,
+   "position": "F",
+   "current": true,
+   "goals_before_season": 11,
+   "clubs": [
+    [
+     "Man City",
+     2023,
      2027
     ]
    ]
@@ -18877,23 +18894,6 @@
    ]
   },
   {
-   "id": "p248875",
-   "pl_id": 54156,
-   "name": "Jérémy Doku",
-   "goals": 12,
-   "apps": 101,
-   "position": "F",
-   "current": true,
-   "goals_before_season": 11,
-   "clubs": [
-    [
-     "Man City",
-     2023,
-     2027
-    ]
-   ]
-  },
-  {
    "id": "p249231",
    "pl_id": 24369,
    "name": "Keane Lewis-Potter",
@@ -19055,7 +19055,7 @@
    "pl_id": 19778,
    "name": "Mikel Merino",
    "goals": 12,
-   "apps": 89,
+   "apps": 90,
    "position": "M",
    "current": true,
    "goals_before_season": 12,
@@ -21342,7 +21342,7 @@
    "pl_id": 37776,
    "name": "Jefferson Lerma",
    "goals": 10,
-   "apps": 204,
+   "apps": 205,
    "position": "M",
    "current": true,
    "goals_before_season": 9,
@@ -23787,7 +23787,7 @@
    "pl_id": 68150,
    "name": "Rayan Cherki",
    "goals": 9,
-   "apps": 46,
+   "apps": 47,
    "position": "M",
    "current": true,
    "goals_before_season": 4,
@@ -24097,7 +24097,7 @@
    "pl_id": 114590,
    "name": "William Osula",
    "goals": 9,
-   "apps": 70,
+   "apps": 71,
    "position": "F",
    "current": true,
    "goals_before_season": 8,
@@ -24637,7 +24637,7 @@
    "pl_id": 76353,
    "name": "Daniel Muñoz",
    "goals": 8,
-   "apps": 97,
+   "apps": 98,
    "position": "D",
    "current": true,
    "goals_before_season": 8,
@@ -24857,7 +24857,7 @@
    "pl_id": 22043,
    "name": "Ethan Pinnock",
    "goals": 8,
-   "apps": 132,
+   "apps": 133,
    "position": "D",
    "current": true,
    "goals_before_season": 8,
@@ -25204,7 +25204,7 @@
    "pl_id": 304123,
    "name": "Igor Jesus",
    "goals": 8,
-   "apps": 48,
+   "apps": 49,
    "position": "F",
    "current": true,
    "goals_before_season": 6,
@@ -25831,7 +25831,7 @@
    "pl_id": 112203,
    "name": "Moisés Caicedo",
    "goals": 8,
-   "apps": 163,
+   "apps": 164,
    "position": "M",
    "current": true,
    "goals_before_season": 7,
@@ -28017,7 +28017,7 @@
    "pl_id": 112948,
    "name": "Nico O'Reilly",
    "goals": 7,
-   "apps": 57,
+   "apps": 58,
    "position": "M",
    "current": true,
    "goals_before_season": 7,
@@ -28633,7 +28633,7 @@
    "pl_id": 66204,
    "name": "William Saliba",
    "goals": 7,
-   "apps": 133,
+   "apps": 134,
    "position": "D",
    "current": true,
    "goals_before_season": 7,
@@ -28931,7 +28931,7 @@
    "pl_id": 14548,
    "name": "Ben White",
    "goals": 6,
-   "apps": 182,
+   "apps": 183,
    "position": "D",
    "current": true,
    "goals_before_season": 6,
@@ -29659,7 +29659,7 @@
    "pl_id": 49270,
    "name": "James McAtee",
    "goals": 6,
-   "apps": 74,
+   "apps": 75,
    "position": "M",
    "current": true,
    "goals_before_season": 6,
@@ -29960,7 +29960,7 @@
    "pl_id": 50848,
    "name": "Joshua Zirkzee",
    "goals": 6,
-   "apps": 68,
+   "apps": 69,
    "position": "F",
    "current": true,
    "goals_before_season": 5,
@@ -31419,7 +31419,7 @@
    "pl_id": 24334,
    "name": "Tyrick Mitchell",
    "goals": 6,
-   "apps": 220,
+   "apps": 221,
    "position": "D",
    "current": true,
    "goals_before_season": 4,
@@ -32090,7 +32090,7 @@
    "pl_id": 50623,
    "name": "Dan Ndoye",
    "goals": 5,
-   "apps": 39,
+   "apps": 40,
    "position": "F",
    "current": true,
    "goals_before_season": 1,
@@ -33213,7 +33213,7 @@
    "pl_id": 67776,
    "name": "Jurriën Timber",
    "goals": 5,
-   "apps": 73,
+   "apps": 74,
    "position": "D",
    "current": true,
    "goals_before_season": 4,
@@ -33359,7 +33359,7 @@
    "pl_id": 4608,
    "name": "Luke Shaw",
    "goals": 5,
-   "apps": 306,
+   "apps": 307,
    "position": "D",
    "current": true,
    "goals_before_season": 4,
@@ -33886,7 +33886,7 @@
    "pl_id": 23811,
    "name": "Neco Williams",
    "goals": 5,
-   "apps": 158,
+   "apps": 159,
    "position": "D",
    "current": true,
    "goals_before_season": 4,
@@ -33986,7 +33986,7 @@
    "pl_id": 16035,
    "name": "Nikola Milenkovic",
    "goals": 5,
-   "apps": 84,
+   "apps": 85,
    "position": "D",
    "current": true,
    "goals_before_season": 5,
@@ -34096,7 +34096,7 @@
    "pl_id": 146567,
    "name": "Patrick Dorgu",
    "goals": 5,
-   "apps": 50,
+   "apps": 51,
    "position": "D",
    "current": true,
    "goals_before_season": 4,
@@ -34794,7 +34794,7 @@
    "pl_id": 109117,
    "name": "Yéremy Pino",
    "goals": 5,
-   "apps": 49,
+   "apps": 50,
    "position": "M",
    "current": true,
    "goals_before_season": 2,
@@ -35216,6 +35216,38 @@
      "Wigan",
      2005,
      2007
+    ]
+   ]
+  },
+  {
+   "id": "p220362",
+   "pl_id": 54893,
+   "name": "Axel Disasi",
+   "goals": 4,
+   "apps": 70,
+   "position": "D",
+   "current": true,
+   "goals_before_season": 3,
+   "clubs": [
+    [
+     "Chelsea",
+     2023,
+     2025
+    ],
+    [
+     "Aston Villa",
+     2024,
+     2025
+    ],
+    [
+     "West Ham",
+     2025,
+     2026
+    ],
+    [
+     "Crystal Palace",
+     2026,
+     2027
     ]
    ]
   },
@@ -36179,7 +36211,7 @@
    "pl_id": 24252,
    "name": "Diogo Dalot",
    "goals": 4,
-   "apps": 189,
+   "apps": 190,
    "position": "D",
    "current": true,
    "goals_before_season": 4,
@@ -36649,7 +36681,7 @@
    "pl_id": 20361,
    "name": "Gustavo Hamer",
    "goals": 4,
-   "apps": 48,
+   "apps": 49,
    "position": "M",
    "current": true,
    "goals_before_season": 4,
@@ -37233,7 +37265,7 @@
    "pl_id": 108936,
    "name": "Kobbie Mainoo",
    "goals": 4,
-   "apps": 91,
+   "apps": 92,
    "position": "M",
    "current": true,
    "goals_before_season": 4,
@@ -38305,7 +38337,7 @@
    "pl_id": 69914,
    "name": "Riccardo Calafiori",
    "goals": 4,
-   "apps": 59,
+   "apps": 60,
    "position": "D",
    "current": true,
    "goals_before_season": 3,
@@ -39270,38 +39302,6 @@
    ]
   },
   {
-   "id": "p220362",
-   "pl_id": 54893,
-   "name": "Axel Disasi",
-   "goals": 3,
-   "apps": 69,
-   "position": "D",
-   "current": true,
-   "goals_before_season": 3,
-   "clubs": [
-    [
-     "Chelsea",
-     2023,
-     2025
-    ],
-    [
-     "Aston Villa",
-     2024,
-     2025
-    ],
-    [
-     "West Ham",
-     2025,
-     2026
-    ],
-    [
-     "Crystal Palace",
-     2026,
-     2027
-    ]
-   ]
-  },
-  {
    "id": "p2324",
    "pl_id": 2433,
    "name": "Barry Ferguson",
@@ -39678,7 +39678,7 @@
    "pl_id": 50842,
    "name": "Chris Richards",
    "goals": 3,
-   "apps": 108,
+   "apps": 109,
    "position": "D",
    "current": true,
    "goals_before_season": 3,
@@ -42528,7 +42528,7 @@
    "pl_id": 139648,
    "name": "Murillo",
    "goals": 3,
-   "apps": 108,
+   "apps": 109,
    "position": "D",
    "current": true,
    "goals_before_season": 3,
@@ -44024,7 +44024,7 @@
    "pl_id": 122134,
    "name": "Tatsuhiro Sakamoto",
    "goals": 3,
-   "apps": 12,
+   "apps": 13,
    "position": "M",
    "current": true,
    "goals_before_season": 0,
@@ -44495,7 +44495,7 @@
    "pl_id": 69595,
    "name": "Adam Wharton",
    "goals": 2,
-   "apps": 86,
+   "apps": 87,
    "position": "M",
    "current": true,
    "goals_before_season": 1,
@@ -45510,7 +45510,7 @@
    "pl_id": 19694,
    "name": "Brandon Thomas-Asante",
    "goals": 2,
-   "apps": 16,
+   "apps": 17,
    "position": "F",
    "current": true,
    "goals_before_season": 0,
@@ -46204,7 +46204,7 @@
    "pl_id": 135512,
    "name": "Darío Osorio",
    "goals": 2,
-   "apps": 9,
+   "apps": 10,
    "position": "M",
    "current": true,
    "goals_before_season": 0,
@@ -47169,7 +47169,7 @@
    "pl_id": 108816,
    "name": "Ibrahim Sangaré",
    "goals": 2,
-   "apps": 69,
+   "apps": 70,
    "position": "M",
    "current": true,
    "goals_before_season": 2,
@@ -48655,7 +48655,7 @@
    "pl_id": 68827,
    "name": "Malo Gusto",
    "goals": 2,
-   "apps": 105,
+   "apps": 106,
    "position": "D",
    "current": true,
    "goals_before_season": 2,
@@ -48999,7 +48999,7 @@
    "pl_id": 76104,
    "name": "Maxence Lacroix",
    "goals": 2,
-   "apps": 78,
+   "apps": 79,
    "position": "D",
    "current": true,
    "goals_before_season": 2,
@@ -49792,7 +49792,7 @@
    "pl_id": 118077,
    "name": "Piero Hincapié",
    "goals": 2,
-   "apps": 35,
+   "apps": 36,
    "position": "D",
    "current": true,
    "goals_before_season": 1,
@@ -50114,7 +50114,7 @@
    "pl_id": 99282,
    "name": "Roméo Lavia",
    "goals": 2,
-   "apps": 72,
+   "apps": 73,
    "position": "M",
    "current": true,
    "goals_before_season": 1,
@@ -52144,7 +52144,7 @@
    "pl_id": 123848,
    "name": "Anan Khalaili",
    "goals": 1,
-   "apps": 16,
+   "apps": 17,
    "position": "D",
    "current": true,
    "goals_before_season": 0,
@@ -52239,7 +52239,7 @@
    "pl_id": 133245,
    "name": "Andrey Santos",
    "goals": 1,
-   "apps": 39,
+   "apps": 40,
    "position": "M",
    "current": true,
    "goals_before_season": 1,
@@ -53515,7 +53515,7 @@
    "pl_id": 67704,
    "name": "Christos Tzolis",
    "goals": 1,
-   "apps": 26,
+   "apps": 27,
    "position": "F",
    "current": true,
    "goals_before_season": 0,
@@ -53839,7 +53839,7 @@
    "pl_id": 49759,
    "name": "Daichi Kamada",
    "goals": 1,
-   "apps": 78,
+   "apps": 79,
    "position": "M",
    "current": true,
    "goals_before_season": 0,
@@ -54912,6 +54912,23 @@
    ]
   },
   {
+   "id": "p241293",
+   "pl_id": 20930,
+   "name": "Ephron Mason-Clark",
+   "goals": 1,
+   "apps": 11,
+   "position": "F",
+   "current": true,
+   "goals_before_season": 0,
+   "clubs": [
+    [
+     "Coventry",
+     2026,
+     2027
+    ]
+   ]
+  },
+  {
    "id": "p197365",
    "pl_id": 12937,
    "name": "Eric Bailly",
@@ -55072,7 +55089,7 @@
    "pl_id": 72265,
    "name": "Evann Guessand",
    "goals": 1,
-   "apps": 26,
+   "apps": 27,
    "position": "F",
    "current": true,
    "goals_before_season": 1,
@@ -56559,7 +56576,7 @@
    "pl_id": 304238,
    "name": "Jair Cunha",
    "goals": 1,
-   "apps": 23,
+   "apps": 24,
    "position": "D",
    "current": true,
    "goals_before_season": 0,
@@ -56761,7 +56778,7 @@
    "pl_id": 10438,
    "name": "Jay Dasilva",
    "goals": 1,
-   "apps": 13,
+   "apps": 14,
    "position": "D",
    "current": true,
    "goals_before_season": 0,
@@ -57416,7 +57433,7 @@
    "pl_id": 125075,
    "name": "Josh Acheampong",
    "goals": 1,
-   "apps": 36,
+   "apps": 37,
    "position": "D",
    "current": true,
    "goals_before_season": 1,
@@ -59589,7 +59606,7 @@
    "pl_id": 141181,
    "name": "Max Dowman",
    "goals": 1,
-   "apps": 11,
+   "apps": 12,
    "position": "F",
    "current": true,
    "goals_before_season": 1,
@@ -62101,7 +62118,7 @@
    "pl_id": 337821,
    "name": "Sidiki Cherif",
    "goals": 1,
-   "apps": 12,
+   "apps": 13,
    "position": "F",
    "current": true,
    "goals_before_season": 0,
@@ -62429,7 +62446,7 @@
    "pl_id": 128136,
    "name": "Stephen Mfuni",
    "goals": 1,
-   "apps": 11,
+   "apps": 12,
    "position": "D",
    "current": true,
    "goals_before_season": 0,
@@ -63460,7 +63477,7 @@
    "pl_id": 66284,
    "name": "Wesley Fofana",
    "goals": 1,
-   "apps": 99,
+   "apps": 100,
    "position": "D",
    "current": true,
    "goals_before_season": 1,
@@ -63648,7 +63665,7 @@
    "pl_id": 51730,
    "name": "Yann Gboho",
    "goals": 1,
-   "apps": 8,
+   "apps": 9,
    "position": "F",
    "current": true,
    "goals_before_season": 0,
@@ -65966,7 +65983,7 @@
    "pl_id": 68637,
    "name": "Amar Dedic",
    "goals": 0,
-   "apps": 12,
+   "apps": 13,
    "position": "D",
    "current": true,
    "goals_before_season": 0,
@@ -67427,7 +67444,7 @@
    "pl_id": 114738,
    "name": "Aurèle Amenda",
    "goals": 0,
-   "apps": 5,
+   "apps": 6,
    "position": "D",
    "current": true,
    "goals_before_season": 0,
@@ -67461,7 +67478,7 @@
    "pl_id": 133114,
    "name": "Ayden Heaven",
    "goals": 0,
-   "apps": 29,
+   "apps": 30,
    "position": "D",
    "current": true,
    "goals_before_season": 0,
@@ -68513,7 +68530,7 @@
    "pl_id": 63836,
    "name": "Bobby Thomas",
    "goals": 0,
-   "apps": 14,
+   "apps": 15,
    "position": "D",
    "current": true,
    "goals_before_season": 0,
@@ -69562,7 +69579,7 @@
    "pl_id": 337310,
    "name": "Caleb Yirenkyi",
    "goals": 0,
-   "apps": 12,
+   "apps": 13,
    "position": "M",
    "current": true,
    "goals_before_season": 0,
@@ -69844,7 +69861,7 @@
    "pl_id": 55556,
    "name": "Carl Rushworth",
    "goals": 0,
-   "apps": 16,
+   "apps": 17,
    "position": "G",
    "current": true,
    "goals_before_season": 0,
@@ -73312,7 +73329,7 @@
    "pl_id": 7975,
    "name": "David Raya",
    "goals": 0,
-   "apps": 185,
+   "apps": 186,
    "position": "G",
    "current": true,
    "goals_before_season": 0,
@@ -73626,7 +73643,7 @@
    "pl_id": 13988,
    "name": "Dean Henderson",
    "goals": 0,
-   "apps": 171,
+   "apps": 172,
    "position": "G",
    "current": true,
    "goals_before_season": 0,
@@ -75320,7 +75337,7 @@
    "pl_id": 4245,
    "name": "Emiliano Martínez",
    "goals": 0,
-   "apps": 240,
+   "apps": 241,
    "position": "G",
    "current": true,
    "goals_before_season": 0,
@@ -75466,23 +75483,6 @@
      "Wolves",
      2023,
      2024
-    ]
-   ]
-  },
-  {
-   "id": "p241293",
-   "pl_id": 20930,
-   "name": "Ephron Mason-Clark",
-   "goals": 0,
-   "apps": 10,
-   "position": "F",
-   "current": true,
-   "goals_before_season": 0,
-   "clubs": [
-    [
-     "Coventry",
-     2026,
-     2027
     ]
    ]
   },
@@ -77552,7 +77552,7 @@
    "pl_id": 129425,
    "name": "Geovany Quenda",
    "goals": 0,
-   "apps": 8,
+   "apps": 9,
    "position": "M",
    "current": true,
    "goals_before_season": 0,
@@ -81464,7 +81464,7 @@
    "pl_id": 147312,
    "name": "Jaydee Canvot",
    "goals": 0,
-   "apps": 32,
+   "apps": 33,
    "position": "D",
    "current": true,
    "goals_before_season": 0,
@@ -88321,7 +88321,7 @@
    "pl_id": 76426,
    "name": "Luca Netz",
    "goals": 0,
-   "apps": 15,
+   "apps": 16,
    "position": "D",
    "current": true,
    "goals_before_season": 0,
@@ -91914,7 +91914,7 @@
    "pl_id": 16723,
    "name": "Matz Sels",
    "goals": 0,
-   "apps": 101,
+   "apps": 102,
    "position": "G",
    "current": true,
    "goals_before_season": 0,
@@ -93019,7 +93019,7 @@
    "pl_id": 75413,
    "name": "Milan van Ewijk",
    "goals": 0,
-   "apps": 15,
+   "apps": 16,
    "position": "D",
    "current": true,
    "goals_before_season": 0,
@@ -94932,7 +94932,7 @@
    "pl_id": 33245,
    "name": "Noussair Mazraoui",
    "goals": 0,
-   "apps": 65,
+   "apps": 66,
    "position": "D",
    "current": true,
    "goals_before_season": 0,
@@ -95428,7 +95428,7 @@
    "pl_id": 123299,
    "name": "Ousmane Diomande",
    "goals": 0,
-   "apps": 9,
+   "apps": 10,
    "position": "D",
    "current": true,
    "goals_before_season": 0,
@@ -96784,7 +96784,7 @@
    "pl_id": 70585,
    "name": "Pep Chavarría",
    "goals": 0,
-   "apps": 14,
+   "apps": 15,
    "position": "D",
    "current": true,
    "goals_before_season": 0,
@@ -100804,7 +100804,7 @@
    "pl_id": 67910,
    "name": "Senne Lammens",
    "goals": 0,
-   "apps": 48,
+   "apps": 49,
    "position": "G",
    "current": true,
    "goals_before_season": 0,
@@ -101143,7 +101143,7 @@
    "pl_id": 130151,
    "name": "Shea Lacey",
    "goals": 0,
-   "apps": 9,
+   "apps": 10,
    "position": "F",
    "current": true,
    "goals_before_season": 0,
@@ -104766,7 +104766,7 @@
    "pl_id": 120417,
    "name": "Valentín Barco",
    "goals": 0,
-   "apps": 13,
+   "apps": 14,
    "position": "M",
    "current": true,
    "goals_before_season": 0,
@@ -104951,7 +104951,7 @@
    "pl_id": 118036,
    "name": "Victor Torp",
    "goals": 0,
-   "apps": 12,
+   "apps": 13,
    "position": "M",
    "current": true,
    "goals_before_season": 0,
@@ -105864,7 +105864,7 @@
    "pl_id": 20335,
    "name": "Xaver Schlager",
    "goals": 0,
-   "apps": 16,
+   "apps": 17,
    "position": "M",
    "current": true,
    "goals_before_season": 0,
@@ -106209,7 +106209,7 @@
    "pl_id": 337813,
    "name": "Zavier Gozo",
    "goals": 0,
-   "apps": 3,
+   "apps": 4,
    "position": "F",
    "current": true,
    "goals_before_season": 0,
