@@ -301,9 +301,12 @@ small.by { color: var(--muted); font-weight: 500; font-size: .72rem; }
 .hlc .hv { text-align: right; }
 .hlc .hv b { display: block; font: 900 clamp(2.8rem, 14vw, 3.8rem)/.9 var(--display); font-variant-numeric: tabular-nums; }
 .hlc .hv span { font-size: .66rem; text-transform: uppercase; letter-spacing: .1em; opacity: .75; }
-.hlc.ask .hv b { color: var(--muted); }
+.hlc.ask .hv b { color: var(--muted); } .hlc.ask.open .hv b { color: inherit; }
 .hlc.ask.right .hv b { color: var(--good); } .hlc.ask.wrong .hv b { color: var(--red); }
 .hlq { text-align: center; font-weight: 600; margin: 0; }
+.hl-status { display: flex; flex-direction: column; justify-content: center; gap: 8px; min-height: 5.2rem; }
+.hl-status .hlq, .hl-status .hl-msg { min-height: 2.6rem; }
+.clock.done { opacity: .45; }
 .live-code { display: flex; align-items: baseline; justify-content: center; gap: 10px; padding: 10px; border-radius: 12px; background: var(--chip); }
 .live-code span { font-size: .74rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 700; }
 .live-code b { font: 900 2rem/1 var(--display); letter-spacing: .12em; }
@@ -1938,6 +1941,7 @@ function hlRemember(ps) {
 }
 const hlKey = (hard, known) => (hard ? "hard" : "easy") + (known ? "100" : "");
 const hlBest = k => hl.best[k] || 0;
+const HL_REVIEW = 3000;   // after a right answer, both numbers stay up this long before the next pair
 function hlStart() {
   hl.run = { hard: hl.mode === "hard", known: hl.known, streak: 0, used: new Set(), pair: null, answered: null, over: false };
   hlNext();
@@ -1950,9 +1954,9 @@ function hlNext() {
   renderHL();
 }
 const hlMeta = (p, years) => [p.gk ? "Goalkeeper" : "", p.c, years ? p.y : ""].filter(Boolean).join(" · ");
-const hlCard = (p, cls, val, years) => `<section class="hlc ${cls}">
+const hlCard = (p, cls, val, years, id) => `<section class="hlc ${cls}">
     <div><div class="hn">${esc(p.n)}</div><div class="hm">${esc(hlMeta(p, years)) || "&nbsp;"}</div></div>
-    <div class="hv"><b${cls === "known" ? "" : ' id="hl-b"'}>${val}</b><span>PL apps</span></div></section>`;
+    <div class="hv"><b${id ? ` id="${id}"` : ""}>${val}</b><span>PL apps</span></div></section>`;
 function hlShareText(run) {
   return [`On Target · Higher or lower (${run.hard ? "Hard" : "Easy"}${run.known ? ", 100+ apps" : ""}) ↕️ Streak: ${run.streak}${run.streak >= 10 ? " 🔥" : ""}`, "", "Try and beat my streak 👇"].join("\n");
 }
@@ -1990,11 +1994,10 @@ function renderHL() {
       <div class="stat"><b>${run.streak}</b><span>Streak</span></div>
       <div class="stat"><b>${Math.max(hlBest(hlKey(run.hard, run.known)), run.streak)}</b><span>Best ${run.hard ? "hard" : "easy"}</span></div>
       <div class="stat"><b>${run.hard ? "Hard" : "Easy"}</b><span>${run.known ? "100+ apps" : "Mode"}</span></div></section>
-    ${ans ? "" : `<div class="clock" id="clock"></div><p class="hlq">Who has more PL appearances? <b>Tap one.</b></p>`}
+    <div class="hl-status">${ans ? `<div class="clock done" aria-hidden="true"><i><b style="transform:scaleX(${run.left})"></b></i><span>${Math.ceil(run.left * HL_SECS)}s</span></div><p class="hl-msg ${right ? "pos" : "neg"}" aria-live="polite" id="hl-msg">&nbsp;</p>` : `<div class="clock" id="clock"></div><p class="hlq">Who has more PL appearances? <b>Tap one.</b></p>`}</div>
     ${hlTap(hlCard(a, `known${ans && ans.up === false ? (right ? " right" : " wrong") : ""}`, a.a, !run.hard || ans), "0", ans, a.n)}
     <span class="hlvs">or</span>
-    ${hlTap(hlCard(b, `ask${ans && ans.up === true ? (right ? " right" : " wrong") : ""}`, "?", !run.hard || ans), "1", ans, b.n)}
-    ${ans ? `<p class="hl-msg ${right ? "pos" : "neg"}" aria-live="polite" id="hl-msg">&nbsp;</p>` : ""}
+    ${hlTap(hlCard(b, `ask${ans ? " open" : ""}${ans && ans.up === true ? (right ? " right" : " wrong") : ""}`, "?", !run.hard || ans, "hl-b"), "1", ans, b.n)}
     <div id="hl-end"></div>
   </div>`;
   if (!ans) {
@@ -2011,7 +2014,7 @@ function renderHL() {
     if (k < 1) return requestAnimationFrame(tick);
     const more = b.a > a.a ? b : a, gap = diff ? `${more.n} has ${diff} more` : "Level";
     msg.textContent = right ? `Correct · ${gap}` : ans.late ? `Time's up · ${gap}` : `Wrong · ${gap}`;
-    if (right) { const r = run; setTimeout(() => { if (hl.run === r && mode === "hl") hlNext(); }, reduced() ? 600 : 1100); }
+    if (right) { const r = run; setTimeout(() => { if (hl.run === r && mode === "hl") hlNext(); }, HL_REVIEW); }
     else renderHLEnd();
   };
   requestAnimationFrame(tick);
@@ -2022,6 +2025,7 @@ function hlAnswer(up) {
   const run = hl.run, { a, b } = run.pair;
   const right = up !== null && up === (b.a > a.a);
   run.answered = { up, right, late: up === null };
+  run.left = up === null ? 0 : Math.max(0, Math.min(1, (run.deadline - Date.now()) / (HL_SECS * 1000)));
   if (right) run.streak++;
   else {
     run.over = true;
