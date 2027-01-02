@@ -228,6 +228,36 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 .tile .tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
 .tile .tags span { font-size: .72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgb(255 255 255 / .14); }
 .tile.t-hl .tags span { background: var(--chip); }
+.tile.t-gp { background: var(--surface); border: 2px solid var(--line); color: var(--ink); }
+.tile.t-gp .tags span { background: var(--chip); }
+.tile .tv.gp-tv { display: flex; gap: 4px; align-items: center; font-size: 1.6rem; color: var(--board-text); }
+.gp { display: flex; flex-direction: column; gap: 12px; }
+.gp-q { text-align: center; }
+.gp-path { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.gp-path li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 4px; position: relative; }
+.gp-path li + li { border-top: 1px dashed var(--line); }
+.gp-club { font: 800 1.35rem/1.05 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
+.gp-yrs { font: 700 1.05rem/1 var(--display); font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.gp-badge { width: 48px; height: 48px; display: inline-grid; place-items: center; position: relative; flex: none; border-radius: 50%; }
+.gp-badge { background: var(--cb); color: var(--cf); box-shadow: inset 0 0 0 2px rgb(0 0 0 / .12); }
+.gp-badge img { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; opacity: 0; }
+.gp-badge > b { font: 900 .85rem/1 var(--display); letter-spacing: .02em; }
+.gp-badge.ok { background: none; box-shadow: none; } .gp-badge.ok > b { visibility: hidden; } .gp-badge.ok img { opacity: 1; }
+.gp-hint { margin: 4px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--chip); font-weight: 600; text-align: center; }
+.gp-facts { margin: 0; text-align: center; color: var(--muted); font-size: .9rem; }
+.gp-guess { display: flex; flex-direction: column; gap: 10px; }
+.gp-tries { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 1.3rem; }
+.gp-tries span.used { filter: grayscale(1); opacity: .3; }
+.gp-tries small { font-size: .85rem; color: var(--muted); margin-left: 6px; font-weight: 600; }
+.gp-wrong { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.gp-wrong span { font-size: .85rem; padding: 4px 10px; border-radius: 999px; background: var(--chip); color: var(--red); font-weight: 600; text-decoration: line-through; }
+.gp-res { align-items: stretch; text-align: center; }
+.gp-sum { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.gp-sum li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; background: var(--chip); }
+.gp-sum-b { display: flex; } .gp-sum-b .gp-badge { width: 26px; height: 26px; margin-right: -6px; } .gp-sum-b .gp-badge > b { font-size: .5rem; }
+.gp-sum-n { display: flex; flex-direction: column; min-width: 0; padding-left: 6px; } .gp-sum-n small { color: var(--muted); font-size: .78rem; }
+.gp-sum .pp { font: 900 1.4rem/1 var(--display); }
+.gp-sum .pp.pos { color: var(--good); } .gp-sum .pp.zero { color: var(--muted); }
 .help { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); font: 800 1rem/1 var(--display); flex: none; }
 .linkish { border: 0; background: none; padding: 6px 2px; min-height: 24px; color: var(--ink); text-decoration: underline; font: inherit; }
 .overlay { position: fixed; inset: 0; z-index: 30; background: rgb(0 0 0 / .45); display: flex; align-items: flex-end; justify-content: center;
@@ -700,7 +730,7 @@ html.tvmode body { background: radial-gradient(120% 90% at 50% 0%, #17392d 0%, #
   <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="rules-title" tabindex="-1">
     <div class="sheet-head"><h2 id="rules-title">How to play</h2><button class="close" id="close-rules" aria-label="Close">×</button></div>
     <div class="ov" id="rules-overview">
-      <p class="ov-intro">Two Premier League games. Here's each one in a few seconds.</p>
+      <p class="ov-intro">Three Premier League games. Here's each one in a few seconds.</p>
       <article class="ovc t-ot">
         <div class="ovh"><h3>Hit the Target</h3><span class="ovv">137</span></div>
         <p>Get a target number. Pick 3 to 5 players whose career PL goals add up as close to it as you can, over or under.</p>
@@ -713,10 +743,16 @@ html.tvmode body { background: radial-gradient(120% 90% at 50% 0%, #17392d 0%, #
         <ul><li>Tap the player with more appearances</li><li>Right answer: a new pair comes up</li><li>10 seconds to answer each one</li><li>One wrong answer or running out of time ends the run, and your streak is your score</li><li>Easy shows clubs and seasons, Hard shows clubs only</li></ul>
         <button class="btn" data-deck="slides-hl">Full rules</button>
       </article>
+      <article class="ovc t-hl">
+        <div class="ovh"><h3>Guess the Player</h3><span class="ovv">?</span></div>
+        <p>The clubs a player played for in the Premier League come up, in order. Type his name.</p>
+        <ul><li>3 guesses: first guess 3 points, second 2, third 1</li><li>1 hint (his years at each club, nationality, position and birth year) for 1 point</li><li>5 players a game. Easy is the best-known players, Hard is anyone with 100+ apps</li></ul>
+        <button class="btn" data-deck="slides-gp">Full rules</button>
+      </article>
       <button class="btn primary" id="rules-done">Let's play</button>
     </div>
     <div class="deck" id="rules-deck" hidden>
-    <button class="linkish deck-back" id="rules-all">‹ Both games</button>
+    <button class="linkish deck-back" id="rules-all">‹ All games</button>
     <div class="slides" id="slides" tabindex="0" aria-roledescription="carousel" aria-label="Hit the Target rules">
       <section class="slide" aria-label="1 of 5">
         <div class="vis"><div class="mini-board"><span>Target</span><b>50</b></div></div>
@@ -780,6 +816,28 @@ html.tvmode body { background: radial-gradient(120% 90% at 50% 0%, #17392d 0%, #
         <p>Anyone who's played in the PL can come up, from legends to one-game wonders. The gaps get closer as your streak grows. Each mode keeps its own best.</p>
       </section>
     </div>
+    <div class="slides" id="slides-gp" tabindex="0" aria-roledescription="carousel" aria-label="Guess the Player rules" hidden>
+      <section class="slide" aria-label="1 of 3">
+        <div class="vis"><ol class="gp-path mini">
+          <li><span class="gp-badge" style="--cb:#7A263A;--cf:#1BB1E7"><b>WHU</b></span><span class="gp-club">West Ham</span></li>
+          <li><span class="gp-badge" style="--cb:#034694;--cf:#fff"><b>CHE</b></span><span class="gp-club">Chelsea</span></li>
+          <li><span class="gp-badge" style="--cb:#6CABDD;--cf:#1C2C5B"><b>MCI</b></span><span class="gp-club">Man City</span></li></ol></div>
+        <h3>Follow the path</h3>
+        <p>You see every Premier League club a player played for, in order.</p>
+      </section>
+      <section class="slide" aria-label="2 of 3">
+        <div class="vis"><div class="gp-tries">⚽⚽<span class="used">⚽</span><small>2 guesses left</small></div><div class="gp-wrong"><span>✗ Steven Gerrard</span></div></div>
+        <h3>3 guesses</h3>
+        <p>Type the name and pick it from the list. Right first time is 3 points, second guess 2, third 1.</p>
+      </section>
+      <section class="slide" aria-label="3 of 3">
+        <div class="vis"><ol class="gp-path mini">
+          <li><span class="gp-badge" style="--cb:#7A263A;--cf:#1BB1E7"><b>WHU</b></span><span class="gp-club">West Ham</span><span class="gp-yrs">1995–2001</span></li>
+          <li><span class="gp-badge" style="--cb:#034694;--cf:#fff"><b>CHE</b></span><span class="gp-club">Chelsea</span><span class="gp-yrs">2001–2014</span></li></ol><p class="gp-hint">💡 England · Midfielder · born 1978</p></div>
+        <h3>1 hint</h3>
+        <p>Stuck? The hint adds his years at each club, his nationality, position and birth year, and costs 1 point. A right answer always scores at least 1. 5 players a game.</p>
+      </section>
+    </div>
     <div class="dots" id="dots"></div>
     <div class="actions"><button class="btn ghost" id="rules-back">Back</button><button class="btn primary" id="rules-next">Next</button></div>
     </div>
@@ -793,7 +851,7 @@ html.tvmode body { background: radial-gradient(120% 90% at 50% 0%, #17392d 0%, #
   </section>
 </div>
 
-<script src="players.js?v=351fd2a6b4"></script>
+<script src="players.js?v=dd5edf6d63"></script>
 <script>
 (() => {
 "use strict";
@@ -2059,6 +2117,172 @@ function renderHLEnd() {
   $("#hl-again").focus({ preventScroll: true });
 }
 
+// ---------------------------------------------------------------- guess the player
+// A player's Premier League career path comes up as club badges, in order (Naim: teams
+// only at first, no years). Type the player's name: 3 guesses, and 1 hint (years at each
+// club, nationality, position, birth year) if you want it. 5 players a game. First guess 3 points, second
+// 2, third 1; the hint costs 1, but a right answer always scores at least 1.
+// Easy picks from the best-known players (250+ apps or 60+ goals), Hard from anyone
+// with 100+ PL appearances.
+const GP_CLUBS = (window.FD_DATA && window.FD_DATA.clubs) || [];
+const GP_POOL = ((window.FD_DATA && window.FD_DATA.guess) || []).map(([i, nat, born, s]) => {
+  const p = ALL[i], path = [];
+  for (let k = 0; k < s.length; k += 3) path.push({ club: GP_CLUBS[s[k]] || ["?", "", "?"], from: s[k + 1], to: s[k + 2] });
+  return p && { p, nat, born, path, easy: p.a >= 250 || p.g >= 60 };
+}).filter(Boolean);
+const GP_N = 5, GP_TRIES = 3;
+const GP_POS = { F: "Forward", M: "Midfielder", D: "Defender", G: "Goalkeeper" };
+// Fallback badge colours [background, text] for when a club's badge picture can't load.
+const GP_COLS = { "Arsenal": ["#EF0107", "#fff"], "Aston Villa": ["#670E36", "#95BFE5"], "Barnsley": ["#D71920", "#fff"], "Birmingham": ["#0000FF", "#fff"],
+  "Blackburn": ["#009EE0", "#fff"], "Blackpool": ["#F68712", "#fff"], "Bolton": ["#263C7E", "#fff"], "Bournemouth": ["#DA291C", "#000"], "Bradford": ["#7A263A", "#FDB913"],
+  "Brentford": ["#E30613", "#fff"], "Brighton": ["#0057B8", "#fff"], "Burnley": ["#6C1D45", "#99D6EA"], "Cardiff": ["#0070B5", "#fff"], "Charlton": ["#D4021D", "#fff"],
+  "Chelsea": ["#034694", "#fff"], "Coventry": ["#59CBE8", "#000"], "Crystal Palace": ["#1B458F", "#fff"], "Derby": ["#fff", "#000"], "Everton": ["#003399", "#fff"],
+  "Fulham": ["#fff", "#000"], "Huddersfield": ["#0E63AD", "#fff"], "Hull": ["#F5A12D", "#000"], "Ipswich": ["#3A64A3", "#fff"], "Leeds": ["#fff", "#1D428A"],
+  "Leicester": ["#003090", "#FDBE11"], "Liverpool": ["#C8102E", "#fff"], "Luton": ["#F78F1E", "#002D62"], "Man City": ["#6CABDD", "#1C2C5B"], "Man Utd": ["#DA291C", "#FBE122"],
+  "Middlesbrough": ["#E11B22", "#fff"], "Newcastle": ["#241F20", "#fff"], "Norwich": ["#FFF200", "#00A650"], "Nott'm Forest": ["#DD0000", "#fff"], "Oldham": ["#004A9F", "#fff"],
+  "Portsmouth": ["#001489", "#fff"], "QPR": ["#1D5BA4", "#fff"], "Reading": ["#004494", "#fff"], "Sheffield Utd": ["#EE2737", "#000"], "Sheffield Wed": ["#1E5CA8", "#fff"],
+  "Southampton": ["#D71920", "#fff"], "Spurs": ["#132257", "#fff"], "Stoke": ["#E03A3E", "#fff"], "Sunderland": ["#EB172B", "#fff"], "Swansea": ["#fff", "#121212"],
+  "Swindon": ["#DA291C", "#fff"], "Watford": ["#FBEE23", "#ED2127"], "West Brom": ["#122F67", "#fff"], "West Ham": ["#7A263A", "#1BB1E7"], "Wigan": ["#1D59AF", "#fff"],
+  "Wimbledon": ["#1C2A5B", "#FFD100"], "Wolves": ["#FDB913", "#231F20"] };
+const GP_BADGE_URL = id => `https://resources.premierleague.com/premierleague/badges/50/${id}@x2.png`;
+const gpBadge = ([name, id, abbr], big) => {
+  const [bg, fg] = GP_COLS[name] || ["#5b6b62", "#fff"];
+  return `<span class="gp-badge${big ? " big" : ""}" style="--cb:${bg};--cf:${fg}"><b>${esc(abbr)}</b>${id ? `<img src="${GP_BADGE_URL(id)}" alt="">` : ""}</span>`;
+};
+// Each badge shows as a club-colour disc with the short name until its picture loads,
+// and stays that way if the picture can't load.
+for (const ev of ["load", "error"]) document.addEventListener(ev, e => {
+  const img = e.target;
+  if (!img || img.tagName !== "IMG" || !img.parentElement || !img.parentElement.classList.contains("gp-badge")) return;
+  if (ev === "load") img.parentElement.classList.add("ok"); else img.remove();
+}, true);
+const gpYears = s => `${s.from}–${s.to || "now"}`;
+const gpPts = r => r.right ? Math.max(1, GP_TRIES - r.wrong.length - (r.hint ? 1 : 0)) : 0;
+const gpBestSaved = store.get("gpBest", null);
+const gp = { mode: store.get("gpMode", "easy"), best: gpBestSaved || { easy: 0, hard: 0 }, seen: store.get("gpSeen", []), game: null };
+function gpPick(hard, used) {
+  const recent = new Set(gp.seen);
+  const list = GP_POOL.filter(x => (hard || x.easy) && !used.has(x.p.f));
+  // Players with more than one club make better career paths, so they come up more.
+  return hlPickWeighted(list, x => (x.path.length > 1 ? 1 : .45) * (hard ? hlFame(x.p) + .2 : 1) * (recent.has(x.p.n) ? .04 : 1));
+}
+function gpStart() {
+  const hard = gp.mode === "hard", used = new Set(), list = [];
+  for (let k = 0; k < GP_N; k++) { const x = gpPick(hard, used); used.add(x.p.f); list.push(x); }
+  list.forEach(x => { const i = gp.seen.indexOf(x.p.n); if (i >= 0) gp.seen.splice(i, 1); gp.seen.push(x.p.n); });
+  gp.seen = gp.seen.slice(-200); store.set("gpSeen", gp.seen);
+  gp.game = { hard, list, k: 0, rounds: list.map(() => ({ wrong: [], hint: false, right: false, done: false })), over: false };
+  renderGP(); window.scrollTo({ top: 0 });
+}
+const gpTotal = g => g.rounds.reduce((a, r) => a + (r.done ? gpPts(r) : 0), 0);
+function renderGP() {
+  const g = gp.game;
+  if (!g) {
+    view.innerHTML = `<section class="panel">
+      <h2>Guess the player</h2>
+      <p class="hint-line" style="margin:0">You see the clubs a player played for in the Premier League, in order. Type his name. You get 3 guesses, and 1 hint if you need it. 5 players a game.</p>
+      <p class="hint-line" style="margin:0">First guess 3 points, second 2, third 1. The hint shows his years at each club, his nationality, position and birth year, and costs 1 point.</p>
+      <div class="field"><span class="fl">Difficulty</span>
+        <div class="seg" role="group" aria-label="Difficulty">
+          <button data-gpm="easy" aria-pressed="${gp.mode === "easy"}">Easy</button>
+          <button data-gpm="hard" aria-pressed="${gp.mode === "hard"}">Hard</button></div>
+        <span class="hint-line">${gp.mode === "hard" ? "Hard: anyone with 100+ PL appearances." : "Easy: the best-known players, 250+ appearances or 60+ goals."}</span></div>
+      <section class="stats three" aria-label="Your record">
+        <div class="stat"><b>${gp.best.easy || 0}</b><span>Best easy</span></div>
+        <div class="stat"><b>${gp.best.hard || 0}</b><span>Best hard</span></div>
+        <div class="stat"><b>${GP_POOL.filter(x => gp.mode === "hard" || x.easy).length.toLocaleString()}</b><span>Players</span></div></section>
+      <button class="btn primary" id="gp-start">Play ${gp.mode}</button>
+    </section>`;
+    view.querySelectorAll("[data-gpm]").forEach(b => b.onclick = () => { gp.mode = b.dataset.gpm; store.set("gpMode", gp.mode); renderGP(); });
+    $("#gp-start").onclick = gpStart;
+    return;
+  }
+  if (g.over) return renderGPEnd();
+  const x = g.list[g.k], r = g.rounds[g.k], p = x.p;
+  const left = GP_TRIES - r.wrong.length;
+  const balls = Array.from({ length: GP_TRIES }, (_, i) => `<span class="${i < r.wrong.length ? "used" : ""}">⚽</span>`).join("");
+  view.innerHTML = `<div class="gp">
+    <section class="stats three" aria-label="Your game">
+      <div class="stat"><b>${g.k + 1}/${GP_N}</b><span>Player</span></div>
+      <div class="stat"><b>${gpTotal(g)}</b><span>Points</span></div>
+      <div class="stat"><b>${g.hard ? "Hard" : "Easy"}</b><span>Mode</span></div></section>
+    <section class="panel gp-path-panel">
+      <h2 class="gp-q">${r.done ? esc(p.n) : "Who is it?"}</h2>
+      <ol class="gp-path" aria-label="Premier League career path">${x.path.map(s => `<li>${gpBadge(s.club)}<span class="gp-club">${esc(s.club[0])}</span>${r.hint || r.done ? `<span class="gp-yrs">${gpYears(s)}</span>` : ""}</li>`).join("")}</ol>
+      ${r.hint || r.done ? `<p class="gp-hint">💡 ${esc([x.nat, GP_POS[p.gk ? "G" : RAW[p.id][5]] || ""].filter(Boolean).join(" · "))}${x.born ? ` · born ${x.born}` : ""}</p>` : ""}
+      ${r.done ? `<p class="gp-facts">${p.a} PL apps · ${p.g} goals</p>` : ""}
+    </section>
+    ${r.done ? `<section class="panel gp-res ${r.right ? "ok" : "no"}">
+        <p class="hl-msg ${r.right ? "pos" : "neg"}">${r.right ? `Correct · +${gpPts(r)} point${gpPts(r) === 1 ? "" : "s"}` : r.gaveUp ? "Skipped · 0 points" : "Out of guesses · 0 points"}</p>
+        ${r.wrong.length ? `<div class="gp-wrong">${r.wrong.map(n => `<span>✗ ${esc(n)}</span>`).join("")}</div>` : ""}
+        <button class="btn primary" id="gp-next">${g.k + 1 < GP_N ? "Next player" : "See your score"}</button></section>`
+    : `<section class="gp-guess">
+        <div class="gp-tries" aria-label="${left} guess${left === 1 ? "" : "es"} left">${balls}<small>${left} guess${left === 1 ? "" : "es"} left</small></div>
+        <div class="search"><div class="sbox">${SEARCH_ICON}
+          <input id="gp-input" type="search" autocomplete="off" spellcheck="false" placeholder="Type the player's name" aria-label="Guess the player"></div>
+          <ul class="results" id="gp-results" aria-label="Matching players"></ul></div>
+        ${r.wrong.length ? `<div class="gp-wrong">${r.wrong.map(n => `<span>✗ ${esc(n)}</span>`).join("")}</div>` : ""}
+        <div class="actions hl-acts">
+          <button class="btn" id="gp-hint" ${r.hint ? "disabled" : ""}>${r.hint ? "Hint used" : "💡 Hint: years and more (−1)"}</button>
+          <button class="btn ghost" id="gp-skip">Skip</button></div>
+      </section>`}
+  </div>`;
+  if (r.done) { $("#gp-next").onclick = () => { g.k++; if (g.k >= GP_N) gpFinish(); renderGP(); window.scrollTo({ top: 0 }); }; $("#gp-next").focus({ preventScroll: true }); return; }
+  const input = $("#gp-input"), list = $("#gp-results");
+  let hits = [], hi = -1;
+  const draw = () => {
+    list.innerHTML = fold(input.value).length < 2 ? "" : hits.length
+      ? hits.map((h, i) => `<li><button data-n="${esc(h.n)}" class="${i === hi ? "hl" : ""}" ${r.wrong.includes(h.n) ? "disabled" : ""}><span class="n">${esc(h.n)}${r.wrong.includes(h.n) ? " · already guessed" : ""}</span></button></li>`).join("")
+      : `<li class="empty">No PL player called “${esc(input.value)}”.</li>`;
+  };
+  // Names only: clubs or numbers here would give the answer away. Players who share a
+  // name show once, and either counts.
+  const find = q => { const seen = new Set(); return search(q, ALL).filter(h => !seen.has(h.n) && seen.add(h.n)); };
+  input.addEventListener("input", () => { hits = find(input.value); hi = -1; draw(); });
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!hits.length) return; hi = (hi + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length; draw(); }
+    else if (e.key === "Enter") { const h = hits[hi < 0 ? 0 : hi]; if (h) { e.preventDefault(); gpGuess(h.n); } }
+  });
+  list.addEventListener("click", e => { const b = e.target.closest("button[data-n]"); if (b) gpGuess(b.dataset.n); });
+  $("#gp-hint").onclick = () => { r.hint = true; renderGP(); $("#gp-input").focus(); };
+  $("#gp-skip").onclick = () => { if (!confirm("Skip this player? You'll get 0 points for him.")) return; r.gaveUp = true; r.done = true; renderGP(); };
+  if (matchMedia("(hover: hover)").matches) input.focus({ preventScroll: true });
+}
+function gpGuess(name) {
+  const g = gp.game, r = g.rounds[g.k], ans = g.list[g.k].p;
+  if (r.done || r.wrong.includes(name)) return;
+  if (fold(name) === ans.f) { r.right = true; r.done = true; }
+  else { r.wrong.push(name); if (r.wrong.length >= GP_TRIES) r.done = true; else toast(`Not ${name}`); }
+  renderGP();
+  if (!r.done) $("#gp-input").focus();
+}
+function gpFinish() {
+  const g = gp.game, k = g.hard ? "hard" : "easy", t = gpTotal(g);
+  g.over = true;
+  if (t > (gp.best[k] || 0)) { g.newBest = (gp.best[k] || 0) > 0; gp.best[k] = t; store.set("gpBest", gp.best); }
+}
+function gpShareText(g) {
+  const marks = g.rounds.map(r => (r.right ? ["🟢", "🟡", "🟠"][r.wrong.length] : "❌") + (r.hint ? "💡" : "")).join(" ");
+  return [`On Target · Guess the Player (${g.hard ? "Hard" : "Easy"}) ${gpTotal(g)}/${GP_N * GP_TRIES}`, marks, "", "Can you name them from their career path? 👇"].join("\n");
+}
+function renderGPEnd() {
+  const g = gp.game, t = gpTotal(g), text = gpShareText(g);
+  view.innerHTML = `<section class="panel">
+    <h2>${g.newBest ? "New best" : "Full time"}: ${t}/${GP_N * GP_TRIES}</h2>
+    <ol class="gp-sum">${g.list.map((x, i) => { const r = g.rounds[i]; return `<li class="${r.right ? "ok" : "no"}">
+      <span class="gp-sum-b">${x.path.slice(0, 4).map(s => gpBadge(s.club)).join("")}</span>
+      <span class="gp-sum-n"><b>${esc(x.p.n)}</b><small>${r.right ? `Guess ${r.wrong.length + 1}` : r.gaveUp ? "Skipped" : "Missed"}${r.hint ? " · hint" : ""}</small></span>
+      <span class="pp ${gpPts(r) ? "pos" : "zero"}">${gpPts(r) ? "+" + gpPts(r) : "0"}</span></li>`; }).join("")}</ol>
+    <pre class="share" id="share-text" hidden>${esc(text)}</pre>
+    <div class="actions hl-acts"><button class="btn go" id="gp-again">Play again (${g.hard ? "Hard" : "Easy"})</button><button class="btn ghost" id="gp-switch">Play ${g.hard ? "Easy" : "Hard"}</button></div>
+    <div class="actions hl-acts"><button class="btn" id="gp-share">Share</button><button class="btn ghost" id="gp-setup">Back to start</button></div>
+  </section>`;
+  $("#gp-again").onclick = gpStart;
+  $("#gp-switch").onclick = () => { gp.mode = g.hard ? "easy" : "hard"; store.set("gpMode", gp.mode); gpStart(); };
+  $("#gp-setup").onclick = () => { gp.game = null; renderGP(); window.scrollTo({ top: 0 }); };
+  $("#gp-share").onclick = () => send(text, shareBase());
+}
+
 // ---------------------------------------------------------------- mode switch
 const view = $("#view");
 let mode = "home";
@@ -2080,12 +2304,19 @@ function renderHome() {
       <div class="tags"><span>🔥 Best: ${hl.best.easy} easy · ${hl.best.hard} hard</span></div>
       <span class="play">Play Higher or Lower</span>
     </button>
+    <button class="tile t-gp" id="tile-gp">
+      <div><h3>Guess the Player</h3><p>Name the player from his Premier League career path. 3 guesses and 1 hint.</p></div>
+      <div class="tv gp-tv" aria-hidden="true">${gpBadge(GP_CLUBS.find(c => c[0] === "Arsenal") || ["Arsenal", "", "ARS"], true)}›${gpBadge(GP_CLUBS.find(c => c[0] === "Chelsea") || ["Chelsea", "", "CHE"], true)}›?</div>
+      <div class="tags"><span>⭐ Best: ${gp.best.easy || 0} easy · ${gp.best.hard || 0} hard</span></div>
+      <span class="play">Play Guess the Player</span>
+    </button>
     <button class="btn lb-btn" id="go-tv">📺 Play on a TV with friends</button>
     <button class="btn lb-btn" id="go-lb">🏆 Leaderboards</button>
     <p class="home-acct" id="home-acct" ${acct.user ? "hidden" : ""}><button class="linkish">Sign in</button> to save your stats on any phone</p>
   </div>`;
   $("#tile-ot").onclick = () => setMode(store.get("otMode", "solo"));
   $("#tile-hl").onclick = () => { if (hl.run && hl.run.over) hl.run = null; setMode("hl"); };
+  $("#tile-gp").onclick = () => { if (gp.game && gp.game.over) gp.game = null; setMode("gp"); };
   $("#go-lb").onclick = () => openLB();
   $("#go-tv").onclick = () => setMode("tvstart");
 }
@@ -2103,6 +2334,7 @@ function activeGame() {
   if (mode === "h2h" && h2h.live) return { msg: "Leave this live room?", end() { liveLeave(); } };
   if (mode === "h2h" && ((h2h.online && !h2h.online.over) || (h2h.m && !(h2h.m.cur && h2h.m.cur.phase === "done" && matchOver(h2h.m)))))
     return { msg: "End this match? It can't be picked up again.", end() { h2h.m = null; h2h.online = null; h2h.invite = null; h2h.teamLink = null; history.replaceState(null, "", location.pathname); } };
+  if (mode === "gp" && gp.game && !gp.game.over) return { msg: "End this game? Your score so far won't count.", end() { gp.game = null; } };
   if (mode === "hl" && hl.run && !hl.run.over) return { msg: `End this run? Your streak of ${hl.run.streak} won't count.`, end() { hl.run = null; } };
   return null;
 }
@@ -2110,9 +2342,9 @@ function syncChrome() {
   $("#end-game").hidden = !activeGame();
   const home = mode === "home";
   $("#gamebar").hidden = home;
-  $("#ot-modes").hidden = mode === "hl" || mode === "lb" || mode === "tvstart";
-  $("#hl-name").hidden = mode !== "hl" && mode !== "lb" && mode !== "tvstart";
-  $("#hl-name").textContent = mode === "lb" ? "Leaderboards" : mode === "tvstart" ? "Play on a TV" : "Higher or lower";
+  $("#ot-modes").hidden = mode === "hl" || mode === "gp" || mode === "lb" || mode === "tvstart";
+  $("#hl-name").hidden = mode !== "hl" && mode !== "gp" && mode !== "lb" && mode !== "tvstart";
+  $("#hl-name").textContent = mode === "lb" ? "Leaderboards" : mode === "tvstart" ? "Play on a TV" : mode === "gp" ? "Guess the player" : "Higher or lower";
 }
 function setMode(mo) {
   mode = mo; store.set("mode", mo);
@@ -2120,11 +2352,12 @@ function setMode(mo) {
   $("#mode-daily").setAttribute("aria-pressed", mo === "daily");
   $("#mode-solo").setAttribute("aria-pressed", mo === "solo");
   $("#mode-h2h").setAttribute("aria-pressed", mo === "h2h");
-  $("#foot-stat").textContent = mo === "hl" ? "appearances" : mo === "home" ? "goals and appearances" : "goals";
+  $("#foot-stat").textContent = mo === "hl" ? "appearances" : mo === "gp" ? "clubs" : mo === "home" ? "goals and appearances" : "goals";
   syncChrome();
   if (mo === "home") renderHome();
   else if (mo === "daily") renderDaily();
   else if (mo === "hl") renderHL();
+  else if (mo === "gp") renderGP();
   else if (mo === "lb") renderLB();
   else if (mo === "tvstart") renderTvStart();
   else if (mo === "solo") renderSolo();
@@ -2184,7 +2417,7 @@ $("#rules-next").onclick = () => slide === nSlides - 1 ? closeRules() : goSlide(
 // inside a game it opens straight on that game's full rules.
 function openRules() {
   rulesReturn = document.activeElement; rulesEl.hidden = false;
-  const id = mode === "hl" ? "slides-hl" : mode === "home" ? null : "slides";
+  const id = mode === "hl" ? "slides-hl" : mode === "gp" ? "slides-gp" : mode === "home" || mode === "lb" || mode === "tvstart" ? null : "slides";
   useDeck(id); (id ? slidesEl : $(".sheet", rulesEl)).focus({ preventScroll: true });
 }
 function closeRules() { rulesEl.hidden = true; store.set("seenRules", true); rulesReturn && rulesReturn.focus && rulesReturn.focus(); }

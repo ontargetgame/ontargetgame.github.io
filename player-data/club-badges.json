@@ -1,0 +1,206 @@
+{
+ "Arsenal": [
+  "t3",
+  "ARS"
+ ],
+ "Aston Villa": [
+  "t7",
+  "AVL"
+ ],
+ "Barnsley": [
+  "t37",
+  "BAR"
+ ],
+ "Birmingham": [
+  "t41",
+  "BIR"
+ ],
+ "Blackburn": [
+  "t5",
+  "BLB"
+ ],
+ "Blackpool": [
+  "t92",
+  "BLP"
+ ],
+ "Bolton": [
+  "t30",
+  "BOL"
+ ],
+ "Bournemouth": [
+  "t91",
+  "BOU"
+ ],
+ "Bradford": [
+  "t55",
+  "BRA"
+ ],
+ "Brentford": [
+  "t94",
+  "BRE"
+ ],
+ "Brighton": [
+  "t36",
+  "BHA"
+ ],
+ "Burnley": [
+  "t90",
+  "BUR"
+ ],
+ "Cardiff": [
+  "t97",
+  "CAR"
+ ],
+ "Charlton": [
+  "t33",
+  "CHA"
+ ],
+ "Chelsea": [
+  "t8",
+  "CHE"
+ ],
+ "Coventry": [
+  "t9",
+  "COV"
+ ],
+ "Crystal Palace": [
+  "t31",
+  "CRY"
+ ],
+ "Derby": [
+  "t24",
+  "DER"
+ ],
+ "Everton": [
+  "t11",
+  "EVE"
+ ],
+ "Fulham": [
+  "t54",
+  "FUL"
+ ],
+ "Huddersfield": [
+  "t38",
+  "HUD"
+ ],
+ "Hull": [
+  "t88",
+  "HUL"
+ ],
+ "Ipswich": [
+  "t40",
+  "IPS"
+ ],
+ "Leeds": [
+  "t2",
+  "LEE"
+ ],
+ "Leicester": [
+  "t13",
+  "LEI"
+ ],
+ "Liverpool": [
+  "t14",
+  "LIV"
+ ],
+ "Luton": [
+  "t102",
+  "LUT"
+ ],
+ "Man City": [
+  "t43",
+  "MCI"
+ ],
+ "Man Utd": [
+  "t1",
+  "MUN"
+ ],
+ "Middlesbrough": [
+  "t25",
+  "MID"
+ ],
+ "Newcastle": [
+  "t4",
+  "NEW"
+ ],
+ "Norwich": [
+  "t45",
+  "NOR"
+ ],
+ "Nott'm Forest": [
+  "t17",
+  "NFO"
+ ],
+ "Oldham": [
+  "t105",
+  "OLD"
+ ],
+ "Portsmouth": [
+  "t47",
+  "POR"
+ ],
+ "QPR": [
+  "t52",
+  "QPR"
+ ],
+ "Reading": [
+  "t108",
+  "RDG"
+ ],
+ "Sheffield Utd": [
+  "t49",
+  "SHU"
+ ],
+ "Sheffield Wed": [
+  "t19",
+  "SHW"
+ ],
+ "Southampton": [
+  "t20",
+  "SOU"
+ ],
+ "Spurs": [
+  "t6",
+  "TOT"
+ ],
+ "Stoke": [
+  "t110",
+  "STK"
+ ],
+ "Sunderland": [
+  "t56",
+  "SUN"
+ ],
+ "Swansea": [
+  "t80",
+  "SWA"
+ ],
+ "Swindon": [
+  "t46",
+  "SWI"
+ ],
+ "Watford": [
+  "t57",
+  "WAT"
+ ],
+ "West Brom": [
+  "t35",
+  "WBA"
+ ],
+ "West Ham": [
+  "t21",
+  "WHU"
+ ],
+ "Wigan": [
+  "t111",
+  "WIG"
+ ],
+ "Wimbledon": [
+  "t1736",
+  "WIM"
+ ],
+ "Wolves": [
+  "t39",
+  "WOL"
+ ]
+}
