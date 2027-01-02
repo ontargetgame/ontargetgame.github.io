@@ -49,9 +49,16 @@ cix = {c: k for k, c in enumerate(clubs)}
 guess = []
 for i, p in enumerate(doc["players"]):
     if (p.get("apps") or 0) >= 100 and p.get("clubs"):
+        # Back-to-back spells at one club (a gap while it was out of the PL) show as one.
+        path = []
+        for c, a, b in p["clubs"]:
+            if path and path[-1][0] == c:
+                path[-1][2] = b
+            else:
+                path.append([c, a, b])
         spells = []
-        for k, (c, a, b) in enumerate(p["clubs"]):
-            spells += [cix[c], a, 0 if p.get("current") and k == len(p["clubs"]) - 1 else b]
+        for k, (c, a, b) in enumerate(path):
+            spells += [cix[c], a, 0 if p.get("current") and k == len(path) - 1 else b]
         guess.append([i, p.get("nation") or "", p.get("born") or 0, spells])
 data = {"asof": doc["generated_at"][:10], "players": rows, "guess": guess,
         "clubs": [[c] + (badges.get(c) or ["", c[:3].upper()]) for c in clubs]}

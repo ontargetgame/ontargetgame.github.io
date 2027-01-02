@@ -737,8 +737,8 @@ html.tvmode body { background: radial-gradient(120% 90% at 50% 0%, #17392d 0%, #
       </article>
       <article class="ovc t-hl">
         <div class="ovh"><h3>Guess the Player</h3><span class="ovv">?</span></div>
-        <p>A player's Premier League career path comes up: club badges, in order, with years. Type his name.</p>
-        <ul><li>3 guesses: first guess 3 points, second 2, third 1</li><li>1 hint (nationality, position, birth year) for 1 point</li><li>5 players a game. Easy is the best-known players, Hard is anyone with 100+ apps</li></ul>
+        <p>The clubs a player played for in the Premier League come up, in order. Type his name.</p>
+        <ul><li>3 guesses: first guess 3 points, second 2, third 1</li><li>1 hint (his years at each club, nationality, position and birth year) for 1 point</li><li>5 players a game. Easy is the best-known players, Hard is anyone with 100+ apps</li></ul>
         <button class="btn" data-deck="slides-gp">Full rules</button>
       </article>
       <button class="btn primary" id="rules-done">Let's play</button>
@@ -811,11 +811,11 @@ html.tvmode body { background: radial-gradient(120% 90% at 50% 0%, #17392d 0%, #
     <div class="slides" id="slides-gp" tabindex="0" aria-roledescription="carousel" aria-label="Guess the Player rules" hidden>
       <section class="slide" aria-label="1 of 3">
         <div class="vis"><ol class="gp-path mini">
-          <li><span class="gp-badge" style="--cb:#7A263A;--cf:#1BB1E7"><b>WHU</b></span><span class="gp-club">West Ham</span><span class="gp-yrs">1995–2001</span></li>
-          <li><span class="gp-badge" style="--cb:#034694;--cf:#fff"><b>CHE</b></span><span class="gp-club">Chelsea</span><span class="gp-yrs">2001–2014</span></li>
-          <li><span class="gp-badge" style="--cb:#6CABDD;--cf:#1C2C5B"><b>MCI</b></span><span class="gp-club">Man City</span><span class="gp-yrs">2014–2015</span></li></ol></div>
+          <li><span class="gp-badge" style="--cb:#7A263A;--cf:#1BB1E7"><b>WHU</b></span><span class="gp-club">West Ham</span></li>
+          <li><span class="gp-badge" style="--cb:#034694;--cf:#fff"><b>CHE</b></span><span class="gp-club">Chelsea</span></li>
+          <li><span class="gp-badge" style="--cb:#6CABDD;--cf:#1C2C5B"><b>MCI</b></span><span class="gp-club">Man City</span></li></ol></div>
         <h3>Follow the path</h3>
-        <p>You see every Premier League club a player played for, in order, with the years he was there.</p>
+        <p>You see every Premier League club a player played for, in order.</p>
       </section>
       <section class="slide" aria-label="2 of 3">
         <div class="vis"><div class="gp-tries">⚽⚽<span class="used">⚽</span><small>2 guesses left</small></div><div class="gp-wrong"><span>✗ Steven Gerrard</span></div></div>
@@ -823,9 +823,11 @@ html.tvmode body { background: radial-gradient(120% 90% at 50% 0%, #17392d 0%, #
         <p>Type the name and pick it from the list. Right first time is 3 points, second guess 2, third 1.</p>
       </section>
       <section class="slide" aria-label="3 of 3">
-        <div class="vis"><p class="gp-hint">💡 England · Midfielder · born 1978</p></div>
+        <div class="vis"><ol class="gp-path mini">
+          <li><span class="gp-badge" style="--cb:#7A263A;--cf:#1BB1E7"><b>WHU</b></span><span class="gp-club">West Ham</span><span class="gp-yrs">1995–2001</span></li>
+          <li><span class="gp-badge" style="--cb:#034694;--cf:#fff"><b>CHE</b></span><span class="gp-club">Chelsea</span><span class="gp-yrs">2001–2014</span></li></ol><p class="gp-hint">💡 England · Midfielder · born 1978</p></div>
         <h3>1 hint</h3>
-        <p>Stuck? The hint shows his nationality, position and birth year, and costs 1 point. A right answer always scores at least 1. 5 players a game.</p>
+        <p>Stuck? The hint adds his years at each club, his nationality, position and birth year, and costs 1 point. A right answer always scores at least 1. 5 players a game.</p>
       </section>
     </div>
     <div class="dots" id="dots"></div>
@@ -2108,9 +2110,9 @@ function renderHLEnd() {
 }
 
 // ---------------------------------------------------------------- guess the player
-// A player's Premier League career path comes up as club badges, in order, with the
-// years at each club. Type the player's name: 3 guesses, and 1 hint (nationality,
-// position, birth year) if you want it. 5 players a game. First guess 3 points, second
+// A player's Premier League career path comes up as club badges, in order (Naim: teams
+// only at first, no years). Type the player's name: 3 guesses, and 1 hint (years at each
+// club, nationality, position, birth year) if you want it. 5 players a game. First guess 3 points, second
 // 2, third 1; the hint costs 1, but a right answer always scores at least 1.
 // Easy picks from the best-known players (250+ apps or 60+ goals), Hard from anyone
 // with 100+ PL appearances.
@@ -2170,8 +2172,8 @@ function renderGP() {
   if (!g) {
     view.innerHTML = `<section class="panel">
       <h2>Guess the player</h2>
-      <p class="hint-line" style="margin:0">You see a player's Premier League career path: each club's badge, in order, with the years he was there. Type his name. You get 3 guesses, and 1 hint if you need it. 5 players a game.</p>
-      <p class="hint-line" style="margin:0">First guess 3 points, second 2, third 1. The hint (nationality, position and birth year) costs 1 point.</p>
+      <p class="hint-line" style="margin:0">You see the clubs a player played for in the Premier League, in order. Type his name. You get 3 guesses, and 1 hint if you need it. 5 players a game.</p>
+      <p class="hint-line" style="margin:0">First guess 3 points, second 2, third 1. The hint shows his years at each club, his nationality, position and birth year, and costs 1 point.</p>
       <div class="field"><span class="fl">Difficulty</span>
         <div class="seg" role="group" aria-label="Difficulty">
           <button data-gpm="easy" aria-pressed="${gp.mode === "easy"}">Easy</button>
@@ -2198,7 +2200,7 @@ function renderGP() {
       <div class="stat"><b>${g.hard ? "Hard" : "Easy"}</b><span>Mode</span></div></section>
     <section class="panel gp-path-panel">
       <h2 class="gp-q">${r.done ? esc(p.n) : "Who is it?"}</h2>
-      <ol class="gp-path" aria-label="Premier League career path">${x.path.map(s => `<li>${gpBadge(s.club)}<span class="gp-club">${esc(s.club[0])}</span><span class="gp-yrs">${gpYears(s)}</span></li>`).join("")}</ol>
+      <ol class="gp-path" aria-label="Premier League career path">${x.path.map(s => `<li>${gpBadge(s.club)}<span class="gp-club">${esc(s.club[0])}</span>${r.hint || r.done ? `<span class="gp-yrs">${gpYears(s)}</span>` : ""}</li>`).join("")}</ol>
       ${r.hint || r.done ? `<p class="gp-hint">💡 ${esc([x.nat, GP_POS[p.gk ? "G" : RAW[p.id][5]] || ""].filter(Boolean).join(" · "))}${x.born ? ` · born ${x.born}` : ""}</p>` : ""}
       ${r.done ? `<p class="gp-facts">${p.a} PL apps · ${p.g} goals</p>` : ""}
     </section>
@@ -2213,7 +2215,7 @@ function renderGP() {
           <ul class="results" id="gp-results" aria-label="Matching players"></ul></div>
         ${r.wrong.length ? `<div class="gp-wrong">${r.wrong.map(n => `<span>✗ ${esc(n)}</span>`).join("")}</div>` : ""}
         <div class="actions hl-acts">
-          <button class="btn" id="gp-hint" ${r.hint ? "disabled" : ""}>${r.hint ? "Hint used" : "💡 Hint (−1 point)"}</button>
+          <button class="btn" id="gp-hint" ${r.hint ? "disabled" : ""}>${r.hint ? "Hint used" : "💡 Hint: years and more (−1)"}</button>
           <button class="btn ghost" id="gp-skip">Skip</button></div>
       </section>`}
   </div>`;
