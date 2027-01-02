@@ -110,6 +110,15 @@ def player_id(owner):
     return f"pl{int(owner['id'])}"
 
 
+def bio(owner):
+    """Nationality and birth year, for Guess the Player's clues."""
+    nat = (owner.get("nationalTeam") or {}).get("country") \
+        or ((owner.get("birth") or {}).get("country") or {}).get("country")
+    label = (((owner.get("birth") or {}).get("date") or {}).get("label")) or ""
+    m = re.search(r"(\d{4})$", label.strip())
+    return {"nation": nat or None, "born": int(m.group(1)) if m else None}
+
+
 def display_name(owner):
     n = owner.get("name") or {}
     return n.get("display") or " ".join(x for x in (n.get("first"), n.get("last")) if x)
@@ -176,6 +185,7 @@ def build(out):
             "apps": int(row.get("value") or 0),
             "position": (o.get("info") or {}).get("position"),
             "current": False,
+            **bio(o),
         }
     for row in ranked("goals"):
         o = row["owner"]
@@ -233,6 +243,20 @@ def refresh(out):
     save(list(players.values()), doc.get("season"), out, doc.get("source", ""))
 
 
+def add_bio(out):
+    """Add nationality and birth year to an existing players.json without touching
+    the numbers (build does this too)."""
+    doc = json.loads(out.read_text())
+    players = {p["id"]: p for p in doc["players"]}
+    for row in ranked("appearances"):
+        p = players.get(player_id(row["owner"]))
+        if p:
+            p.update(bio(row["owner"]))
+    print(f"Nationality for {sum(1 for p in players.values() if p.get('nation'))}, "
+          f"birth year for {sum(1 for p in players.values() if p.get('born'))}", file=sys.stderr)
+    save(list(players.values()), doc.get("season"), out, doc.get("source", ""))
+
+
 # ---------------------------------------------------------------- clubs
 
 def clubs(out):
@@ -243,13 +267,16 @@ def clubs(out):
     players = {p["id"]: p for p in doc["players"]}
     seasons = pulse(f"competitions/{PL_COMP_ID}/compseasons", page=0, pageSize=100)["content"]
     stints = {}  # pid -> {club: [season start years]}
+    badges = {}  # club -> Opta team id, for the club badge pictures
     for s in sorted(seasons, key=lambda s: s["id"]):
         sid = int(s["id"])
         start = int(re.search(r"(\d{4})/", s["label"]).group(1))
-        teams = pulse(f"compseasons/{sid}/teams")
+        teams = pulse(f"compseasons/{sid}/teams", altIds="true")
         print(f"  {s['label']}: {len(teams)} clubs", file=sys.stderr)
         for t in teams:
             club = (t.get("club") or {}).get("shortName") or t.get("shortName") or t["name"]
+            if (t.get("altIds") or {}).get("opta"):
+                badges[club] = [t["altIds"]["opta"], (t.get("club") or {}).get("abbr") or club[:3].upper()]
             data = pulse("stats/ranked/players/appearances", page=0, pageSize=100,
                          comps=PL_COMP_ID, compSeasons=sid, teams=int(t["id"]), altIds="true")
             for row in data.get("stats", data).get("content", []):
@@ -270,6 +297,7 @@ def clubs(out):
                 if y is not None:
                     first = prev = y
         p["clubs"] = sorted(spells, key=lambda c: (c[1], c[2]))
+    (out.parent / "club-badges.json").write_text(json.dumps(dict(sorted(badges.items())), indent=1))
     missing = sum(1 for p in players.values() if not p["clubs"])
     print(f"Clubs added; {missing} players with no club found", file=sys.stderr)
     save(list(players.values()), doc.get("season"), out, doc.get("source", ""))
@@ -342,7 +370,7 @@ def check(out):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("job", choices=["build", "refresh", "check", "clubs"])
+    ap.add_argument("job", choices=["build", "refresh", "check", "clubs", "bio"])
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     a = ap.parse_args()
     if a.job == "build":
@@ -351,6 +379,8 @@ def main():
         refresh(a.out)
     elif a.job == "clubs":
         clubs(a.out)
+    elif a.job == "bio":
+        add_bio(a.out)
     else:
         sys.exit(1 if check(a.out) else 0)
 
